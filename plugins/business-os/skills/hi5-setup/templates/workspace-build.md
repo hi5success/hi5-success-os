@@ -153,7 +153,7 @@ One row per person on the team (the member included), with the person's full pro
 | Profile date | date | |
 
 ### 🤖 AI Employees
-One row per AI employee, with its job description in the row's page body. Each has exactly one human manager. Rows are created by /hi5-org-chart (name, role, and manager) and filled in by /hi5-bottleneck (the full job description). The official Hi5 Success OS Workspace Template includes this database with these properties. Properties:
+One row per AI employee, with its job description in the row's page body. Each has exactly one human manager. Rows are created by /hi5-org-chart (name, role, and manager) and by /hi5-ai-employee (the full job description and its SOP), or filled in by /hi5-bottleneck. The official Hi5 Success OS Workspace Template includes this database with these properties. Properties:
 
 | Property | Type | Options |
 |---|---|---|
@@ -224,7 +224,7 @@ One row per meeting with a client or prospect. Written by /hi5-meetings. Propert
 One row per team meeting, where every attendee is in People. Written by /hi5-meetings. Properties: Title (title), Date (date), Attendees (text), Source (select: Google Meet, Zoom, Fathom, Otter, Fireflies, Manual; add Phone call with the member's OK), Transcript Link (url).
 
 ### 📘 SOPs
-One row per standard operating procedure, with the steps in the row's page body. Content skills read the SOP for their role before any work. Five Sample rows ship with the template (Content Management, Video Editing, Social Media Scheduling, YouTube Publishing, Blog Writing). Properties:
+One row per standard operating procedure, with the steps in the row's page body. Content skills read the SOP for their role before any work. /hi5-ai-employee writes one SOP per AI employee and links it both ways. Five Sample rows ship with the template (Content Management, Video Editing, Social Media Scheduling, YouTube Publishing, Blog Writing). Properties:
 
 | Property | Type | Options |
 |---|---|---|
@@ -237,6 +237,7 @@ One row per standard operating procedure, with the steps in the row's page body.
 | Status | select | Sample, Draft, Active, Retired |
 | Version | number | |
 | Last Reviewed | date | |
+| AI employee | text | The AI employee that follows this SOP (added by /hi5-ai-employee if missing) |
 
 ### 🧰 Software Stack
 One row per tool the business uses. Never passwords. Properties: Tool (title), Category (select, created as used), What It Is For (text), Owner (text), Connected to Claude (select: Yes, No, Not possible), Login Kept In (text, where the login is kept, never the login itself), Monthly Cost (number), Status (select: Active, Trial, Cancelled).

@@ -57,6 +57,6 @@ When the team is large enough to need it (see `references/highlights.md`), offer
 Roles differ by business. Never assume a role list. If the member asks what roles other businesses have, give two or three as suggestions and say they are only examples.
 
 ## NEXT STEP
-Recommend ONE next step. If an AI employee has no full job description, suggest /hi5-bottleneck to write it and to find what else should be handed off. If a person has no profile, suggest /hi5-self for them. Otherwise suggest running /hi5-bottleneck to find what is slowing the team down.
+Recommend ONE next step. If an AI employee has no full job description or no SOP, suggest /hi5-ai-employee to write them. To find what else should be handed off, suggest /hi5-bottleneck. If a person has no profile, suggest /hi5-self for them. Otherwise suggest running /hi5-bottleneck to find what is slowing the team down.
 
 End your message with: "You can run /hi5-next any time and I'll tell you your best next step."
