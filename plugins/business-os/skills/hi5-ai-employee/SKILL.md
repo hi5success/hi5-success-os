@@ -12,7 +12,7 @@ Members want help they can hand work to, but they have never written a job descr
 > A) Build an AI employee (job description, SOP, and instructions)
 > B) Write an SOP for a role (for a person or an AI employee)
 > C) Review or update an AI employee or SOP
-If the member already said what they want ("build my executive assistant"), start it without the menu.
+If the member already said what they want ("build my executive assistant"), start it without the menu. When /hi5-bottleneck starts this skill, use what it hands over (role, duties, hours, manager, tools) and ask only what is missing.
 
 ## Core Rules
 - **Brain rules.** Before you save anything to the member's workspace, read `../../references/brain-rules.md`: where a new thing goes, never a second copy, no passwords, and one Decisions Log or AI Memory row for a lasting change or correction.
@@ -62,9 +62,9 @@ Your SOP is at [SOP URL]. Read it before every task. If these instructions and t
 If you cannot open the SOP, say so and stop; do not guess. If the SOP is marked Sample or has [fill in] blanks, tell [manager] before you start.
 Hi5 rules: drafts only; never send, publish, spend money, or change a record yourself; texts only with documented consent; follow the compliance rules and disclosure line; no em dashes; hand off when unsure.
 ```
-The first line is the Hi5 first line from `../hi5-setup/references/hi5-first.md`, with the root page URL Notion returns (never a made-up one). Then ask which home they use:
-- **A) A Claude Project (the Claude app):** steps: create a new Project, look for the place to add instructions, paste the block, connect only the apps it needs (read only first), run one test task. Screens differ, so say "look for". Ask them to tell you when it is done.
-- **B) A Claude Code folder:** Claude Code has no Project instructions, so the employee lives in its own folder with a `CLAUDE.md` holding the block above. One folder holds exactly one employee and one SOP; a second role gets a second folder. Write the file only with the member's OK, in the folder they name. Never overwrite an existing CLAUDE.md: offer to add the block at the top instead.
+The first line is the Hi5 first line from `../hi5-setup/references/hi5-first.md`, with the root page URL Notion returns (never a made-up one). Then offer the home, recommended first:
+- **A) A Claude Code folder (recommended):** Claude Code can read your files and run tools; a Claude Project cannot. The employee lives in its own folder with a `CLAUDE.md` holding the block above (first line the Hi5 line, then the pointer to its SOP). One folder holds exactly one employee and one SOP; a second role gets a second folder. Write the file only with the member's OK, in the folder they name. Never overwrite an existing CLAUDE.md: offer to add the block at the top instead. Then: open that folder in Claude Code and run one test task.
+- **B) A Claude Project (the Claude app), if they only use the app:** steps: create a new Project, look for the place to add instructions, paste the block, connect only the apps it needs (read only first), run one test task. Screens differ, so say "look for". Ask them to tell you when it is done.
 End with: "Run this test task first: [one small task from its duties]. Set a reminder for the review on [date]."
 
 ## Re-running (option C)

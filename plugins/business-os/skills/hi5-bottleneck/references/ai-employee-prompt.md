@@ -38,8 +38,8 @@ Build me one AI employee, start to finish. I have never written a process before
    - Add one row to my Decisions Log: "Created AI employee [name]".
 
 9. **Give me its home**, and never say you created it yourself:
-   - In the Claude app: the instructions as a block to paste into a new Claude Project, with simple steps (look for the place to add instructions, paste, connect only the apps it needs, run one test task).
-   - In Claude Code: offer to write a `CLAUDE.md` with the instructions above in a folder just for this employee (one employee per folder). Write it only if I say yes.
+   - Recommended, Claude Code: offer to write a `CLAUDE.md` with the instructions above in a folder just for this employee (one employee per folder), because Claude Code can read my files and run tools. Write it only if I say yes.
+   - If I only use the Claude app: the instructions as a block to paste into a new Claude Project, with simple steps (look for the place to add instructions, paste, connect only the apps it needs, run one test task).
 
 10. End by telling me the one test task to run first, and to set a reminder for the review date.
 ---

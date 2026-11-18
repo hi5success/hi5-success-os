@@ -9,6 +9,8 @@
 4. Prepare for each appointment (who, where, history from the CRM), the day before.
 5. Weekly look-ahead of next week's calendar and conflicts, Fridays.
 
+Later you may ask me to coordinate your other AI employees.
+
 ## Settings (A is the default)
 - Inbox: A) Every weekday 7am B) Twice a day C) Weekly summary only.
 - Replies: A) Drafts in your inbox for you to send B) A list of suggested replies C) No replies, just sorting.

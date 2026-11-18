@@ -59,7 +59,9 @@ Follow `references/fix-ladder.md`. For each of the top bottlenecks, recommend on
 Pick the single fix that is easiest and saves the most (usually a rung 1 to 4 fix) and build or guide it now, following `references/quick-win.md` and, for platforms, `references/platform-instructions.md`. Then show the plan for the rest, in order, as a short list.
 
 ## Step 7: AI employees
-When a bottleneck is a role with several recurring duties, hand off to /hi5-ai-employee by name: "This is a job for an AI employee. Run /hi5-ai-employee and pick [role]; it walks you through the duties, writes the job description and the SOP, and links them." If the member wants to stay here, follow `references/ai-employees.md` to pick the right build, write the job description, save it to the AI Employees database, and put the employee on the org chart under its human manager. Without the plugin command, give the copy-paste prompt in `references/ai-employee-prompt.md`.
+When a bottleneck is a role with several recurring duties, ask: "Would you like me to help you create the AI employee and its SOP?"
+- **Yes:** run the /hi5-ai-employee skill right here in this conversation (the member never types a command). Carry over what you already learned (the role, the duties and how often, the hours, the human manager, the tools) and never ask those again; it asks only what is still missing. See `references/ai-employees.md`.
+- **No:** say "Any time, run /hi5-ai-employee and pick [role]." and move on. If the skill is not available, give the copy-paste prompt in `references/ai-employee-prompt.md`.
 
 ## Step 8: Save and track
 Show the Bottlenecks rows you would save (Task, Owner, Hours per week, Pain, Automatable, Fix type, Status, AI employee, Estimated hours saved, Date) and write them after the member's OK. Offer the next step.

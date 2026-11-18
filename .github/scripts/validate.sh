@@ -533,6 +533,8 @@ if [ -d "$AE" ]; then
     for s in '## Duties' '## Settings' '## Hand off when' '## Never do' '## Success measures' 'Status: Sample'; do grep -qF "$s" "$f" || ERRORS+=("$f is missing $s"); done
   done
   grep -q 'hi5-ai-employee' plugins/business-os/skills/hi5-bottleneck/SKILL.md || ERRORS+=("hi5-bottleneck Step 7 must hand off to /hi5-ai-employee")
+  grep -qF 'Would you like me to help you create the AI employee and its SOP?' plugins/business-os/skills/hi5-bottleneck/SKILL.md || ERRORS+=("hi5-bottleneck Step 7 must offer to build the AI employee in the same conversation")
+  grep -q 'Claude Code folder (recommended)' "$AE/SKILL.md" || ERRORS+=("hi5-ai-employee must recommend a Claude Code folder first")
   grep -q 'not built yet' plugins/business-os/skills/hi5-bottleneck/references/ai-employees.md && ERRORS+=("ai-employees.md still says the AI Employee Creator is not built")
   [ -f plugins/business-os/skills/hi5-bottleneck/references/ai-employee-prompt.md ] || ERRORS+=("the copy-paste AI employee prompt is missing")
 fi
