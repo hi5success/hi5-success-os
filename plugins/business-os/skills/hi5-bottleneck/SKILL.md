@@ -59,7 +59,9 @@ Follow `references/fix-ladder.md`. For each of the top bottlenecks, recommend on
 Pick the single fix that is easiest and saves the most (usually a rung 1 to 4 fix) and build or guide it now, following `references/quick-win.md` and, for platforms, `references/platform-instructions.md`. Then show the plan for the rest, in order, as a short list.
 
 ## Step 7: AI employees
-When a bottleneck is a role with several recurring duties, follow `references/ai-employees.md` to pick the right build, write the job description, save it to the AI Employees database, and put the employee on the org chart under its human manager.
+When a bottleneck is a role with several recurring duties, ask: "Would you like me to help you create the AI employee and its SOP?"
+- **Yes:** run the /hi5-ai-employee skill right here in this conversation (the member never types a command). Carry over what you already learned (the role, the duties and how often, the hours, the human manager, the tools) and never ask those again; it asks only what is still missing. See `references/ai-employees.md`.
+- **No:** say "Any time, run /hi5-ai-employee and pick [role]." and move on. If the skill is not available, give the copy-paste prompt in `references/ai-employee-prompt.md`.
 
 ## Step 8: Save and track
 Show the Bottlenecks rows you would save (Task, Owner, Hours per week, Pain, Automatable, Fix type, Status, AI employee, Estimated hours saved, Date) and write them after the member's OK. Offer the next step.
@@ -71,6 +73,6 @@ Read the Bottlenecks and AI Employees databases. Show a short table: what got fi
 If `industries/*.md` fits the member's business (read `industry_flow` in the Setup Status), use it for suggestions only. Never assume a task is a bottleneck because it is on the list. If there is no match, use `industries/generic.md`.
 
 ## NEXT STEP
-Recommend ONE next step. After the first AI employee is saved, suggest /hi5-org-chart to see it on the chart. After a quick win, suggest the next bottleneck in the plan. If the member has no profile, you can mention /hi5-self as optional, but do not block on it.
+Recommend ONE next step. When a bottleneck needs an AI employee, suggest /hi5-ai-employee. After the first AI employee is saved, suggest /hi5-org-chart to see it on the chart. After a quick win, suggest the next bottleneck in the plan. If the member has no profile, you can mention /hi5-self as optional, but do not block on it.
 
 End your message with: "You can run /hi5-next any time and I'll tell you your best next step."

@@ -17,7 +17,7 @@ The single source of truth for what /hi5-next recommends. Every release that add
 5. **Nurture:** /hi5-email, /hi5-newsletter
 6. **Grow:** /hi5-landing, /hi5-funnel, /hi5-casestudy
 
-Anytime (never part of the path, offer only when it fits): /hi5-linkedin, /hi5-org-chart (suggest it right after the first AI employee row exists in the AI Employees database and the member has no org chart yet), /hi5-library (offer when the member mentions saved posts they learn from), /hi5-advisor (offer when the member wants outside perspective or follows mentors), /hi5-board (offer when the member faces a big decision), /hi5-connector (offer when the member wants Claude to edit in CapCut, post to GHL, or upload to YouTube and those tools are missing, or to check for connector updates)
+Anytime (never part of the path, offer only when it fits): /hi5-linkedin, /hi5-ai-employee (offer when the member wants to hand off a role, asks for an SOP, or /hi5-bottleneck points to an AI employee), /hi5-org-chart (suggest it right after the first AI employee row exists in the AI Employees database and the member has no org chart yet), /hi5-library (offer when the member mentions saved posts they learn from), /hi5-advisor (offer when the member wants outside perspective or follows mentors), /hi5-board (offer when the member faces a big decision), /hi5-connector (offer when the member wants Claude to edit in CapCut, post to GHL, or upload to YouTube and those tools are missing, or to check for connector updates)
 
 Real estate members with Real Estate OS installed (never part of the main path, offer only when it fits): /hi5-re-crm, /hi5-re-listing-appt, /hi5-re-listing-launch, /hi5-re-seller-updates, /hi5-re-transaction, /hi5-re-daily, /hi5-re-sphere, /hi5-re-prospect, /hi5-re-buyer, /hi5-re-ads, /hi5-re-roleplay, /hi5-re-rental, /hi5-re-investor, /hi5-re-commercial, /hi5-re-land-newbuild, /hi5-re-neighborhood
 
@@ -30,6 +30,7 @@ Real estate members with Real Estate OS installed (never part of the main path, 
 | `/hi5-voice-creator` | business-os | live | Foundation | The Voice Library has an entry whose For is Self | It creates a voice skill that writes like you, or like a teammate or a client, so every draft sounds like the right person. |
 | `/hi5-dashboard` | business-os | live | Foundation | The Dashboards database has an entry with Status Active | It builds live dashboards from what you need to see and act on each day, a Command Center plus CRM, Content, Money, and industry dashboards you pick, using your own apps, with email that opens inside the dashboard and turns into tasks. |
 | `/hi5-bottleneck` | business-os | live | Foundation | The Bottlenecks database has at least one row | It finds what is slowing you down and fixes it with the lightest right tool: a simpler step, a Hi5 skill, platform automation, AI help, or an AI employee. |
+| `/hi5-ai-employee` | business-os | live | Anytime | An AI Employees row has Status Active and a linked SOP | It builds an AI employee from a ready role (executive assistant, lead follow-up, CRM, content, video, transactions) and writes its SOP with you, one choice at a time, so you can hand work off without writing a process from scratch. |
 | `/hi5-org-chart` | business-os | live | Anytime | The member's own People page has an `Org chart:` link under Notes | It shows your humans and AI employees in one picture, so every AI employee has one human owner and nothing is left without an owner. |
 | `/hi5-library` | business-os | live | Anytime | The Coach Library has at least one row | It turns the posts you already save into a searchable library of hooks, pitches, and lessons, and feeds your Master Coach. |
 | `/hi5-advisor` | business-os | live | Anytime | The Advisory Board has at least one Active row | It builds a board of advisors you trust, from ready-made roles, the mentors you learn from, and your own saved posts. |
@@ -96,6 +97,7 @@ Used by /hi5-next ("Show me everything") and by the "Show me what I can do" opti
 | Business plan and goals | /hi5-self, /hi5-bizplan |
 | A voice skill that writes like me, a teammate, or a client | /hi5-voice-creator |
 | A live dashboard of what I need to see and act on | /hi5-dashboard |
+| Create an AI employee or write an SOP | /hi5-ai-employee |
 | My team and AI employees in one org chart | /hi5-org-chart |
 | Find what is slowing me down and fix it with automation, AI help, or an AI employee | /hi5-bottleneck |
 | Proof and trust | /hi5-casestudy |

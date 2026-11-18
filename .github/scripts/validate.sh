@@ -519,6 +519,25 @@ grep -q 'Add a brand' plugins/business-os/skills/hi5-setup/SKILL.md || ERRORS+=(
 grep -q 'social_account_ids' plugins/content-os/skills/hi5-social/references/queue.md || ERRORS+=("hi5-social must post only to the brand's social_account_ids")
 grep -q 'youtube_upload_channel' plugins/content-os/skills/hi5-youtube/SKILL.md || ERRORS+=("hi5-youtube must suggest the brand's youtube_upload_channel and confirm by name")
 for f in youtube_channel social_accounts; do grep -q "^- $f:" plugins/content-os/skills/hi5-content-plan/references/notion-structure.md || ERRORS+=("notion-structure.md must keep the older $f field"); done
+# 35. hi5-ai-employee: role library, prompted SOP builder, one SOP per employee linked both ways, short instructions
+AE="plugins/business-os/skills/hi5-ai-employee"
+if [ -d "$AE" ]; then
+  for f in SKILL.md references/sop-builder.md roles/real-estate/README.md roles/real-estate/executive-assistant.md roles/real-estate/inside-sales-agent.md roles/real-estate/crm-manager.md roles/real-estate/content-manager.md roles/real-estate/video-editor.md roles/real-estate/transaction-coordinator.md; do
+    [ -f "$AE/$f" ] || ERRORS+=("hi5-ai-employee is missing $f")
+  done
+  for s in 'Exactly one human manager' 'One SOP per AI employee, linked both ways' "Your SOP is at" 'If you cannot open the SOP, say so and stop' 'the SOP wins, except the Hi5 rules' 'exactly one employee and one SOP' 'Never claim a Project or folder was set up' 'use the default'; do
+    grep -qF "$s" "$AE/SKILL.md" || ERRORS+=("hi5-ai-employee/SKILL.md must keep: $s")
+  done
+  for f in "$AE"/roles/real-estate/*.md; do
+    case "$f" in */README.md) continue;; esac
+    for s in '## Duties' '## Settings' '## Hand off when' '## Never do' '## Success measures' 'Status: Sample'; do grep -qF "$s" "$f" || ERRORS+=("$f is missing $s"); done
+  done
+  grep -q 'hi5-ai-employee' plugins/business-os/skills/hi5-bottleneck/SKILL.md || ERRORS+=("hi5-bottleneck Step 7 must hand off to /hi5-ai-employee")
+  grep -qF 'Would you like me to help you create the AI employee and its SOP?' plugins/business-os/skills/hi5-bottleneck/SKILL.md || ERRORS+=("hi5-bottleneck Step 7 must offer to build the AI employee in the same conversation")
+  grep -q 'Claude Code folder (recommended)' "$AE/SKILL.md" || ERRORS+=("hi5-ai-employee must recommend a Claude Code folder first")
+  grep -q 'not built yet' plugins/business-os/skills/hi5-bottleneck/references/ai-employees.md && ERRORS+=("ai-employees.md still says the AI Employee Creator is not built")
+  [ -f plugins/business-os/skills/hi5-bottleneck/references/ai-employee-prompt.md ] || ERRORS+=("the copy-paste AI employee prompt is missing")
+fi
 if [ ${#ERRORS[@]} -gt 0 ]; then
   echo ""
   echo "Validation failed. Fix the following:"
