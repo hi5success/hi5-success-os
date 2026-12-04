@@ -13,6 +13,8 @@ const SERVER = path.join(DIR, 'mcp-server', 'dist', 'index.js');
 const PY = process.platform === 'win32'
   ? path.join(DIR, 'bridge', 'venv', 'Scripts', 'python.exe')
   : path.join(DIR, 'bridge', 'venv', 'bin', 'python');
+// A Mac app started from the Dock lacks the Terminal PATH; the bridge runs ffprobe and ffmpeg by name (Homebrew).
+if (process.platform === 'darwin') process.env.PATH = `/opt/homebrew/bin:/usr/local/bin:${process.env.PATH || '/usr/bin:/bin'}`;
 const fail = (msg) => { process.stderr.write(`Hi5 CapCut connector: ${msg}\n`); process.exit(1); };
 
 if (!fs.existsSync(SERVER)) fail('not installed on this computer yet. In Claude, run /hi5-connector and pick CapCut.');
