@@ -1,6 +1,6 @@
 ---
 name: hi5-connector
-description: Installs, checks, and updates the Hi5 local connectors on a member's Windows computer by conversation, with one installer doing the work. Shows what is installed and any update, asks "Which connector would you like to install?", asks a few plain questions, runs the installer, and tests it. Connectors are the CapCut bridge for editing videos and making transcripts, GHL social posting with media from the computer (token typed into a Windows box, saved encrypted), and the YouTube uploader on the member's own Google project, walked through screen by screen. Never installs by hand, never asks for a token in the chat. Triggers when the user runs /hi5-connector, says "install the CapCut bridge", "connect CapCut", "edit my videos with Claude", "connect GHL social", "connect YouTube", "set up my connectors", "update my connectors", or "is my connector up to date".
+description: Installs, checks, and updates the Hi5 local connectors on a member's Windows computer (the CapCut bridge also on a Mac) by conversation, with an installer doing the work. Shows what is installed and any update, asks "Which connector would you like to install?", asks a few plain questions, runs the installer, and tests it. Connectors are the CapCut bridge for editing videos and making transcripts, GHL social posting with media from the computer (token typed into a Windows box, saved encrypted), and the YouTube uploader on the member's own Google project, walked through screen by screen. Never installs by hand, never asks for a token in the chat. Triggers when the user runs /hi5-connector, says "install the CapCut bridge", "connect CapCut", "edit my videos with Claude", "connect GHL social", "connect YouTube", "set up my connectors", "update my connectors", or "is my connector up to date".
 ---
 
 # Hi5 Connector: Install, Check, and Update Local Connectors
@@ -9,20 +9,30 @@ description: Installs, checks, and updates the Hi5 local connectors on a member'
 Members edit their videos with Claude Code. Some tools Claude needs run on the member's own computer: the CapCut bridge (so Claude can build CapCut projects), GHL social posting (so Claude can schedule posts with photos and videos from the computer), and the YouTube uploader (so Claude can upload, schedule, and edit videos on the channel the member names). This skill sets them up for a non-technical member in plain words. One installer script does all the work. This skill explains, asks, runs that script, and tests.
 
 ## Hard rules
-- **Only the installer installs.** Run `hi5-connector.ps1` exactly as shown below. Never run pip, npm, winget, or git yourself, never copy files by hand, and never open or edit Claude's settings files (claude_desktop_config.json or any other). If the installer fails, read its reason to the member in plain words and follow the matching fix in Troubleshooting. Do not improvise another way.
+- **Only the installer installs.** Run `hi5-connector.ps1` (Windows) or `hi5-connector.sh` (Mac) exactly as shown below. Never run pip, npm, winget, brew, or git yourself, never copy files by hand, and never open or edit Claude's settings files (claude_desktop_config.json or any other). If the installer fails, read its reason to the member in plain words and follow the matching fix in Troubleshooting. Do not improvise another way.
 - **Never ask for a token in the chat.** No token, password, or Google client secret ever goes in the chat. The GHL token is typed only into the Windows box the installer opens. If the member pastes a token into the chat anyway, do not use it. Tell them to delete that token in GHL and make a new one, because the chat keeps a copy.
 - **Ask before installing other programs.** Python, Node.js, and FFmpeg are installed only after the member says yes.
 - **Plain words.** No terminal talk. Say what is happening and what the member will see.
-- **Windows only for now.** On a Mac, say: "The Hi5 connectors work on Windows for now. Mac support is coming." Then stop.
+- **On a Mac, CapCut only.** The CapCut bridge works on a Mac. GHL social posting and the YouTube uploader do not yet: if a Mac member picks one, say "That connector works on Windows for now. Mac support is coming." and offer the CapCut bridge instead.
 
 ## Running the installer
-The installer is `install/hi5-connector.ps1` in this plugin. From this skill's base directory it is `../../install/hi5-connector.ps1`. Run it with PowerShell:
+Find out first whether this is Windows or a Mac (the shell, the paths, or `uname`). Never run the Windows installer on a Mac or the Mac one on Windows.
+
+**Windows.** The installer is `install/hi5-connector.ps1` in this plugin. From this skill's base directory it is `../../install/hi5-connector.ps1`. Run it with PowerShell:
 
 ```
 powershell -NoProfile -ExecutionPolicy Bypass -File "<plugin folder>\install\hi5-connector.ps1" -Action <action> [options]
 ```
 
-It prints JSON. `result: failed` comes with a `reason` written for the member.
+**Mac.** The installer is `install/hi5-connector.sh` (from this skill's base directory, `../../install/hi5-connector.sh`). It takes the same actions and prints the same JSON, for `check` and `install -Connector capcut`:
+
+```
+sh "<plugin folder>/install/hi5-connector.sh" -Action <action> [options]
+```
+
+It never uses sudo. With `-InstallMissing` it installs Python, Node.js, and FFmpeg with Homebrew; if Homebrew is not on the Mac it says what to install by hand instead.
+
+Either installer prints JSON. `result: failed` comes with a `reason` written for the member.
 
 **Give it time.** `install` can take 10 minutes or more on a new computer (it may download Python, Node.js, and FFmpeg), `add-account` waits until the member clicks Save in the token box, and `add-channel` waits until they finish the Google sign-in. Run all three with the longest command timeout your tool allows (10 minutes), or run them in the background and wait for them to finish. Never start a second run while one is still going. `check` is quick.
 
@@ -49,12 +59,14 @@ Ask: **"Which connector would you like to install?"**
 2. **GHL social posting.** Claude schedules posts, reels, carousels, and stories in GoHighLevel with photos and videos from your computer.
 3. **YouTube uploader.** Claude uploads, schedules, and edits videos and thumbnails on the channel you name, and reads your YouTube Analytics. Uses your own free Google project (about 20 minutes the first time).
 
-Before starting, say once: "You need the Claude desktop app on Windows. It takes about 15 minutes, and at the end you will fully quit Claude and open it again."
+Before starting, say once: "You need the Claude desktop app on Windows (or on a Mac for the CapCut bridge). It takes about 15 minutes, and at the end you will fully quit Claude and open it again."
+
+On a Mac the check shows `"mac": true`, and GHL social and YouTube show `mac support coming`. Offer only the CapCut bridge.
 
 ## Step 3a: CapCut bridge
-1. From the check: if CapCut is not installed, say: "Install CapCut for Windows from capcut.com, open it once, then tell me." If it is installed but never opened, say: "Open CapCut once and close it, then tell me." Stop until they confirm, then run check again.
-2. If Python, Node.js, or FFmpeg is missing, name them in plain words ("two free programs the bridge needs: Python and FFmpeg") and ask: "Can I install them for you? Windows may ask you to allow it." Only on a yes, add `-InstallMissing`.
-3. Tell the member what they may see: "A Windows box may ask to allow an install, click Yes. If Windows Firewall asks about Python, click Allow for private networks." Then run the install.
+1. From the check: if CapCut is not installed, say: "Install CapCut from capcut.com (on a Mac, capcut.com or the App Store), open it once, then tell me." If it is installed but never opened, say: "Open CapCut once, make any new project, and close CapCut, then tell me." Stop until they confirm, then run check again.
+2. If Python, Node.js, or FFmpeg is missing, name them in plain words ("two free programs the bridge needs: Python and FFmpeg") and ask: "Can I install them for you? Windows may ask you to allow it." On a Mac: "Can I install them for you with Homebrew?" Only on a yes, add `-InstallMissing`. On a Mac without Homebrew the installer says what to install by hand: read that to the member.
+3. Tell the member what they may see. Windows: "A Windows box may ask to allow an install, click Yes. If Windows Firewall asks about Python, click Allow for private networks." Mac: "If your Mac asks whether Python may accept incoming connections or access a folder such as Movies, click Allow." Then run the install.
 4. On success, go to Step 4.
 
 ## Step 3b: GHL social posting
@@ -72,7 +84,7 @@ Before starting, say once: "You need the Claude desktop app on Windows. It takes
 6. If their videos live outside the listed media folders, run the install again with `-MediaFolder "<folder>"`.
 
 ## Step 4: Restart and test
-Say: "Last step. Fully quit Claude: right-click the Claude icon by the clock (it may be under the ^ arrow) and choose Quit. Then open Claude again and start a new chat." Then give the test to paste into the new chat:
+Say: "Last step. Fully quit Claude: right-click the Claude icon by the clock (it may be under the ^ arrow) and choose Quit. Then open Claude again and start a new chat." On a Mac say instead: "Last step. Fully quit Claude: click Claude in the menu bar at the top of the screen and choose Quit Claude (or press Cmd+Q). Closing the window is not enough. Then open Claude again and start a new chat." Then give the test to paste into the new chat:
 - CapCut: "Make a test CapCut project called Hi5 Test with the words Hello in the middle." Then: "Open CapCut. If CapCut was already open, close it and open it again. You should see Hi5 Test in your projects."
 - GHL: "List my GHL social accounts." They should see their sub-account and its connected social accounts. Nothing is posted.
 - YouTube: "List my YouTube channels." They should see each channel by the name they chose. Nothing is uploaded. An upload test, only if they want one: a short video as **private** or **unlisted**, which they delete afterwards.
@@ -81,12 +93,13 @@ Say: "Last step. Fully quit Claude: right-click the Claude icon by the clock (it
 - Footage and finished videos live in the project's folder (Google Drive, Dropbox, or Documents).
 - The CapCut project itself stays in CapCut's own folder on the computer. Never move CapCut's drafts folder into Google Drive: syncing a project while CapCut has it open can damage it.
 - Transcripts: Claude can make a transcript of any video on the computer (the capcut_transcribe tool), free and without uploading it. The install downloads a speech model once (about 500 MB). A long video takes a while, and Claude checks on it.
-- When you export in CapCut, pick the project's folder as the export location. If a video lands in Videos, Downloads, or the Desktop, Claude can move it with the capcut_move_export tool. With Google Drive set to stream, the file still has to upload, so leave the computer on for a few minutes after a big video.
+- When you export in CapCut, pick the project's folder as the export location. If a video lands in Videos, Downloads, or the Desktop (on a Mac, Movies, Downloads, Desktop, or Documents), Claude can move it with the capcut_move_export tool. With Google Drive set to stream, the file still has to upload, so leave the computer on for a few minutes after a big video.
 
 ## Troubleshooting
 | What happened | What to do |
 |---|---|
-| Claude has no CapCut, GHL, or YouTube tools after the restart | Make sure Claude was fully quit from the icon by the clock, not just closed. Then run check. |
+| Claude has no CapCut, GHL, or YouTube tools after the restart | Make sure Claude was fully quit from the icon by the clock (on a Mac, Cmd+Q or Quit Claude in the menu bar), not just closed. Then run check. |
+| "Homebrew is not on this Mac" | Read the installer's reason to the member: install Python from python.org and Node.js from nodejs.org, or Homebrew from brew.sh (it asks for the Mac password once, which the member types, never Claude). Then install again. |
 | "CapCut has not been opened yet" | Open CapCut once, close it, then install again. |
 | "not installed on this computer yet" in a tool error | Run the install for that connector. |
 | A new project doesn't show in CapCut | Close CapCut and open it again. |
@@ -97,7 +110,7 @@ Say: "Last step. Fully quit Claude: right-click the Claude icon by the clock (it
 | "This channel's sign-in expired" | Run add-channel again with the same name. |
 | The channel is not in Google's list | The member must be an Owner or Manager of that channel (or its brand account). |
 | "YouTube's daily limit ... is used up" | Try again tomorrow. Each Google project has its own daily limit. |
-| The bridge stopped working | It starts by itself when Claude needs it. Its log is `bridge.log` in `.hi5-connector\capcut`. Run install again to repair. |
+| The bridge stopped working | It starts by itself when Claude needs it. Its log is `bridge.log` in `.hi5-connector\capcut` (on a Mac, `~/.hi5-connector/capcut`). Run install again to repair. |
 | Anything else | Run check, then install again. If it still fails, read the reason to the member and suggest asking in the Hi5 Success community. |
 
 ## NEXT STEP

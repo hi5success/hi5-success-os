@@ -10,25 +10,37 @@ import path from 'node:path';
 const roots = (v: string) => v.split(';').filter(Boolean).map(r => path.resolve(r).toLowerCase() + path.sep);
 const inside = (p: string, rs: string[]) => rs.some(r => (p.toLowerCase() + path.sep).startsWith(r));
 const HOME = os.homedir();
-const FROM = roots(process.env.CAPCUT_MOVE_FROM || `${HOME}\\Videos;${HOME}\\Downloads;${HOME}\\Desktop`);
+const MAC = process.platform === 'darwin';
+const inHome = (...parts: string[]) => parts.map(x => path.join(HOME, x)).join(';');
+const FROM = roots(process.env.CAPCUT_MOVE_FROM
+    || (MAC ? inHome('Movies', 'Downloads', 'Desktop', 'Documents') : `${HOME}\\Videos;${HOME}\\Downloads;${HOME}\\Desktop`));
 const SYS = (process.env.SystemDrive || 'C:').toLowerCase() + path.sep;
 const BLOCKED = roots(`${HOME}\\AppData`); // holds the Startup folder and app settings
+// macOS: ~/Library holds LaunchAgents and app settings, but Google Drive, Dropbox and OneDrive (CloudStorage) and
+// iCloud Drive (Mobile Documents) live inside it, so those two are let back in. Hidden folders such as ~/.ssh stay out.
+const MAC_LIBRARY = roots(path.join(HOME, 'Library'));
+const MAC_CLOUD = roots(inHome('Library/CloudStorage', 'Library/Mobile Documents'));
+const macDest = (p: string) =>
+    (inside(p, roots(HOME)) && !path.relative(HOME, p).startsWith('.') && (!inside(p, MAC_LIBRARY) || inside(p, MAC_CLOUD)))
+    || /^\/volumes\/[^/]+\//.test(p.toLowerCase() + path.sep);  // external drives
 // Destinations: any non-system drive (G:, D:, USB...) or the user's own folder (Dropbox, OneDrive, Box, Documents...).
+// On a Mac: inside the home folder (not Library, apart from the cloud folders) or an external drive under /Volumes.
 export const allowedDest =(p: string) => process.env.CAPCUT_MOVE_TO ? inside(p, roots(process.env.CAPCUT_MOVE_TO))
+    : MAC ? macDest(p)
     : !inside(p, BLOCKED) && (!(p.toLowerCase() + path.sep).startsWith(SYS) || inside(p, roots(HOME)));
 const MoveSchema = z.object({
-    file: z.string().min(3).describe('Absolute path of the exported file, e.g. C:\\Users\\you\\Videos\\My Video.mp4'),
+    file: z.string().min(3).describe('Absolute path of the exported file, e.g. C:\\Users\\you\\Videos\\My Video.mp4 or /Users/you/Movies/My Video.mp4'),
     destination_folder: z.string().min(3).describe('Absolute folder to put it in (Google Drive, Dropbox, OneDrive, another drive...), e.g. G:\\My Drive\\Content\\<Project>\\Exports'),
     new_name: z.string().regex(/^[^\\/:*?"<>|]+\.[A-Za-z0-9]{2,5}$/).optional().describe('Rename the file on the way (no folders). Defaults to the current name'),
     overwrite: z.boolean().default(false).describe('Replace a file with the same name in the destination'),
-    keep_original: z.boolean().default(false).describe('Keep the file on C: after the copy is verified (default: delete it, i.e. a move)')
+    keep_original: z.boolean().default(false).describe('Keep the original file after the copy is verified (default: delete it, i.e. a move)')
 }).strict();
 export function registerMoveTool(server: McpServer): void {
     server.registerTool('capcut_move_export', {
         title: 'Move export to a folder',
         description: `Move a finished video (any size) on this computer into another folder or drive (Google Drive, Dropbox, OneDrive, external drive...), verify the copy's size, then delete the original.
 Use this for CapCut exports instead of sending files. Creates the destination folder if needed.
-Source must be inside: ${FROM.join(' | ')}. Destination: any folder on a non-system drive, or inside ${HOME} (not AppData).`,
+Source must be inside: ${FROM.join(' | ')}. Destination: any folder on a non-system drive, or inside ${HOME} (not AppData; on a Mac not Library, except Google Drive, Dropbox, OneDrive and iCloud Drive), or an external drive.`,
         inputSchema: MoveSchema,
         annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false }
     }, async (params: z.infer<typeof MoveSchema>) => {

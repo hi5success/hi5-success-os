@@ -547,6 +547,27 @@ if [ -d "$MT" ]; then
   grep -q 'already exists, so nothing was written' "$MT/run-test.sh" || ERRORS+=("$MT/run-test.sh must never replace an existing project")
   grep -q 'installs nothing' "$MT/TEST-SHEET.md" || ERRORS+=("$MT/TEST-SHEET.md must tell the tester it installs nothing")
 fi
+# 37. CapCut on a Mac: the Mac installer is valid POSIX shell with no sudo, installs only with -InstallMissing through
+#     Homebrew, keeps GHL and YouTube Windows only; the launcher, save guard, and drafts lookup cover the Mac
+MI="plugins/connectors-os/install/hi5-connector.sh"
+if [ -f "$MI" ]; then
+  sh -n "$MI" 2>/dev/null || ERRORS+=("$MI has a shell syntax error")
+  if grep -nE '(^|[^a-z])sudo ' "$MI" | grep -v '^[0-9]*:#' >/dev/null; then ERRORS+=("$MI must never use sudo"); fi
+  grep -q 'INSTALL_MISSING" = 1' "$MI" || ERRORS+=("$MI must install other programs only with -InstallMissing")
+  grep -q 'has_brew ||' "$MI" || ERRORS+=("$MI must use Homebrew only when it is present")
+  grep -q -- '--download small.en' "$MI" || ERRORS+=("$MI must download the transcript model during install")
+  grep -q 'npm ci --ignore-scripts' "$MI" || ERRORS+=("$MI must build with npm ci --ignore-scripts")
+  grep -q 'ghl-social|youtube) fail "$SOON"' "$MI" || ERRORS+=("$MI must keep GHL social and YouTube saying Mac support is coming")
+  if grep -n 'claude_desktop_config' "$MI" >/dev/null; then ERRORS+=("$MI must never edit Claude's config files"); fi
+  grep -q "'venv', 'bin', 'python'" plugins/connectors-os/connectors/capcut/launch.mjs || ERRORS+=("capcut launch.mjs must start the bridge with the Mac venv Python")
+  grep -q "darwin" plugins/connectors-os/connectors/capcut/mcp-server/src/tools/move.ts || ERRORS+=("move.ts must have Mac source and destination rules")
+  grep -q 'if not os.path.exists(os.path.join(draft_dir, HI5_MARKER))' plugins/connectors-os/connectors/capcut/bridge/save_draft_impl.py || ERRORS+=("save_draft_impl.py must apply the never-replace guard on every folder")
+  grep -q 'return find_capcut_projects_dir()' plugins/connectors-os/connectors/capcut/bridge/capcut_server.py || ERRORS+=("capcut_server.py list routes must use find_capcut_projects_dir")
+  if grep -n 'com.lemon.lvpro' plugins/connectors-os/connectors/capcut/bridge/capcut_server.py >/dev/null; then ERRORS+=("capcut_server.py must not use the Jianying Pro path for CapCut"); fi
+  grep -q 'hi5-connector.sh' plugins/connectors-os/skills/hi5-connector/SKILL.md || ERRORS+=("hi5-connector must run the Mac installer on a Mac")
+  grep -q 'Cmd+Q' plugins/connectors-os/skills/hi5-connector/SKILL.md || ERRORS+=("hi5-connector must tell Mac members to quit Claude with Cmd+Q")
+  [ -f plugins/connectors-os/mac-test/INSTALL-TEST.md ] || ERRORS+=("mac-test/INSTALL-TEST.md is missing")
+fi
 if [ ${#ERRORS[@]} -gt 0 ]; then
   echo ""
   echo "Validation failed. Fix the following:"

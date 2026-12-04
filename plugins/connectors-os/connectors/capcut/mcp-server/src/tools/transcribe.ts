@@ -11,7 +11,7 @@ const PY = process.env.CAPCUT_PYTHON || '';
 const MODELS = process.env.CAPCUT_MODELS || '';
 // English model downloaded by the installer. On a memory error transcribe.py falls back to base.en (downloaded then, once, about 150 MB).
 const MODEL = 'small.en';
-const SCRIPT = PY ? path.join(path.dirname(path.dirname(path.dirname(PY))), 'transcribe.py') : '';  // venv\Scripts\python.exe -> bridge\
+const SCRIPT = PY ? path.join(path.dirname(path.dirname(path.dirname(PY))), 'transcribe.py') : '';  // venv\Scripts\python.exe or venv/bin/python -> bridge
 const alive = (pid: number) => { try { process.kill(pid, 0); return true; } catch { return false; } };
 
 const TranscribeSchema = z.object({
@@ -36,7 +36,7 @@ English. Long videos take a while (no firm estimate yet; it depends on the compu
             const video = path.resolve(params.file);
             if (!fs.existsSync(video)) throw new Error(`File not found: ${video}`);
             const dir = path.resolve(params.output_folder || path.dirname(video));
-            if (!allowedDest(dir)) throw new Error(`Output folder not allowed (system folder or AppData): ${dir}`);
+            if (!allowedDest(dir)) throw new Error(`Output folder not allowed (system folder, AppData or Library): ${dir}`);
             const base = path.join(dir, params.output_name || `${path.parse(video).name} - Transcript`);
             const txt = base + '.txt', srt = base + '.srt', statusFile = base + '.transcribing.json';
 
