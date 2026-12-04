@@ -1,7 +1,7 @@
 {
   "name": "connectors-os",
-  "description": "Local connectors for Hi5 members, set up by conversation with one command. Edit videos in CapCut with Claude, make transcripts on your computer, schedule GoHighLevel social posts with media from your computer, and upload and schedule YouTube videos. Checks what is installed and offers updates. Windows, Claude desktop app.",
-  "version": "1.2.0",
+  "description": "Local connectors for Hi5 members, set up by conversation with one command. Edit videos in CapCut with Claude, make transcripts on your computer, schedule GoHighLevel social posts with media from your computer, and upload and schedule YouTube videos. Checks what is installed and offers updates. Claude desktop app. The CapCut bridge works on Windows and Mac (Mac in testing), GHL social and YouTube on Windows for now.",
+  "version": "1.3.0",
   "author": {
     "name": "Hi5 Success"
   },
