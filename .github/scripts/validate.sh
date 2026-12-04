@@ -538,6 +538,15 @@ if [ -d "$AE" ]; then
   grep -q 'not built yet' plugins/business-os/skills/hi5-bottleneck/references/ai-employees.md && ERRORS+=("ai-employees.md still says the AI Employee Creator is not built")
   [ -f plugins/business-os/skills/hi5-bottleneck/references/ai-employee-prompt.md ] || ERRORS+=("the copy-paste AI employee prompt is missing")
 fi
+# 36. CapCut Mac test kit: a test kit only, valid POSIX shell, installs nothing, never replaces a project
+MT="plugins/connectors-os/mac-test"
+if [ -d "$MT" ]; then
+  for f in run-test.sh TEST-SHEET.md; do [ -f "$MT/$f" ] || ERRORS+=("$MT is missing $f"); done
+  sh -n "$MT/run-test.sh" 2>/dev/null || ERRORS+=("$MT/run-test.sh has a shell syntax error")
+  if grep -nE '(^|[^a-z])sudo |brew install|pip install --user|softwareupdate' "$MT/run-test.sh" >/dev/null; then ERRORS+=("$MT/run-test.sh must not install anything on the Mac"); fi
+  grep -q 'already exists, so nothing was written' "$MT/run-test.sh" || ERRORS+=("$MT/run-test.sh must never replace an existing project")
+  grep -q 'installs nothing' "$MT/TEST-SHEET.md" || ERRORS+=("$MT/TEST-SHEET.md must tell the tester it installs nothing")
+fi
 if [ ${#ERRORS[@]} -gt 0 ]; then
   echo ""
   echo "Validation failed. Fix the following:"
