@@ -561,6 +561,7 @@ if [ -f "$MI" ]; then
   if grep -n 'claude_desktop_config' "$MI" >/dev/null; then ERRORS+=("$MI must never edit Claude's config files"); fi
   grep -q "'venv', 'bin', 'python'" plugins/connectors-os/connectors/capcut/launch.mjs || ERRORS+=("capcut launch.mjs must start the bridge with the Mac venv Python")
   grep -q "darwin" plugins/connectors-os/connectors/capcut/mcp-server/src/tools/move.ts || ERRORS+=("move.ts must have Mac source and destination rules")
+  grep -q "if (!destAllowed(dir))" plugins/connectors-os/connectors/capcut/mcp-server/src/tools/move.ts && grep -q "fs.realpathSync(base)" plugins/connectors-os/connectors/capcut/mcp-server/src/tools/move.ts || ERRORS+=("move.ts must check the real path of the destination (links, junctions, /Volumes/Macintosh HD)")
   grep -q 'if not os.path.exists(os.path.join(draft_dir, HI5_MARKER))' plugins/connectors-os/connectors/capcut/bridge/save_draft_impl.py || ERRORS+=("save_draft_impl.py must apply the never-replace guard on every folder")
   grep -q 'return find_capcut_projects_dir()' plugins/connectors-os/connectors/capcut/bridge/capcut_server.py || ERRORS+=("capcut_server.py list routes must use find_capcut_projects_dir")
   if grep -n 'com.lemon.lvpro' plugins/connectors-os/connectors/capcut/bridge/capcut_server.py >/dev/null; then ERRORS+=("capcut_server.py must not use the Jianying Pro path for CapCut"); fi
