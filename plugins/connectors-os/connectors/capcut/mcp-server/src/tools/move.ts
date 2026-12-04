@@ -25,9 +25,22 @@ const macDest = (p: string) =>
     || /^\/volumes\/[^/]+\//.test(p.toLowerCase() + path.sep);  // external drives
 // Destinations: any non-system drive (G:, D:, USB...) or the user's own folder (Dropbox, OneDrive, Box, Documents...).
 // On a Mac: inside the home folder (not Library, apart from the cloud folders) or an external drive under /Volumes.
-export const allowedDest =(p: string) => process.env.CAPCUT_MOVE_TO ? inside(p, roots(process.env.CAPCUT_MOVE_TO))
+const realOr = (r: string) => { try { return fs.realpathSync(r); } catch { return r; } };
+// CAPCUT_MOVE_TO folders count both as written and as their real path, so a linked folder still matches its own files.
+export const allowedDest =(p: string) => process.env.CAPCUT_MOVE_TO ? inside(p, roots(process.env.CAPCUT_MOVE_TO + ';' + process.env.CAPCUT_MOVE_TO.split(';').map(realOr).join(';')))
     : MAC ? macDest(p)
     : !inside(p, BLOCKED) && (!(p.toLowerCase() + path.sep).startsWith(SYS) || inside(p, roots(HOME)));
+// The rule above reads the path as written, so a link (a Windows junction, a Mac symlink, /Volumes/Macintosh HD -> /)
+// could carry the file into a blocked folder. Resolve the deepest folder that exists and check the real path too.
+export const destAllowed = (p: string) => {
+    let base = p;
+    while (!fs.existsSync(base) && path.dirname(base) !== base) base = path.dirname(base);
+    let real: string;
+    try { real = path.join(fs.realpathSync(base), path.relative(base, p)); } catch { return false; }
+    if (!allowedDest(p) || !allowedDest(real)) return false;
+    // On a Mac, /Volumes counts as an external drive only when it is not the startup disk.
+    return !MAC || !!process.env.CAPCUT_MOVE_TO || !/^\/volumes\//i.test(real) || fs.statSync(base).dev !== fs.statSync('/').dev;
+};
 const MoveSchema = z.object({
     file: z.string().min(3).describe('Absolute path of the exported file, e.g. C:\\Users\\you\\Videos\\My Video.mp4 or /Users/you/Movies/My Video.mp4'),
     destination_folder: z.string().min(3).describe('Absolute folder to put it in (Google Drive, Dropbox, OneDrive, another drive...), e.g. G:\\My Drive\\Content\\<Project>\\Exports'),
@@ -47,7 +60,7 @@ Source must be inside: ${FROM.join(' | ')}. Destination: any folder on a non-sys
         try {
             const src = path.resolve(params.file), dir = path.resolve(params.destination_folder);
             if (!inside(src, FROM)) throw new Error(`File is outside the allowed source folders: ${src}`);
-            if (!allowedDest(dir)) throw new Error(`Destination not allowed (system folder or AppData): ${dir}`);
+            if (!destAllowed(dir)) throw new Error(`Destination not allowed (system folder or AppData): ${dir}`);
             const size = (await fsp.stat(src)).size;
             const out = path.join(dir, params.new_name || path.basename(src)), tmp = out + '.moving';
             if (fs.existsSync(out) && !params.overwrite) throw new Error(`${path.basename(out)} already exists in ${dir} (set overwrite=true to replace it)`);
