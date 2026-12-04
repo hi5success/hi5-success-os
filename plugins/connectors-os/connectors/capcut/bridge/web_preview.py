@@ -11,10 +11,12 @@ import queue
 import urllib.parse
 from flask import Blueprint, request, jsonify, Response, send_file, render_template_string
 from desktop_companion import reload_capcut_desktop, get_capcut_windows
+from save_draft_impl import find_capcut_projects_dir
 
 preview_bp = Blueprint("preview", __name__)
 
-CAPCUT_DRAFTS_DIR = os.path.expandvars(r"%LOCALAPPDATA%\CapCut\User Data\Projects\com.lveditor.draft")
+# Same lookup as save and list (also finds the Mac folder); the Windows path stays the default if CapCut is missing.
+CAPCUT_DRAFTS_DIR = find_capcut_projects_dir() or os.path.expandvars(r"%LOCALAPPDATA%\CapCut\User Data\Projects\com.lveditor.draft")
 
 # Global subscriber list for Server-Sent Events
 _sse_subscribers = set()

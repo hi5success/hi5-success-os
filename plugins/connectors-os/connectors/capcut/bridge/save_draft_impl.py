@@ -36,9 +36,15 @@ def find_capcut_projects_dir():
     """CapCut's local drafts folder, or None if CapCut was never opened on this computer."""
     if os.name == 'nt':
         p = os.path.expandvars(r"%LOCALAPPDATA%\CapCut\User Data\Projects\com.lveditor.draft")
-    else:
-        p = os.path.expanduser('~/Movies/CapCut/User Data/Projects/com.lveditor.draft')
-    return p if os.path.isdir(p) else None
+        return p if os.path.isdir(p) else None
+    # macOS: CapCut 9.7.1 (com.lemon.lvoverseas) keeps drafts in ~/Movies; a real Mac opened a draft written there.
+    # Its sandbox container's Data/Movies is the same folder seen through a link, so it is only a fallback.
+    for p in ('~/Movies/CapCut/User Data/Projects/com.lveditor.draft',
+              '~/Library/Containers/com.lemon.lvoverseas/Data/Movies/CapCut/User Data/Projects/com.lveditor.draft'):
+        p = os.path.expanduser(p)
+        if os.path.isdir(p):
+            return p
+    return None
 
 
 def write_draft_meta(draft_dir: str, name: str) -> None:
@@ -117,8 +123,9 @@ def save_draft_background(draft_id, draft_folder, task_id, project_name=None, au
         draft_dir = os.path.join(output_base_dir, folder_name)
 
         # Replace an earlier save of the same project, but never a project the member made in CapCut by hand.
+        # Checked for every folder, including an explicit draft_folder.
         if os.path.exists(draft_dir):
-            if capcut_projects_dir and not os.path.exists(os.path.join(draft_dir, HI5_MARKER)):
+            if not os.path.exists(os.path.join(draft_dir, HI5_MARKER)):
                 raise FileExistsError(f'CapCut already has a project named "{folder_name}" that was not made by '
                                       f'the bridge. Pick a different project name.')
             logger.warning(f"Deleting existing draft folder: {draft_dir}")

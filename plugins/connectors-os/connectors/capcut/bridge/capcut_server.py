@@ -27,7 +27,7 @@ from add_text_impl import add_text_impl
 from add_subtitle_impl import add_subtitle_impl
 from add_image_impl import add_image_impl
 from add_video_keyframe_impl import add_video_keyframe_impl
-from save_draft_impl import save_draft_impl, query_task_status, query_script_impl
+from save_draft_impl import save_draft_impl, query_task_status, query_script_impl, find_capcut_projects_dir
 from add_effect_impl import add_effect_impl
 from add_sticker_impl import add_sticker_impl
 from create_draft import create_draft
@@ -776,15 +776,8 @@ def query_script():
         return jsonify(result)
 
 def _get_capcut_desktop_projects_dir():
-    if os.name == 'nt':
-        p = os.path.expandvars(r"%LOCALAPPDATA%\CapCut\User Data\Projects\com.lveditor.draft")
-        if os.path.exists(p):
-            return p
-    else:
-        mac_p = os.path.expanduser('~/Library/Containers/com.lemon.lvpro/Data/Documents/JianyingPro/User Data/Projects/com.lveditor.draft')
-        if os.path.exists(mac_p):
-            return mac_p
-    return None
+    # One lookup for save, list and read, so they always agree.
+    return find_capcut_projects_dir()
 
 @app.route('/save_draft', methods=['POST'])
 def save_draft():
