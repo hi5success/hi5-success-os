@@ -34,7 +34,7 @@
       border-left: 6px solid var(--accent); border-radius: var(--radius); box-shadow: var(--shadow); opacity: 0; }
 .lt .name { font: 800 32px/1.1 var(--font-head); color: var(--text); }
 .lt .title { font: 500 20px/1.3 var(--font-body); color: var(--muted); margin-top: 4px; }
-.vertical .lt { max-width: 72%; bottom: 34%; }   /* above the captions and the apps' buttons */
+.vertical .lt { max-width: 72%; bottom: 26%; }   /* shortcut: 34% hit the jaw on a cropped talking head; check the snapshot and move it, never onto the face */
 
 /* end card: call to action, logo, and the member's disclosure line */
 .end { position: absolute; inset: 0; background: var(--brand); display: flex; flex-direction: column;
