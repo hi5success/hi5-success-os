@@ -1,10 +1,17 @@
 # Plugin spec: cloud video editing and bundled sample SOPs
 
 - **Date:** 2026-12-08
-- **Status:** Draft for Jacob's review. Not built. Not in the Brain.
+- **Status:** Direction approved by Jacob on 2026-12-08 (see Decisions). Spec not built yet.
 - **Plugins touched:** content-os (hi5-video-edit, hi5-youtube, hi5-content-plan). connectors-os unchanged.
 - **Builder:** Jacob in Claude Code, or a project thread on `hi5success/hi5-success-os`.
 - Anything not confirmed is marked **to check**.
+
+## Decisions (Jacob, 2026-12-08)
+
+1. **Cloud first, CapCut optional.** Members and the Hi5 video editing team both edit on the cloud path. CapCut is hand polish only.
+2. **Large files move by direct download and upload** with the member's own Google sign-in, not through the Google Drive connector.
+3. **The plugin repo stays public** so members can install and sync it. Nothing secret or private goes in it (see Guardrails).
+4. Test pulling a 2 to 5 GB raw video from Drive into a cloud thread (status under Flags, item 1).
 
 Two parts:
 1. **Cloud-first editing** for `/hi5-video-edit`. Today it edits in CapCut on the member's PC through the local bridge.
@@ -30,7 +37,7 @@ Member outcome: one recorded video becomes a reviewed long-form plus 5 short cli
 
 | # | Step | Where it runs | Tool |
 |---|---|---|---|
-| 1 | Find the raw files in the video's `Clips/` folder | Cloud thread | Google Drive connector (**to check:** large-file download into the thread, see Flags) |
+| 1 | Find the raw files in the video's `Clips/` folder and download them into the thread | Cloud thread | Drive connector to find the file id; Drive API direct download with the member's sign-in to move the bytes |
 | 2 | Transcript first, saved as `.txt` and `.srt` in `Exports/` | Cloud thread | The member's SOP choice: ElevenLabs, Descript, or Whisper |
 | 3 | Classify the video, read Style Guide, Video Preferences, Edit Log, row's Edit notes | Cloud thread | Notion connector |
 | 4 | Cut the long-form: trim dead air and retakes from the transcript, level audio, add captions if the SOP wants them | Cloud thread | FFmpeg |
@@ -38,9 +45,9 @@ Member outcome: one recorded video becomes a reviewed long-form plus 5 short cli
 | 6 | B-roll and music, only from sources the member has rights to | Cloud thread | FFmpeg overlay and audio ducking |
 | 7 | 5 clips, 9:16, captions burned in. **Reel 1 is always the intro hook.** | Cloud thread | FFmpeg |
 | 8 | Cover and thumbnail from the Cover Template | Cloud thread | Existing covers.md path |
-| 9 | Review copy (`-review`, smaller file) to Drive, link on the row, status Reviewing | Cloud thread | Drive connector |
+| 9 | Review copy (`-review`, smaller file) to Drive, link on the row, status Reviewing | Cloud thread | Drive API resumable upload |
 | 10 | Member approves in the thread or on the row | Member, any device | |
-| 11 | Finals to `Exports/` and `Exports/Short Form/` | Cloud thread | Drive connector |
+| 11 | Finals to `Exports/` and `Exports/Short Form/` | Cloud thread | Drive API resumable upload |
 | 12 | `/hi5-youtube` writes title, description, chapters, tags, then uploads scheduled-private with `publishAt` | Cloud thread | YouTube Data API with the member's one-time sign-in |
 
 Optional at step 9: "polish in CapCut". The thread hands off the cut list, graphics, and SRT; the member finishes by hand on Windows with the current CapCut bridge steps. Then the flow picks up at step 10.
@@ -59,7 +66,7 @@ No new skill. `/hi5-video-edit` gets a second edit path, picked from the member'
 | `hi5-video-edit/references/rights.md` (new) | Rights rule for B-roll, music, and images. See Guardrails. |
 | `hi5-youtube/SKILL.md` | Add the cloud uploader as a second upload path, detected by its tool or env var. All current upload rules stay. |
 | `hi5-content-plan/references/bridges.md` | Add "Cloud thread" as an environment, with how to detect FFmpeg and the YouTube token. |
-| Hard rules block (every content skill) | "Files go straight into the member's synced folder, never through the Drive connector" must change for cloud threads. Proposed: "On a computer, files go into the synced folder. In a cloud thread, files go to the member's Drive through the Drive connector, into the video's existing folder." |
+| Hard rules block (every content skill) | "Files go straight into the member's synced folder, never through the Drive connector" must change for cloud threads. Approved direction, new text: "On a computer, files go into the synced folder. In a cloud thread, video files move by direct download and upload with the Drive API and the member's sign-in, into the video's existing folder, never through the Drive connector (it can find files and give links only)." |
 
 ## Inputs
 
@@ -112,7 +119,7 @@ Same rules as today: read the transcript against the script, fix names and numbe
 Jacob's question: can this run in the cloud, or does a computer have to be on? **It can run in the cloud.** The upload is one API call from the thread with a saved sign-in. The approval can come from the member's phone. The publish time is handled by YouTube (`publishAt`), so nothing has to be on at publish time either.
 
 **The one-time sign-in (recommended: A)**
-- **A. The member's own Google Cloud project** (what the current connector already uses), with its OAuth client ID, client secret, and refresh token saved once as environment variables in the member's Claude project cloud environment. The member enters them in settings, never in the chat. The thread reads them, gets an access token, and uploads.
+- **A. The member's own Google Cloud project** (what the current connector already uses), with the YouTube upload scope and a Drive scope on the same sign-in, so one token moves the files and uploads the video. The OAuth client ID, client secret, and refresh token are saved once as environment variables in the member's Claude project cloud environment. The member enters them in settings, never in the chat. The thread reads them, gets an access token, and uploads.
 - **B. A Hi5-owned, Google-verified app** with a sign-in page. Easiest for members (one "Sign in with Google" click) but Hi5 must run a server that holds every member's token and pass Google's app verification for the YouTube scopes. Bigger build and a data-security job. Later, not now.
 - **C. A third-party tool's upload** (for example vidIQ's upload tool, or Make). Works, but adds a paid dependency and a second place members' channels are connected. Fallback only.
 
@@ -131,6 +138,7 @@ Jacob's question: can this run in the cloud, or does a computer have to be on? *
 - **Remotion license:** free for individuals and small companies; larger companies need a paid license. **To check** the current team-size limit on remotion.dev and say it in the lesson. Hi5's own team use may need a license.
 - All current hard rules: pre-review check, Fair Housing on real estate (maps show places and drive times, never who lives there), no income or results claims, no invented facts, no em dashes, graphics never over a face.
 - Never rename a folder. Never delete raw files. The review copy is replaced, not the raw.
+- **Public repo.** The plugin repo is public on purpose. Never commit a token, key, client secret, password, member data, client names, or real recordings. Sample SOPs and examples use made-up businesses (for example "Demo Realty"). Recommend a CI step that scans for key patterns.
 - Secrets live only in the cloud environment settings. Never ask for a token, key, or password in the chat, never write one to Notion or Drive.
 - Team editors work only in the client folder they were given.
 - Never claim FFmpeg, Drive, or YouTube did something the tool output does not show.
@@ -198,11 +206,16 @@ Option for later: a `/hi5-sop` skill in business-os for every department (real e
 
 # Open questions and flags
 
-1. **Drive to cloud thread, large files (blocker for Lessons 5 and 6).** Can the Google Drive connector download a 2 to 5 GB raw video into a thread, and upload a final back? **To check** with a real file. Fallbacks: A) the Drive API with the member's same Google project (add the Drive scope to the YouTube sign-in), B) the member uploads straight into the thread, C) record shorter takes.
+1. **Drive to cloud thread, large files.** Tested 2026-12-08, partly:
+   - **The Drive connector cannot move video files.** Its download tool returns the whole file as base64 text into the chat, so even a 200 MB file is out of reach, never mind 2 to 5 GB. It is fine for finding files and getting ids and links. This confirms the direct download decision.
+   - **A cloud thread has room for the work.** This thread had 4 CPUs, 15 GB of memory, about 59 GB of free disk, and FFmpeg already installed. **To check** that member threads get the same.
+   - **FFmpeg speed on that thread** (1080p test video): a 9:16 clip encoded at about 2.5 times real time (120 seconds of source in 48 seconds). A full 16:9 1080p re-encode with loudness levelling ran at about 2 times real time (120 seconds in 58 seconds), so a 20 minute video takes roughly 10 to 15 minutes. Fine for a thread that runs while the member is away. **To check** with real footage.
+   - **Not yet tested: the direct download itself.** It needs a Google sign-in with a Drive scope saved in the project's cloud environment. Next step: Jacob adds the test sign-in (see the open ask), then the thread downloads a 2 to 5 GB raw video and uploads a review copy back.
+   - **Scope to check:** reading files the member uploaded by hand needs `drive.readonly` or full `drive`, which Google calls restricted scopes. For a member's own unverified app this should work after the "unverified app" screen, but **to check**, and Testing mode still means a weekly re-sign-in.
 2. **Where the YouTube sign-in lives for members.** Environment variables in a Claude project's cloud environment are confirmed to exist. **To check:** that members on their own plans can set them, and the exact screens, for the vault guide.
-3. **Hard-rule change.** "Never through the Drive connector" is in every content skill's hard-rules block today. Part 1 needs it changed for cloud threads. Jacob to approve.
-4. **CapCut decision reversal.** The current plugin says "CapCut is the only video editor taught" and Remotion is tabled (2026-11-10). Part 1 reverses both. This needs a Brain decision memo with Jacob's OK.
-5. **Hi5 video editing team.** Recommend the team moves to the cloud path too (same skill, same files, no PC dependency), keeping CapCut for hand polish. Jacob to decide.
+3. **Hard-rule change.** Approved 2026-12-08. New text is in the "Skills inside" table.
+4. **CapCut decision reversal.** Approved 2026-12-08: cloud first, CapCut optional, Remotion back for cloud. Goes into the Brain as a decision memo.
+5. **Hi5 video editing team.** Approved 2026-12-08: the team uses the cloud path too.
 6. **Status mismatch.** The bootcamp SOP says copy in as **Draft**; sample detection looks for **Sample**. Recommend: the bundled file says Sample, and sample detection treats Draft with `[fill in` blanks the same way.
 7. **Which copy is the source.** The Notion template's sample rows and the plugin's `sop-samples/` will drift. Recommend the plugin file is the source and the Notion template row says "From Hi5 sample v1".
 8. **Remotion license** for members and for Hi5's own team. **To check.**
