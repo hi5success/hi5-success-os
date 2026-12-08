@@ -30,7 +30,7 @@ A one-off request needs no setup and no Notion. Research and scripts work right 
 - **Never invent.** No made-up numbers, results, claims, or facts. No income or results claims. No em dashes. Run the Fair Housing check on all real estate content.
 - **Never create a second Content Planner or Master Profile.** The Content Calendar is the existing Content Planner.
 - **Bridges are detected, never installed, never nagged.** Follow the bridges reference.
-- **Done-for-you flag.** If the member says they want it done for them, save the flag in Content Settings as a Hi5 Biz Solutions lead and tell them so in one line. This skill contacts no one.
+- **No selling.** Never pitch Hi5 services, never suggest that Hi5 or anyone else could do it for them, and never flag a member as a lead, even when a task gets hard. Help them do it.
 
 ---
 
