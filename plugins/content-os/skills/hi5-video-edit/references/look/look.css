@@ -14,7 +14,7 @@
   --shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
   --cap-size: 64px;        /* captions: at least 6% of the frame height on a phone */
   --cap-bottom: 11%;       /* 16:9; vertical uses --cap-bottom-v (keeps clear of the app buttons) */
-  --cap-bottom-v: 30%;
+  --cap-bottom-v: 20%;     /* below the chin on a cropped talking head, above the app buttons */
   --ease-in: 0.35s;        /* one entrance: slide 40px and fade */
   --ease-out: 0.25s;
 }

@@ -75,4 +75,5 @@ python "<skill>/scripts/make_project.py" "Edit/cut/cut_plan.json" --out "Edit/sh
 
 - `--fit cover` (default) fills the frame from the center, right for a talking head. For a screen share, use `--fit contain`, or ask the member which part of the screen to keep.
 - Captions sit higher on vertical, clear of the apps' buttons.
+- On a cropped talking head the face fills the frame: in the snapshot, captions must sit on the shirt, under the chin. If they touch the face, lower `--cap-bottom-v` in that project's look.css.
 - Lint, snapshot, preview the first one, get the OK, then render each to `Export/Shorts/Reel N - [hook] - [Video Title].mp4`.
