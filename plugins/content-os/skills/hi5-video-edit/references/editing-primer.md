@@ -70,6 +70,17 @@ Before any motion, render each graphic as a still on its real frame (the storybo
 6. Any anti-AI tell from 3c?
 For a bigger review, the impeccable design skill (critique) can be used on the stills when it is installed.
 
+## 3e. One system, real things (rules adapted from Taste Skill, MIT; see NOTICE.md)
+- **One system per series:** one card style, one corner-radius scale, one heading scale, one accent. Panels at most two deep (never a box inside a box inside a box).
+- **Shared edges:** every graphic in a scene sits on the same left and right margin lines. Nothing drifts off to one side, nothing tilted, staggered, cut off or overlapping by accident.
+- **Every visual fills its space:** no empty or flat placeholder backgrounds; if a clip or effect fails, a real still takes its place.
+- **No label explaining a picture:** don't caption b-roll with what the viewer can already see ("a lake"). A place name or a fact is fine when it adds something.
+- **Real over drawn:** real photos and footage over illustrations; real logos and icons in their own colors, never a drawn look-alike.
+- **Motion with restraint:** each scene enters once; one or two standout moments per section; looping motion cycles in 2.5 to 4 s; no fade-in on every element, no random blinking, no parallax on text.
+- **No violet or lavender** in the design unless it is the member's brand color.
+- **Words on screen:** headings name the thing; no stock phrases ("unlock", "elevate", "seamless", "dive in", "game-changer"); a fact is worded the same way every time it appears.
+- **Take the feel, not the thing:** learn from references, but never copy their graphics, words or signature effect.
+
 ## 4. B-roll and sound
 - B-roll for every place or topic named: the member's own footage first, then free stock downloaded on their computer, with credits saved. Generic stock is never labeled as the real place.
 - Muted b-roll, a slow push, and cut on the word.
