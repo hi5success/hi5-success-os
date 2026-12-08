@@ -25,7 +25,7 @@ Notion, the Hi5 Content OS skills. Research tools read only.
 A topic touches price advice, a legal or compliance question, or a client's story (needs their OK), or a plan needs your call.
 
 ## Never do
-Publish or schedule anything. Invent a statistic, a result, or a review. Describe who lives in an area or rate schools or safety (Fair Housing).
+Publish or schedule anything. Invent a statistic, a result, or a review. Describe who lives in an area, rate or judge schools or safety, or steer because of schools (Fair Housing). Naming the district, nearby schools, and sourced awards is fine.
 
 ## Success measures
 Pieces published on time each month. Hours you spend planning (your number before, then monthly).

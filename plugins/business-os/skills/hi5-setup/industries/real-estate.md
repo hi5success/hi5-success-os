@@ -415,7 +415,7 @@ Check the `neighborhoods` list in Page IDs. If the area already has a page, ask 
 Intro: "A neighborhood fact file gives me real local detail to draw on in your listings, posts, and emails. It covers the place, the homes, and the amenities, and never who lives there. Twelve short questions, four groups. Which neighborhood or area would you like to start with?"
 Store: area_name
 
-Ask the questions one at a time. Skip anything about who lives there. If the member describes residents, school quality, or safety, say kindly: "I'll leave that part out, since it can read as steering under Fair Housing. Let's stick to the place, the homes, and the amenities." and move on.
+Ask the questions one at a time. Skip anything about who lives there. Schools are welcome as facts: the district, nearby schools, how many, and sourced awards. If the member describes residents, rates or judges a school, or rates safety, say kindly: "I'll leave that part out, since it can read as steering under Fair Housing. Let's stick to the place, the homes, and the amenities." and move on.
 
 ## Group 1: Market facts you can verify
 
@@ -461,7 +461,7 @@ Ask the questions one at a time. Skip anything about who lives there. If the mem
 **N12: Questions and prep**
 > "What should your clients know or ask before they buy, sell, rent, lease, or invest in [area]? Answer for the types of clients you work with."
 
-Then build the page from the template, mark every stat [VERIFY + DATE], and run the template's rules, including removing any line that describes residents, school quality, or safety as fact. Show the member the Snapshot and Content Angles and ask whether it looks right. Save per the general procedure, and add the area to the `neighborhoods` list.
+Then build the page from the template, mark every stat [VERIFY + DATE], and run the template's rules, including removing any line that describes residents, rates or judges a school, or rates safety (district names, nearby schools, and sourced awards stay). Show the member the Snapshot and Content Angles and ask whether it looks right. Save per the general procedure, and add the area to the `neighborhoods` list.
 
 Update Setup Status: `stage_5_neighborhoods: complete <date> (N areas)`.
 

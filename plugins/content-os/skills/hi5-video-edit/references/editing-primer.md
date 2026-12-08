@@ -92,7 +92,7 @@ For a bigger review, the impeccable design skill (critique) can be used on the s
 
 ## 6. Truth on screen
 - Every number has a dated source on screen, or it is a teaser ("$XXX,XXX: watch to learn the value"). Never a made-up figure, and never "[confirm]" in a review copy.
-- Real estate: show places, never who lives there. No school or safety ratings, and no results promises.
+- Real estate: show places, never who lives there. No school or safety ratings (district names and sourced awards are fine), and no results promises.
 
 ## 7. Before the member sees it
 Run the six quality gates (step4-build.md). Then watch it as a stranger: would the first 5 seconds make you stay? If not, fix the hook before anything else.

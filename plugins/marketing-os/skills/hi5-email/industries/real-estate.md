@@ -50,6 +50,6 @@ Describe the market, the property, and the amenities. Never describe who lives s
 Run every draft through this scan before it is shown, and fix any line that fails. Say in one line what you changed.
 - No steering: nothing that suggests an area, a school, or a building is better or worse for a kind of person.
 - No preference or limitation: nothing that favors or discourages any group, and no wording that points to a protected class (race, color, religion, sex, disability, familial status, national origin, and any others in the member's state, see the Compliance page).
-- Never describe who lives in an area, and never rate schools or safety. Point to official sources instead.
+- Never describe who lives in an area, and never rate or judge schools or safety. Naming the district, nearby schools, and sourced awards is fine. Point to official sources.
 - Describe the home, the amenities, and the place, not the people they suit.
 - Segments and send lists use business facts (what someone downloaded, when they last replied), never who someone is or where they are from.

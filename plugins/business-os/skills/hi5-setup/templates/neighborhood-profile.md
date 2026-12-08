@@ -27,6 +27,6 @@ This page is a reference that listing, social, SEO, website, and email skills pu
 
 ## Rules for building the page
 - Mark every statistic or number the agent gave with **[VERIFY + DATE]** (use today's date) so the agent knows to refresh it.
-- Before saving, remove any line that describes residents, school quality, or safety as fact. Replace it with a feature-based line about the place, or drop it.
+- Before saving, remove any line that describes residents, rates or judges a school, or rates safety. District names, nearby schools, counts, and sourced awards stay. Replace it with a feature-based line about the place, or drop it.
 - No steering language ("perfect for families", "safe neighborhood"). Follow the Compliance Guardrails page.
 - Use only what the agent told you. Do not add facts about the area that they did not give you.

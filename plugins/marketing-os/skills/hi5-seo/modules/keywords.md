@@ -26,7 +26,7 @@ Do not ask about the website platform, the Google Business Profile status, or la
 
 ### 2. Content topics
 3 to 5 topics for local search, with a mix of guides, local resources, and answers to the questions clients ask. Topics must follow the Compliance Guardrails:
-- **School district and neighborhood topics are allowed.** Good examples: how to find the school district for an address, with a link to the district's official boundary tool; how enrollment works, linking to the district; neighborhood guides about parks, trails, dining, commute routes, and the homes.
+- **School district and neighborhood topics are allowed.** Good examples: how to find the school district for an address, with a link to the district's official boundary tool; how enrollment works, linking to the district; which schools serve an area and sourced awards; neighborhood guides about parks, trails, dining, commute routes, and the homes.
 - **Never** rate or describe the quality of schools, state crime or safety as fact, or describe who lives in an area or who a place suits.
 - For other industries, never promise outcomes or invent proof.
 

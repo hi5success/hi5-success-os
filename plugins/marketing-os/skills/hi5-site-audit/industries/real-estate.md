@@ -33,7 +33,7 @@ Read the visible copy of every audited page. Flag these as findings to review, w
 - **Outcome promises and rates:** "guaranteed sale", "will appraise", "sell in X days", or quoted rates.
 - **Disclosure and notices:** the member's `disclosure_line_full`, Equal Housing wording, and every notice in `required_notices` that the member said they use on the web, in the footer or on the pages they named. Never say whether a notice is legally required. Follow the member's list.
 - **Data and photos:** listing data shown from a source the member is not licensed to use.
-School district and neighborhood topics are allowed as content when they are neutral and point to official sources, and they are good for local search. Describe the place, the homes, and the amenities. Never describe the people.
+School district and neighborhood topics are allowed as content when they are neutral and sourced (the district, nearby schools, awards), and they are good for local search. Describe the place, the homes, and the amenities. Never describe the people.
 
 ## Fix-list wording
 Write the rewrite suggestions in the member's voice and follow the Compliance Guardrails page.

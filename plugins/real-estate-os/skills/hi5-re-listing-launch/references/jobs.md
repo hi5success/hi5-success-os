@@ -14,7 +14,7 @@ Deliver:
 2. **MLS remarks**, under 250 words or the member's `mls_remarks_limit`. Lead with the strongest feature, then flow room by room in the order a buyer would walk it, then updates, then location. Every sentence carries a fact.
 3. **A social version**, under 150 words, with more personality and one clear call to action (book a showing, DM a keyword, or come to the open house on a date).
 4. **One closing sentence** that paints a concrete scene of daily life using light, space, and flow, never the people in it.
-Specifics beat adjectives: "quartz island seating four", not "beautiful kitchen". If schools matter, list the assigned school names only if the member gives them, and say to verify with the district. Before finalizing, scan both versions for the banned words, any claim you were not given, and any who-it-suits phrase.
+Specifics beat adjectives: "quartz island seating four", not "beautiful kitchen". Schools: the district and assigned schools (only as the member gives them or the district lists them, with "verify with the district"), and sourced awards are fine; never a rating or opinion. Before finalizing, scan both versions for the banned words, any claim you were not given, and any who-it-suits phrase.
 
 ### 2. Five caption angles to test
 Five Instagram captions on one listing, each a different angle, labeled: **Curiosity** (a question or an unexpected detail), **Timing** (real urgency from facts only, such as an open house date or low inventory the member can back up, with no pressure language), **Daily life** (a specific moment shown through features), **Numbers** (a stat about the home or the market), and **Micro-story** (something true about the home's history, the renovation, or the street).

@@ -32,5 +32,5 @@ Run each command from the `remotion-videos` folder. The member reviews in the pr
 
 - Source and date range on screen ("Source: [member's MLS name], Nov 2026") and the member's disclosure line on the end.
 - Facts only: no predictions ("prices will rise"), no "best time to buy", no investment or results claims.
-- Fair Housing: areas by place name or ZIP as a location, never who lives there, no school or safety ratings, no "family-friendly" or "exclusive".
+- Fair Housing: areas by place name or ZIP as a location, never who lives there, no school or safety ratings (district names and sourced awards are fine), no "family-friendly" or "exclusive".
 - Whether the member's MLS allows its numbers in public videos is the member's call; if they are unsure, ask them to check with their broker before publishing.

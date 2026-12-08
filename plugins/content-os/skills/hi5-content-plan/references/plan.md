@@ -67,4 +67,4 @@ Never write captions. Never change a status past Not Started. Never schedule or 
 3. **Calendar.** Ask frequency, days, recording days, and the first ready-to-edit date. Then write the rows and create the folders.
 4. **Scripts.** One at a time. Always the full hook, then a full script or bullet points, as the SOP says.
 5. **Monthly.** Review results and feed them into the next plan.
-**Fair Housing (real estate):** places, homes, and amenities only, never who lives somewhere. Never rate schools or safety, and point to official sources.
+**Fair Housing (real estate):** places, homes, and amenities only, never who lives somewhere. Schools: the district, nearby schools, counts, and sourced public facts such as awards are fine; never rate or judge a school or steer because of schools. Never rate safety; point to official sources.

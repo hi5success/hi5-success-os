@@ -47,4 +47,4 @@ Offer only the choices that fit `client_categories`, plus A and E.
 Mark every number the member did not give as [VERIFY + DATE].
 
 ## SNAPSHOT SECTION
-A market snapshot of 3 to 5 bullets about the place, the homes or properties, and the market. Local references come from `primary_market`. Never describe residents, schools, or safety as fact.
+A market snapshot of 3 to 5 bullets about the place, the homes or properties, and the market. Local references come from `primary_market`. Never describe residents, rate or judge schools, or state safety as fact. District names, nearby schools, and sourced awards are fine.

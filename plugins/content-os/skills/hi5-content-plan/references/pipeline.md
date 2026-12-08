@@ -99,7 +99,7 @@ Before any role sets Reviewing, it runs this self-check on everything it wrote o
 1. **No invented commitments or reply promises.** No "I will send", "comment X and I will reply", "DM me and I'll send it", and no date or action the member did not give. Use a [confirm: ...] placeholder or drop the line.
 2. **No income or results claims.** No earnings claims, no promised or implied outcomes, no unsupported numbers.
 3. **No em dashes.**
-4. **Fair Housing on real estate content.** No steering, no preference or limitation, no describing who lives in an area, no rating of schools or safety, and no wording that points to a protected class. Listing content uses only facts the member gave.
+4. **Fair Housing on real estate content.** No steering, no preference or limitation, no describing who lives in an area, no rating or judging of schools or safety (naming the district, nearby schools, and sourced public facts such as awards is fine), and no wording that points to a protected class. Listing content uses only facts the member gave.
 5. **No invented facts.** Nothing the transcript, the notes, or the member did not supply.
 6. **The member's own Compliance page.** Read it and apply whatever disclosure and brokerage lines it lists, to captions, descriptions, graphics, and cover text (check the graphic itself, not only the caption). Never hardcode a brokerage or a disclosure into a skill. If the page does not exist, skip this line (setup already told the member once).
 Then add the Log line "check passed" (add "with N placeholders for the member" if any [confirm: ...] remain), and only then set Reviewing. If something cannot be fixed without the member, leave the placeholder, write it in Needs from member, and say so in the Log.

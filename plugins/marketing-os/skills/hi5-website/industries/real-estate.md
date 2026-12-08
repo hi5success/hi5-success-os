@@ -50,4 +50,4 @@ Examples of what to include by type: for buyers, a first-time buyer section if r
 - Multiple contact options
 - CTA button copy (3 options)
 
-Local market references woven into every page. Describe places, homes, and amenities. Never describe residents, school quality, or safety as fact.
+Local market references woven into every page. Describe places, homes, and amenities. Never describe residents, rate or judge schools, or state safety as fact. District names, nearby schools, and sourced awards are fine.
