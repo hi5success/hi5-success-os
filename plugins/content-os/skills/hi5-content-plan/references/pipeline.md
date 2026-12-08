@@ -61,7 +61,7 @@ Sections in this order: Script and production notes, Edit notes, Captions, Title
 
 ## When a person does the role
 The person works in the row's folder and in Notion. Claude picks up from what they leave.
-- **Video editing (a person):** they drop the finished export in the row's Export folder (short-form files in Export/Shorts) and, if they have one, the transcript as a file in the same folder. They tick Edit done (and Transcript saved if they saved one), and set Reviewing. Claude never edits. If no transcript file is there, Claude writes "Needs from member: the transcript file, or paste it" and skips the text steps for that row.
+- **Video editing (a person):** they drop the finished export in the row's Export folder (short-form files in Export/Shorts) and, if they have one, the transcript as a file in the project's Transcripts folder (or Export). They tick Edit done (and Transcript saved if they saved one), and set Reviewing. Claude never edits. If no transcript file is there, Claude writes "Needs from member: the transcript file, or paste it" and skips the text steps for that row.
 - **Social media (a person):** they write the captions in the row's Captions section, make the graphics, drop them in the row's Export folder, tick Captions drafted, and set the next status. At Optimizing they schedule and set Scheduled.
 - **YouTube long-form (a person):** they write the title, description, chapters, and tags in the row's Title and description section, tick it, upload and schedule in YouTube, and set Scheduled.
 - **Blog (a person):** they write the post in a Blog row and set it ready for review.

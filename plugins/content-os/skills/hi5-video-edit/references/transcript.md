@@ -1,6 +1,6 @@
 # Transcript
 
-Every edited video gets its transcript saved as files in the project's Export folder, every time: `[Video Title] - Transcript.txt` (timestamped lines like `[00:00:12] text`) and `[Video Title] - Transcript.srt`. The YouTube title, description, chapters, captions, and the blog are written from it, so nobody waits hours for YouTube's captions. For a clip or short, save it next to that video.
+Every edited video gets its transcript saved as files in the project's `Transcripts/` folder, every time: `[Video Title] - Transcript.txt` (timestamped lines like `[00:00:12] text`) and `[Video Title] - Transcript.srt`. The YouTube title, description, chapters, captions, and the blog are written from it, so nobody waits hours for YouTube's captions. For a clip or short, save it in the same folder, named like the reel (`Reel 1 - [hook] - [Video Title] - Transcript.txt`).
 
 Use the first path that is available, in this order.
 
@@ -13,7 +13,7 @@ Use the first path that is available, in this order.
 Make the files with:
 
 ```
-python "<skill>/scripts/export_transcript.py" "Edit/cut/words.json" --out "Export/[Video Title] - Transcript"
+python "<skill>/scripts/export_transcript.py" "Edit/cut/words.json" --out "Transcripts/[Video Title] - Transcript"
 ```
 
 After the edit is approved, run it again on `Edit/cut/cut_words.json` so the times match the final video.

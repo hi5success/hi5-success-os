@@ -10,26 +10,27 @@ Content/
       B-Roll/                    <- photos and videos for the edit, and the graphics Claude makes
         Footage/                 <- optional: the member's own B-roll
         Made by Claude/          <- optional: Claude Motion videos, motion graphics, and stills
+      Transcripts/               <- every transcript of this project, long-form and shorts
+        [Video Title] - Transcript.txt
+        [Video Title] - Transcript.srt
       Export/
         [Video Title] - Final.mp4
         [Video Title] - Thumbnail.png
-        [Video Title] - Transcript.txt
-        [Video Title] - Transcript.srt
         Shorts/                  <- only for reels cut from a long-form
           Reel 1 - Intro Hook - [Video Title].mp4
           Reel 1 - Intro Hook - [Video Title] - Cover.png
   Brand/                         <- cutouts, reference photos, cover examples, Video Preferences.md
 ```
 
-A short-form-only video (no long-form) has no Shorts folder: its final, cover, and transcript go straight into its own Export folder.
+A short-form-only video (no long-form) has no Shorts folder: its final and cover go straight into its own Export folder, and its transcript into its Transcripts folder.
 
 ## Rules
 - **Never rename a folder after it is created.** Projects made before Content OS 2.2.0 use `Exports` and `Exports/Short Form`. When those exist, keep using them for that project and never rename them. New projects use `Export` and `Export/Shorts`.
 - If the name already exists, add " 2". Never merge into an existing project.
-- The Blog Writer and the YouTube role read the transcript from Export.
+- The Blog Writer and the YouTube role read the transcript from Transcripts (older projects: Export).
 - Brand photos stay in Content/Brand/ (Cutouts, Reference photos, Cover examples).
 - Statics and carousels use a project folder with Assets and Export.
-- Transcripts, covers, and finals are files in Export, next to the video they belong to. There is no separate Transcript or Covers folder.
+- Transcripts go in the project's Transcripts folder (a reel's is named like the reel). Covers and finals are files in Export, next to the video they belong to. Projects that already keep transcripts in Export stay as they are.
 - Only create the folders the roles in use need. No video editing means no Clips, B-Roll, or Shorts folders.
 - **No synced folder:** skip the folders and ask the member for links.
 

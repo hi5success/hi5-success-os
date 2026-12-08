@@ -25,7 +25,7 @@ If a call succeeds, move on. Do not ask the member to confirm it again.
 
 ## Transcript and export
 The synced folder is where files live (the folders reference). Footage, the video's Edit folder, and finished exports go in the project's folder.
-- **Transcript:** the Video Editor saves it as files (.txt and .srt) in the Export folder, next to the video, every time. The paths, in order, are in ../../hi5-video-edit/references/transcript.md: Whisper on the computer (free), a transcript connector the member has, or a paste. Log which path was used.
+- **Transcript:** the Video Editor saves it as files (.txt and .srt) in the project's Transcripts folder, every time. The paths, in order, are in ../../hi5-video-edit/references/transcript.md: Whisper on the computer (free), a transcript connector the member has, or a paste. Log which path was used.
 - **Rendering:** /hi5-video-edit renders the finished video straight into the row's Export folder after the member approves the preview.
 
 ## What each bridge does

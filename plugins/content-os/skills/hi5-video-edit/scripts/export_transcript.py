@@ -1,7 +1,7 @@
-"""Write the transcript files for Export/ from word times.
+"""Write the transcript files for Transcripts/ from word times.
 
 Usage:
-    python export_transcript.py WORK/cut/cut_words.json --out "Export/[Video Title] - Transcript"
+    python export_transcript.py WORK/cut/cut_words.json --out "Transcripts/[Video Title] - Transcript"
 
 Writes .txt (one line per sentence, "[00:00:12] text") and .srt (cues of up to 2 lines, about 7 words each).
 Use cut_words.json for a finished edit (times match the final video), words.json for the raw recording.

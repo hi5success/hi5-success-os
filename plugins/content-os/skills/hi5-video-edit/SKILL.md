@@ -100,7 +100,8 @@ Next to the video's `Clips/` folder, make `Edit/` and keep everything there, so 
     storyboard/     storyboard.html, picks.json, approved-frames/
     broll/          b-roll clips and credits.md (source and license of each)
     upgrades/       Higgsfield results                               (only if used)
-  Export/           finals, transcript, cover
+  Transcripts/      the .txt and .srt transcripts (long-form and reels)
+  Export/           finals, cover
   Export/Shorts/    the short clips
 ```
 

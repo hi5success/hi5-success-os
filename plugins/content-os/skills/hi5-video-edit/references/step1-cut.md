@@ -15,7 +15,7 @@ python "<skill>/scripts/transcribe.py" "Clips/part1.mp4" "Clips/part2.mp4" --out
 - List the raw files in the order of the video. Set `--language` when you know it.
 - Long footage: run it in the background and tell the member about how long (a quarter to a half of the video's length on a normal laptop).
 - Writes `words.json` (each word with its file, start, end) and `transcript.txt` (lines with word numbers like `#120-137` and `...pause 1.4s` marks).
-- Save the transcript to `Export/` right away (references/transcript.md).
+- Save the transcript to `Transcripts/` right away (references/transcript.md).
 
 ## 2. Plan the cut against the script
 
