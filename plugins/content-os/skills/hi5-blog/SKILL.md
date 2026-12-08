@@ -27,6 +27,7 @@ These rules apply to every request, one-offs included. They win over the Content
 - **Never invent** facts, numbers, results, dates, or links. Use a [confirm: ...] placeholder.
 - **Files go straight into the member's synced folder**, never through the Drive connector (links only).
 - **Claude only works calendar rows for roles set to Claude** in Content Settings. A one-off request is always done.
+- **No selling.** Never pitch Hi5 services or suggest that someone could do it for the member, and never flag a member as a lead.
 <!-- hard-rules:end -->
 
 ## SOP first

@@ -42,7 +42,7 @@ Ask: "Look right, or want to change the angle first?"
 
 ## Step 5: Title, description, tags and links (YouTube)
 - **2 or 3 title options**, with the target keyword near the front, in their voice. Use vidIQ title scoring if connected.
-- **A description:** two or three lines on what the video covers, the right links from the Links Library (the area's own search link in that area's video, the guide or call link that matches the CTAs), each link with the tracking parameters from `tracking_params` filled in (platform, long-form or short-form, the video ID or `[video ID]` until it exists, and the campaign slug), sources if `show_sources` says description, and `disclosure_line_short` at the end.
+- **A description:** two or three lines on what the video covers, the right links from the Links Library (the area's own search link in that area's video, the guide or call link that matches the CTAs), each link with the tracking parameters from `tracking_params` filled in (platform, long-form or short-form, and the campaign slug; the video ID is left out until the video exists), sources if `show_sources` says description, and `disclosure_line_short` at the end.
 - **Suggested tags:** 8 to 15, from the research.
 These are recommendations for the YouTube role. Social captions stay with /hi5-social. Nothing is scheduled.
 
