@@ -30,6 +30,8 @@ export function uploadStatus(privacy, publishAt, postNow, now = Date.now()) {
 }
 
 export function mediaInside(file, roots) {
-  const f = path.resolve(file).toLowerCase() + path.sep;
-  return roots.some(r => f.startsWith(path.resolve(r).toLowerCase() + path.sep));
+  // Drive-letter paths use Windows rules on any OS, so the CI runner (Linux) checks them the same way.
+  const p = /^[a-zA-Z]:[\\/]/.test(file) ? path.win32 : path;
+  const f = p.resolve(file).toLowerCase() + p.sep;
+  return roots.some(r => f.startsWith(p.resolve(r).toLowerCase() + p.sep));
 }
