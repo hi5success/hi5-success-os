@@ -127,7 +127,7 @@ An edit is six small jobs, never one big one. Each works on its own ("just cut t
 
 **Every long-form** gets the full edit: b-roll on every picturable line, a graphic on about a quarter of the beats (numbers, lists, things you can picture), punch-ins, a hook in the first 3 seconds, a motion-graphic close, and music under the voice. **Captions go on shorts only** unless the preferences ask for them. **Beginner vs Pro** only changes the look. Offer AI upgrades once, at the end.
 
-**Computer profile** (setup prints it): `light` (8 GB) runs one edit at a time and never transcribes and renders together, and offers the free Groq key; `standard` (16 GB) allows 2 edits at once; `full` has no limit. Follow it before starting a second edit.
+**Computer profile** (setup prints it): `light` (8 GB) runs one edit at a time, never transcribes and renders together, renders in low-memory mode, and offers the free Groq key; `standard` (16 GB) renders with 1 worker, one render at a time; `full` uses the defaults. Follow it before starting a second edit.
 
 **Style library (coming):** when the member asks for a named style ("use the Hi5 Bold style"), look for its recipe in `Content/Brand/Video Look/styles/[name].md` (or the Hi5 library when it ships) and apply it in the member's colors and fonts. If there is no recipe, say so in one line and use their look.
 

@@ -65,7 +65,7 @@ Give the member the address (open it in the built-in browser for them when you c
 
 ## 5. Render (after the member approves)
 
-On the `light` computer profile, never render while a transcription runs, and add the render's worker flag set to 1 (check `render --help` for its name).
+Follow the computer profile (setup.md, 3b): `light` adds `--low-memory-mode` and never renders while a transcription runs; `standard` adds `--workers 1` and runs one render at a time; `full` uses the defaults. Check `render --help` first, since flags change.
 
 Ask once: "I'll render at 1080p. Want a faster smaller copy for review, or 4K?" Run `npx --yes hyperframes@latest render --help` first (flags change between versions). Inside `Edit/video`:
 

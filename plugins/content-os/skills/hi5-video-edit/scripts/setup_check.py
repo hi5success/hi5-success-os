@@ -175,10 +175,11 @@ def profile(gb: float) -> tuple[str, str]:
     """The computer's editing profile: name and what it means (saved as video.computer_profile)."""
     if 0 < gb <= 10:
         return "light", ("one edit at a time; transcribe, then render (never both at once); offer the free Groq key "
-                         "for faster transcription; draft previews; render with 1 worker")
+                         "for faster transcription; draft previews; render with --low-memory-mode")
     if gb <= 20:
-        return "standard", "Whisper on this computer; up to 2 edits at once"
-    return "full", "Whisper on this computer; several edits at once"
+        return "standard", ("Whisper on this computer; render with --workers 1; one render at a time "
+                         "(a second edit may transcribe while it renders)")
+    return "full", "Whisper on this computer; render with the default workers; several edits at once"
 
 
 def main() -> None:

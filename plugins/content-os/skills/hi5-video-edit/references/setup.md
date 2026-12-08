@@ -42,9 +42,11 @@ Windows PowerShell shows normal progress from Python, Node and the downloads in 
 
 ## 3b. The computer profile and fast transcription
 The report ends with a line like "Computer: 16 GB memory, 8 cores. Profile: standard (...)". Save it as `computer_profile` in the preferences file and follow it:
-- **light** (about 8 GB): one edit at a time; transcribe, then render, never both at once; draft previews; render with 1 worker. Offer the fast option below during setup.
-- **standard** (about 16 GB): Whisper on the computer, up to 2 edits at once.
-- **full** (more): several at once.
+- **light** (about 8 GB): one edit at a time; transcribe, then render, never both at once; draft previews; render with `--low-memory-mode`. Offer the fast option below during setup.
+- **standard** (about 16 GB): Whisper on the computer; render with `--workers 1`; one render at a time (a second edit may transcribe meanwhile).
+- **full** (more): default render workers, several edits at once.
+
+Why (measured on a 40 s video): a render with the default workers adds about 6.6 GB of memory, with 1 worker about 2.7 GB (and takes about twice as long); Whisper adds about 1.5 GB. Close other big apps on an 8 GB computer while editing.
 
 **Fast transcription (optional, free):** Groq runs the same Whisper model online in seconds. The free plan needs no card (about 2 hours of audio an hour, 8 hours a day); only a small audio file is sent, and Groq says it does not keep it. Offer it on `light`, or later if the member says the computer feels slow:
 1. "Go to console.groq.com, sign in with Google, open API Keys, click Create API Key, and copy it."
