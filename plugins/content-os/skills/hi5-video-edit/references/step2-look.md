@@ -1,6 +1,19 @@
-# Step 2: the video look (design system)
+# Job 3: the video look (design system)
 
 Goal: every video looks like the same channel. The look sets colors, fonts, caption style, how things move, where the speaker sits, and a ready component for each graphic used often. Without one, graphics fall back to a generic AI look.
+
+## Style references: "show me what you like" (every member, first run)
+Taste comes from examples. Ask for 2 to 4 (more is fine), any mix of:
+| They give | What Claude does |
+|---|---|
+| **Screenshots or images** | Look at them directly. |
+| **Pinterest pins or boards** | Open the link and look at the pin images. A board: the first 6 to 10 pins. If it will not open (sign-in wall), ask for screenshots. |
+| **A website** | Screenshot it at 1920 wide (Playwright, or the browser tool) and read its real colors and fonts from the page, not from the screenshot. |
+| **A sample video file** (short or long) | Grab a frame every few seconds with FFmpeg (`ffmpeg -i "sample.mp4" -vf fps=1/3,scale=960:-1 "Edit/look-refs/f%02d.jpg"`) and look at the frames with graphics on them. |
+| **A video link** (YouTube, Instagram, TikTok) | Download it on the member's computer when the site allows it, and grab frames the same way; if not, ask for 2 or 3 screenshots of the moments they like (a timestamp each helps). |
+Save every reference in the series' `style-refs/` folder (a link goes in `style-refs/links.md` with the date).
+
+**Describe the look back before saving anything**, in 4 to 6 plain lines, and ask "Is that it?": for example "Dark, near-black backgrounds with one sage accent; big serif headlines, small clean body text; graphics slide in fast and settle softly; lots of empty space; numbers shown huge; the speaker framed in a rounded box." Fix what they correct, then build the look from it (below) and show 3 test stills (a title, a big number, a list) in it.
 
 ## Beginner: the ready-made Hi5 look (default)
 
