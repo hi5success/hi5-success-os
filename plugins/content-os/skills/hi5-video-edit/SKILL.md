@@ -104,7 +104,7 @@ Next to the video's `Clips/` folder, make `Edit/` and keep everything there, so 
   Export/Shorts/    the short clips
 ```
 
-Scripts live in this skill's `scripts/` folder. Run them with `python` (Mac: `python3`), put every path in quotes, and run from the video's folder.
+Scripts live in this skill's `scripts/` folder. Never delete or overwrite the raw footage; re-renders replace only the files in `Export/`. Run them with `python` (Mac: `python3`), put every path in quotes, and run from the video's folder.
 
 ## The steps
 | # | Step | What the member does | Detail |

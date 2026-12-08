@@ -14,6 +14,10 @@ A plain file at `Content/Brand/Video Preferences.md` in the member's root (for a
 - When the member corrects an edit and says it applies every time, offer to add it as one line. One line per lesson. Never remove a line without their OK.
 - This file is for editing style only, never passwords, logins, or personal information.
 
+## Hook and ending (ask once per brand, save in Video Preferences)
+- "How should your videos open?" (straight into the payoff, a bold claim you can back up, a question, a result first). Default: open on the payoff, not on a question.
+- "How should they end?" (call to action, a question for the comments, a next-video tease). Default: one call to action, then the end card.
+
 ## Built-in defaults
 - **Never put graphics, text, captions, stickers, or a logo over the speaker's face or anyone else's face.** Move it, shrink it, or cut to a full-screen graphic instead.
 - Captions never cover on-screen text that matters (a slide, a price, a sign). Move them up or skip that line.

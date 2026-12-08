@@ -44,6 +44,15 @@ npx --yes hyperframes@latest snapshot --at 5,60,120
 
 `lint` must show 0 errors; fix what `check` reports. Look at the snapshots (pick times with graphics): text readable, nothing over the face, nothing cut off, captions not covering a graphic. Run the pre-review check on every word on screen.
 
+**Quality gates.** The member sees nothing until all six pass. Fix and re-check; never show a preview that fails one:
+1. **Mechanics:** lint 0 errors, no black frames or gaps, audio and picture in sync, the length is right.
+2. **Story:** the hook lands in the first 3 seconds, every topic named in the script has its b-roll or graphic, and it ends on the call to action and end card.
+3. **Visual:** nothing covers a face, the text fits and is readable on a phone, the brand colors and fonts loaded (not a fallback font).
+4. **Audio:** the voice is clear, the music sits under it, and no clip's own sound leaks.
+5. **On-screen words:** captions (shorts) match the transcript, every number on screen has its source, and nothing is invented.
+6. **Cold viewer:** watched with no context, does the first 5 seconds make you want the rest? If not, tighten the hook.
+Write one line per gate in PROGRESS.md ("gates: 6/6").
+
 ## 4. Review in the preview (no render)
 
 ```
