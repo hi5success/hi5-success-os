@@ -69,3 +69,7 @@
 .card .pill { background: #fff; color: var(--brand); border-radius: 999px; padding: 26px 32px;
               font: 700 38px/1.2 var(--font-body); }
 .card .logo { position: absolute; right: 7%; bottom: 5%; max-height: 90px; max-width: 30%; }
+.card .watch { border: 3px solid var(--accent); border-radius: var(--radius); padding: 24px 28px; margin-bottom: 44px; width: 100%; }
+.card .watch .kicker { font: 700 32px/1.2 var(--font-body); color: var(--accent); text-transform: uppercase; letter-spacing: 2px; }
+.card .watch .vt { font: 800 52px/1.15 var(--font-head); color: var(--text); margin-top: 12px; }
+.card:has(.watch) .photo { width: 26%; }

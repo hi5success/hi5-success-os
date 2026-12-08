@@ -74,6 +74,12 @@ def main() -> None:
                         "--size", "1080x1920", "--calling-card", str(d / "card.json"), "--full-video", "Full"],
                        check=True, capture_output=True)
         page = (d / "v" / "index.html").read_text()
+        (d / "card.json").write_text(json.dumps({"photo": "me.jpg", "name": "D", "layout": "combined"}))
+        subprocess.run([sys.executable, str(HERE / "make_project.py"), str(d / "cut_plan.json"), "--out", str(d / "c"),
+                        "--size", "1080x1920", "--calling-card", str(d / "card.json"), "--full-video", "Full"],
+                       check=True, capture_output=True)
+        one = (d / "c" / "index.html").read_text()
+        assert 'data-duration="9.000"' in one and 'id="full"' not in one and 'class="watch"' in one, one[-800:]
         assert 'data-duration="12.500"' in page and 'id="full"' in page and "Demo &lt;Agent&gt;" in page, page[-800:]
     print("selftest ok")
 

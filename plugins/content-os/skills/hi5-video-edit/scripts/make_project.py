@@ -10,7 +10,8 @@ Usage:
 --end-screen makes the end card a 20 s YouTube end screen: text on the left, empty slots on the right
 where YouTube places the next-video and subscribe elements (added in YouTube Studio). Long-form only.
 --calling-card ends a short or reel on the member's calling card (4 s): round photo, name, title, contact
-pills, brokerage logo. The JSON holds photo, name, title, lines (list), logo, handle; paths are relative to
+pills, brokerage logo. The JSON holds photo, name, title, lines (list), logo, handle, and
+layout ("separate", the default, or "combined": the watch line sits on the calling card itself); paths are relative to
 the JSON file. --full-video "Title" puts a "Watch the full video on YouTube" card (3.5 s) before it, for a
 short cut from a long video. Shorts only; the YouTube end screen is for long-form.
 --range START END takes one part of the cut (seconds on the cut timeline): use it with --size 1080x1920
@@ -105,7 +106,8 @@ def main() -> None:
                      f'data-track-index="0"></video>')
     length = r1 - r0
     end = (20.0 if a.end_screen else END_SECONDS) if a.end_card else 0.0
-    full = FULL_SECONDS if a.full_video else 0.0
+    combined = bool(a.calling_card) and read_json(a.calling_card).get("layout") == "combined"
+    full = FULL_SECONDS if a.full_video and not combined else 0.0
     card_at = length + end + full
     end += full + (CARD_SECONDS if a.calling_card else 0.0)
     dur = length + end
@@ -145,7 +147,7 @@ def main() -> None:
                      f'<div class="disc">{html.escape(a.disclosure)}</div>{slots}</div>')
         js.append(f'tl.fromTo("#end",{{opacity:0}},{{opacity:1,duration:0.4}},{length:.3f});')
 
-    if a.full_video:
+    if a.full_video and not combined:
         e = html.escape
         handle = e(read_json(a.calling_card).get("handle", ""))
         clips.append(f'      <div id="full" class="full clip" data-start="{card_at - full:.3f}" data-duration="{full}" '
@@ -157,8 +159,10 @@ def main() -> None:
         cc, base, e = read_json(a.calling_card), a.calling_card.parent, html.escape
         img = lambda k, c: f'<img class="{c}" src="{link_asset(base / cc[k], assets)}" alt="">' if cc.get(k) else ""
         pills = "".join(f'<div class="pill">{e(x)}</div>' for x in cc.get("lines", []))
+        watch = (f'<div class="watch"><div class="kicker">Watch the full video on YouTube</div>'
+                 f'<div class="vt">{e(a.full_video)}</div></div>') if combined and a.full_video else ""
         clips.append(f'      <div id="card" class="card clip" data-start="{card_at:.3f}" data-duration="{CARD_SECONDS}" '
-                     f'data-track-index="6">{img("photo", "photo")}<div class="name">{e(cc.get("name", ""))}</div>'
+                     f'data-track-index="6">{watch}{img("photo", "photo")}<div class="name">{e(cc.get("name", ""))}</div>'
                      f'<div class="title">{e(cc.get("title", ""))}</div><div class="pills">{pills}</div>'
                      f'{img("logo", "logo")}</div>')
         js.append(f'tl.fromTo("#card",{{opacity:0}},{{opacity:1,duration:0.3}},{card_at:.3f});'
