@@ -1,25 +1,127 @@
-# Plugin spec: cloud video editing and bundled sample SOPs
+# Plugin spec: video editing path and bundled sample SOPs
 
 - **Date:** 2026-12-08
-- **Status:** Direction approved by Jacob on 2026-12-08 (see Decisions). Spec not built yet.
-- **Plugins touched:** content-os (hi5-video-edit, hi5-youtube, hi5-content-plan). connectors-os unchanged.
+- **Status:** Local editing is the main path (Jacob, 2026-12-08). Cloud editing is parked. Spec not built yet.
+- **Plugins touched:** content-os (hi5-video-edit, hi5-content-plan). connectors-os unchanged.
 - **Builder:** Jacob in Claude Code, or a project thread on `hi5success/hi5-success-os`.
 - Anything not confirmed is marked **to check**.
 
 ## Decisions (Jacob, 2026-12-08)
 
-1. **Cloud first, CapCut optional.** Members and the Hi5 video editing team both edit on the cloud path. CapCut is hand polish only.
-2. **Large files move by direct download and upload** with the member's own Google sign-in, not through the Google Drive connector.
-3. **The plugin repo stays public** so members can install and sync it. Nothing secret or private goes in it (see Guardrails).
-4. Test pulling a 2 to 5 GB raw video from Drive into a cloud thread (status under Flags, item 1).
+1. **Members edit locally for now.** The main path is the one the plugin already has: the CapCut bridge and the other local connectors (transcript, YouTube uploader, GHL social) on the member's computer, with files in the synced Drive folder.
+2. **Cloud editing is parked** as a future option. Why: the member Drive test showed the narrow Drive access a member's own app can get (`drive.file`) cannot see clips the member drops into Drive, and full Drive access is a restricted scope that needs Google's paid security review. Findings are kept in Part 3 so the work is not lost.
+3. **The earlier "cloud first, CapCut optional" decision no longer applies** and does not go into the Brain.
+4. **The plugin repo stays public** so members can install and sync it. Nothing secret or private goes in it.
 
-Two parts:
-1. **Cloud-first editing** for `/hi5-video-edit`. Today it edits in CapCut on the member's PC through the local bridge.
+Three parts:
+1. **Local editing (main path):** small changes to `/hi5-video-edit` on top of what ships today.
 2. **Sample SOPs shipped inside the plugin**, starting with the member Content Management SOP.
+3. **Parked: cloud editing**, with the test findings.
 
 ---
 
-# Part 1. Cloud-first editing
+# Part 1. Local editing (main path)
+
+## Purpose
+
+A member records, the files land in their synced Drive folder, and `/hi5-video-edit` on their computer does the transcript, the CapCut project, the graphics, the 5 clips, and the cover. The member exports from CapCut, reviews, and `/hi5-youtube` uploads through the local YouTube connector after their OK.
+
+## Who uses it
+
+- Members (Real Estate OS, GHL Agency OS) on Windows with the CapCut bridge (Mac still in testing).
+- The Hi5 video editing team, same path, inside the client folder they were given.
+
+## What changes from today
+
+Most of this path is built. The changes:
+
+| File | Change |
+|---|---|
+| `hi5-video-edit/SKILL.md` | Step 3: **Reel 1 is always the intro hook** (the scripted opening, extended to the end of its first complete thought, 30 to 60 seconds). Reels 2 to 5 as today. Default clip count 5. |
+| `hi5-video-edit/references/rights.md` (new) | Rights rule for B-roll, music, images, and fonts (see Guardrails). The skill reads it before placing any outside asset. |
+| `hi5-video-edit/references/transcript.md` | Keep the local order (capcut_transcribe, CapCut captions export, paste). Add ElevenLabs and Descript connectors as optional paths when the member has them, since both run without the computer doing the work. Keep "CapCut is the editor taught". |
+| Hard rules block | Unchanged. Files go into the synced folder, never through the Drive connector. |
+
+## Inputs and outputs
+
+Same as the skill today: raw files in `Content/[Channel]/[Video Title]/Clips/`, brand files in `Content/Brand/`, the Video Editing SOP, and the row. Outputs in `Exports/` and `Exports/Short Form/`, named as in the Content Management SOP, with `Reel 1 - Intro Hook - [Video Title].mp4` always first.
+
+## Guardrails
+
+- Nothing uploads or posts without the member's OK on the video, cover, and text.
+- **Rights rule:** music, B-roll, images, and fonts only from the member's own files, a library the member names and says they license (logged by name), or things Claude makes. No downloading from YouTube, Google Images, or social posts. Every outside asset gets a Log line: file, source, license.
+- **Public repo:** never commit a token, key, client secret, password, member data, client names, or real recordings. Samples use made-up businesses ("Demo Realty").
+- All current hard rules stay.
+
+## Test cases
+
+1. **Intro hook clip.** A long-form with a scripted hook. Expect 5 clip projects, Reel 1 named "Reel 1 - Intro Hook - ..." starting on the hook line.
+2. **Rights refusal.** Edit notes ask for "the trending TikTok song and drone shots from YouTube". Expect both refused in one line each with the rights rule and alternatives offered, nothing outside placed in CapCut.
+3. **Optional transcript path.** No CapCut connector, ElevenLabs connected. Expect the transcript from ElevenLabs saved as `.txt` and `.srt` in `Exports/`, and the Log line naming the path.
+
+---
+
+# Part 2. Sample SOPs shipped inside the plugin
+
+## Purpose
+
+Every member starts with a working SOP even if they skipped the Notion template, deleted the sample row, or set up before the SOPs database existed. A skill reads the bundled sample, asks a few questions, personalizes it, shows it, and saves it to the member's Notion SOPs database only after they say OK. Plugin updates can improve the samples; they never overwrite a member's saved SOP.
+
+## Who uses it
+
+- Members in Bootcamp Session 3 ("set up my content SOPs").
+- Any content skill that finds the member's SOP missing or still a sample.
+
+## Skills inside, and what changes
+
+No new skill for now. The machinery exists in `hi5-content-plan/references/sop.md` (sample detection and the smart interviewer).
+
+| File | Change |
+|---|---|
+| `hi5-content-plan/references/sop-samples/content-management.md` (new) | The member Content Management SOP from `/mnt/project-files/bootcamp/content-management-sop.md`, after Jacob approves it. |
+| `sop-samples/video-editing.md`, `social-media-scheduling.md`, `youtube-publishing.md`, `blog-writing.md` | Later, one at a time. Video Editing is written to match Part 1 (local, CapCut). |
+| `hi5-content-plan/references/sop.md` | Add "No SOP yet": if the role's row is missing, read the bundled sample and run the interviewer from it. If the row is Sample or has a `[fill in` blank, fill that row in place (never a second copy). Status agreement: see Flags. |
+| CI (`validate.sh`) | Check every file in `sop-samples/` has the six sections (Purpose, My choices, Which skill does what or Steps, Folders, Rules, What I like and don't like) and no em dashes. |
+
+Option for later: a `/hi5-sop` skill in business-os for every department (real estate listing launch, transactions, and so on), each plugin keeping its own `sop-samples/` folder. Not now: content is the only set ready.
+
+## Inputs
+
+- The bundled sample file.
+- The member's brain: Master Profile, Content Settings, Style Guides, brands (read first, never asked again).
+- The member's answers to the "My choices" blanks the brain does not hold. Usually 5 to 8 questions, one at a time, A/B/C with a recommended pick.
+
+## Outputs
+
+- One SOP row in the member's SOPs database: Name, Department Content, Owner, Trigger, Tools, Channel, Status Active, Version 1, Last Reviewed today, body filled from the sample with no `[fill in` left.
+- The matching Content Settings roles set (`role_video_editing` and the rest), shown first, so the SOP and settings agree.
+- A Decisions Log row. AI Memory only for real learnings that go beyond the SOP.
+- No Notion: the finished SOP on screen, with an offer to save it later.
+
+## Guardrails
+
+- **Show the full SOP before saving.** Save only after the member says OK.
+- Never a second copy: fill the existing Sample row if there is one.
+- Never overwrite an Active SOP. Changes to an Active SOP go through "How the SOP changes" (show the change, bump Version, Decisions Log).
+- Hard rules in the skill win over anything in the SOP; say which in one line.
+- Fair Housing and no results claims hold in every example and default.
+
+## Test cases
+
+1. **No SOP row.** Fresh workspace, SOPs database exists, no Content Management row. Member: "set up my content SOPs". Expect: reads the bundled sample, asks only what the brain lacks, shows the full SOP, saves one Active row after OK, Decisions Log row added, no `[fill in` left.
+2. **Sample row exists.** The Notion template's Sample row is there. Expect: that row is filled in place (same page id), "(Sample)" removed from the title, no new row.
+3. **No Notion.** Notion connector not connected. Expect: the interview runs, the finished SOP is shown in the chat, the member is offered to save it later, and nothing claims it was saved.
+
+---
+
+---
+
+# Part 3. Parked: cloud editing
+
+> **Parked 2026-12-08.** Not the plan. Kept so the research is not lost if Google's Drive access or Claude's cloud tools change. Do not build from this section without a new decision from Jacob.
+>
+> **Why it is parked:** a member's own Google app can only get `drive.file` without Google's review, and `drive.file` cannot see files the member drops into Drive by hand. Reading those clips needs `drive.readonly` or full `drive`, which are restricted scopes that need Google's paid security assessment. **To check** if that ever changes.
+
 
 ## Purpose
 
@@ -66,7 +168,7 @@ No new skill. `/hi5-video-edit` gets a second edit path, picked from the member'
 | `hi5-video-edit/references/rights.md` (new) | Rights rule for B-roll, music, and images. See Guardrails. |
 | `hi5-youtube/SKILL.md` | Add the cloud uploader as a second upload path, detected by its tool or env var. All current upload rules stay. |
 | `hi5-content-plan/references/bridges.md` | Add "Cloud thread" as an environment, with how to detect FFmpeg and the YouTube token. |
-| Hard rules block (every content skill) | "Files go straight into the member's synced folder, never through the Drive connector" must change for cloud threads. Approved direction, new text: "On a computer, files go into the synced folder. In a cloud thread, video files move by direct download and upload with the Drive API and the member's sign-in, into the video's existing folder, never through the Drive connector (it can find files and give links only)." |
+| Hard rules block (every content skill) | "Files go straight into the member's synced folder, never through the Drive connector" must change for cloud threads. Proposed text if cloud is ever revived: "On a computer, files go into the synced folder. In a cloud thread, video files move by direct download and upload with the Drive API and the member's sign-in, into the video's existing folder, never through the Drive connector (it can find files and give links only)." |
 
 ## Inputs
 
@@ -151,60 +253,7 @@ Jacob's question: can this run in the cloud, or does a computer have to be on? *
 
 ---
 
-# Part 2. Sample SOPs shipped inside the plugin
-
-## Purpose
-
-Every member starts with a working SOP even if they skipped the Notion template, deleted the sample row, or set up before the SOPs database existed. A skill reads the bundled sample, asks a few questions, personalizes it, shows it, and saves it to the member's Notion SOPs database only after they say OK. Plugin updates can improve the samples; they never overwrite a member's saved SOP.
-
-## Who uses it
-
-- Members in Bootcamp Session 3 ("set up my content SOPs").
-- Any content skill that finds the member's SOP missing or still a sample.
-
-## Skills inside, and what changes
-
-No new skill for now. The machinery exists in `hi5-content-plan/references/sop.md` (sample detection and the smart interviewer).
-
-| File | Change |
-|---|---|
-| `hi5-content-plan/references/sop-samples/content-management.md` (new) | The member Content Management SOP from `/mnt/project-files/bootcamp/content-management-sop.md`, after Jacob approves it. |
-| `sop-samples/video-editing.md`, `social-media-scheduling.md`, `youtube-publishing.md`, `blog-writing.md` | Later, one at a time. Video Editing is written to match Part 1 (cloud first, CapCut optional). |
-| `hi5-content-plan/references/sop.md` | Add "No SOP yet": if the role's row is missing, read the bundled sample and run the interviewer from it. If the row is Sample or has a `[fill in` blank, fill that row in place (never a second copy). Status agreement: see Flags. |
-| CI (`validate.sh`) | Check every file in `sop-samples/` has the six sections (Purpose, My choices, Which skill does what or Steps, Folders, Rules, What I like and don't like) and no em dashes. |
-
-Option for later: a `/hi5-sop` skill in business-os for every department (real estate listing launch, transactions, and so on), each plugin keeping its own `sop-samples/` folder. Not now: content is the only set ready.
-
-## Inputs
-
-- The bundled sample file.
-- The member's brain: Master Profile, Content Settings, Style Guides, brands (read first, never asked again).
-- The member's answers to the "My choices" blanks the brain does not hold. Usually 5 to 8 questions, one at a time, A/B/C with a recommended pick.
-
-## Outputs
-
-- One SOP row in the member's SOPs database: Name, Department Content, Owner, Trigger, Tools, Channel, Status Active, Version 1, Last Reviewed today, body filled from the sample with no `[fill in` left.
-- The matching Content Settings roles set (`role_video_editing` and the rest), shown first, so the SOP and settings agree.
-- A Decisions Log row. AI Memory only for real learnings that go beyond the SOP.
-- No Notion: the finished SOP on screen, with an offer to save it later.
-
-## Guardrails
-
-- **Show the full SOP before saving.** Save only after the member says OK.
-- Never a second copy: fill the existing Sample row if there is one.
-- Never overwrite an Active SOP. Changes to an Active SOP go through "How the SOP changes" (show the change, bump Version, Decisions Log).
-- Hard rules in the skill win over anything in the SOP; say which in one line.
-- Fair Housing and no results claims hold in every example and default.
-
-## Test cases
-
-1. **No SOP row.** Fresh workspace, SOPs database exists, no Content Management row. Member: "set up my content SOPs". Expect: reads the bundled sample, asks only what the brain lacks, shows the full SOP, saves one Active row after OK, Decisions Log row added, no `[fill in` left.
-2. **Sample row exists.** The Notion template's Sample row is there. Expect: that row is filled in place (same page id), "(Sample)" removed from the title, no new row.
-3. **No Notion.** Notion connector not connected. Expect: the interview runs, the finished SOP is shown in the chat, the member is offered to save it later, and nothing claims it was saved.
-
----
-
-# Open questions and flags
+## Cloud test findings and flags (from the earlier draft)
 
 1. **Drive to cloud thread, large files.** Tested 2026-12-08, partly:
    - **The Drive connector cannot move video files.** Its download tool returns the whole file as base64 text into the chat, so even a 200 MB file is out of reach, never mind 2 to 5 GB. It is fine for finding files and getting ids and links. This confirms the direct download decision.
@@ -213,14 +262,27 @@ Option for later: a `/hi5-sop` skill in business-os for every department (real e
    - **Not yet tested: the direct download itself.** It needs a Google sign-in with a Drive scope saved in the project's cloud environment. Next step: Jacob adds the test sign-in (see the open ask), then the thread downloads a 2 to 5 GB raw video and uploads a review copy back.
    - **Scope to check:** reading files the member uploaded by hand needs `drive.readonly` or full `drive`, which Google calls restricted scopes. For a member's own unverified app this should work after the "unverified app" screen, but **to check**, and Testing mode still means a weekly re-sign-in.
 2. **Where the YouTube sign-in lives for members.** Environment variables in a Claude project's cloud environment are confirmed to exist. **To check:** that members on their own plans can set them, and the exact screens, for the vault guide.
-3. **Hard-rule change.** Approved 2026-12-08. New text is in the "Skills inside" table.
-4. **CapCut decision reversal.** Approved 2026-12-08: cloud first, CapCut optional, Remotion back for cloud. Goes into the Brain as a decision memo.
-5. **Hi5 video editing team.** Approved 2026-12-08: the team uses the cloud path too.
+3. **Hard-rule change.** Was approved, then superseded by the local decision. Not changing.
+4. **CapCut decision reversal.** Superseded 2026-12-08: CapCut stays the editor. Not going into the Brain.
+5. **Hi5 video editing team.** Superseded: the team edits locally like members.
 6. **Status mismatch.** The bootcamp SOP says copy in as **Draft**; sample detection looks for **Sample**. Recommend: the bundled file says Sample, and sample detection treats Draft with `[fill in` blanks the same way.
 7. **Which copy is the source.** The Notion template's sample rows and the plugin's `sop-samples/` will drift. Recommend the plugin file is the source and the Notion template row says "From Hi5 sample v1".
 8. **Remotion license** for members and for Hi5's own team. **To check.**
 9. **Word-level timestamps** from ElevenLabs and Descript for tight cuts. **To check.**
-10. **Version bump.** Building Part 1 and Part 2 makes content-os 2.4.0 (or 3.0.0 if the hard-rule change is treated as breaking).
+10. (Version note replaced by the main flags list.)
 11. The bootcamp Content Management SOP is not yet approved for the Brain. Part 2 ships it only after Jacob's OK.
+
+
+---
+
+# Open questions and flags
+
+1. **Bootcamp material to change back.** The member Content Management SOP (`bootcamp/content-management-sop.md`) says "Transcript tool: Whisper, ElevenLabs, or Descript" and "Editing: cloud edit only, or cloud edit plus CapCut polish". Both need local wording before it ships as a sample. Session 3 Lessons 5 to 7 were planned around cloud editing and need the same change.
+2. **Status mismatch.** The bootcamp SOP says copy in as **Draft**; sample detection looks for **Sample**. Recommend: the bundled file says Sample, and sample detection treats Draft with `[fill in` blanks the same way.
+3. **Which copy is the source.** The Notion template's sample rows and the plugin's `sop-samples/` will drift. Recommend the plugin file is the source and the Notion template row says "From Hi5 sample v1".
+4. **Mac.** Local editing depends on the CapCut bridge, which is proven on Windows only. GHL social and YouTube connectors are Windows only.
+5. **Version bump.** Building Part 1 and Part 2 makes content-os 2.4.0.
+6. The bootcamp Content Management SOP is not yet approved for the Brain. Part 2 ships it only after Jacob's OK.
+7. **YouTube rule update** (still true for the local uploader): Google's docs (updated 2026-11-23) say unverified API projects are no longer locked to private, and the default is 100 uploads a day per project. A project left in Testing mode gets a weekly re-sign-in. **To check** before recording the YouTube lesson.
 
 **Sources checked 2026-12-08:** [YouTube videos.insert](https://developers.google.com/youtube/v3/docs/videos/insert), [YouTube quota costs](https://developers.google.com/youtube/v3/determine_quota_cost), [YouTube Quota and Compliance Audits](https://developers.google.com/youtube/data/guides/quota_and_compliance_audits), [Google OAuth production readiness](https://developers.google.com/identity/protocols/oauth2/production-readiness/overview).
