@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storyboard</title>
+<!-- The speaker (camera box with the face still) sits UNDER the graphics; for a full-frame still use camera 0,0,1,1.
+     Claude fills ONLY the JSON in <script id="data">. Each option's html is a full frame (inline HTML and CSS).
+     "cutaway": true on an option hides the speaker (b-roll or a full-screen graphic).
+     Frames are drawn in their own shadow root, so their styles never leak. Animations play on hover. -->
+<script id="data" type="application/json">
+{
+  "title": "Demo Realty: 3 things to fix before you list",
+  "size": "1920x1080",
+  "fonts": ["https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Inter:wght@500&display=swap"],
+  "camera": { "x": 0.68, "y": 0.52, "w": 0.28, "h": 0.42 },
+  "face": "",
+  "rows": [
+    { "id": "r1", "time": "0:04", "script": "Here are the three things I'd fix before you list.",
+      "frames": [ { "id": "f1", "options": [
+        { "name": "Safe", "html": "<style>@keyframes in{from{opacity:0;transform:translateY(40px)}}h1{animation:in .4s both}</style><div style='position:absolute;inset:0;background:#0b1f3a;display:flex;align-items:center;padding-left:8%'><h1 style='font:800 120px Montserrat;color:#fff'>3 fixes<br><span style=\"color:#f2b705\">before you list</span></h1></div>" },
+        { "name": "Bold", "html": "<style>@keyframes pop{from{transform:scale(.6);opacity:0}}b{animation:pop .5s both}</style><div style='position:absolute;inset:0;background:#f2b705;display:flex;align-items:center;padding-left:8%'><b style='font:800 400px Montserrat;color:#0b1f3a'>3</b></div>" },
+        { "name": "Creative", "html": "<div style='position:absolute;inset:0;background:#fff;display:flex;align-items:center;padding-left:8%;font:800 90px Montserrat;color:#0b1f3a'>Before the sign goes up...</div>" }
+      ] } ] }
+  ]
+}
+</script>
+<style>
+  body { margin: 0; font: 15px/1.4 system-ui, sans-serif; background: #f4f5f7; color: #111; }
+  header { position: sticky; top: 0; z-index: 2; background: #fff; border-bottom: 1px solid #ddd; padding: 12px 20px;
+           display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  header h1 { font-size: 18px; margin: 0 auto 0 0; }
+  button { font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid #0b1f3a; background: #0b1f3a; color: #fff; cursor: pointer; }
+  button.ghost { background: #fff; color: #0b1f3a; }
+  #status { font-size: 13px; color: #555; }
+  #out { width: 100%; height: 80px; display: none; margin-top: 8px; font: 12px monospace; }
+  .row { display: grid; grid-template-columns: 260px 1fr; gap: 16px; padding: 18px 20px; border-bottom: 1px solid #e3e3e3; }
+  .script { font-size: 16px; } .script small { display: block; color: #666; margin-bottom: 4px; }
+  .opts { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+  .opt { cursor: pointer; border: 3px solid transparent; border-radius: 10px; background: #fff; padding: 6px; }
+  .opt.picked { border-color: #f2b705; }
+  .opt span { display: block; font-size: 13px; color: #555; margin-top: 4px; }
+  .stage { position: relative; overflow: hidden; background: #000; border-radius: 6px; }
+  textarea.note { width: 100%; max-width: 640px; height: 38px; font: inherit; }
+</style>
+</head>
+<body>
+<header><h1 id="title"></h1><span id="count"></span><span id="status" role="status"></span><button id="send">Send picks to Claude</button><button id="copy" class="ghost">Copy picks</button>
+  <textarea id="out" readonly aria-label="Your picks"></textarea></header>
+<main id="rows"></main>
+<script>
+const D = JSON.parse(document.getElementById("data").textContent);
+const [W, H] = D.size.split("x").map(Number);
+const THUMB = W > H ? 360 : 200, SCALE = THUMB / W;
+const KEY = "storyboard-picks:" + D.title;
+let state = {}; try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch {}
+for (const f of D.fonts || []) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = f; document.head.appendChild(l); }
+document.getElementById("title").textContent = D.title;
+
+function frame(html, cutaway) {
+  const stage = document.createElement("div");
+  stage.className = "stage"; stage.style.width = THUMB + "px"; stage.style.height = H * SCALE + "px";
+  const inner = document.createElement("div");
+  inner.style.cssText = `position:absolute;left:0;top:0;width:${W}px;height:${H}px;transform:scale(${SCALE});transform-origin:0 0`;
+  const root = inner.attachShadow({ mode: "open" });
+  const c = D.camera, face = D.face ? `background:url(${D.face}) center/cover;` : "border:4px dashed #fff8;";
+  root.innerHTML = `<style>:host{all:initial}*{animation-play-state:paused!important}:host(.play) *{animation-play-state:running!important}</style>
+    ${cutaway ? "" : `<div style="position:absolute;left:${c.x*100}%;top:${c.y*100}%;width:${c.w*100}%;height:${c.h*100}%;${face}"></div>`}
+    <div style="position:absolute;inset:0">${html}</div>`;
+  // at rest show the finished frame; on hover replay from the start
+  const settle = () => root.querySelectorAll("*").forEach(e => e.getAnimations().forEach(a => a.finish()));
+  requestAnimationFrame(settle);
+  stage.onmouseenter = () => { root.querySelectorAll("*").forEach(e => e.getAnimations().forEach(a => { a.currentTime = 0; })); inner.classList.add("play"); };
+  stage.onmouseleave = () => { inner.classList.remove("play"); settle(); };
+  stage.appendChild(inner);
+  return stage;
+}
+
+// Picks save to the artifact's database (Claude reads them) and to this browser; "Send picks to Claude" posts them as a comment to Claude.
+let db = null, comments = null, saveTimer = null;
+const use = n => (window.claude && window.claude.use ? window.claude.use(n).catch(() => null) : Promise.resolve(null));
+use("db").then(x => { db = x; });
+use("comments").then(x => { comments = x; });
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+  count();
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => { if (db) db.doc("picks/latest").set({ title: D.title, picks: picksList(), updatedAt: new Date().toISOString() }).catch(() => {}); }, 800);
+}
+function count() {
+  const all = D.rows.flatMap(r => r.frames.map(f => f.id));
+  document.getElementById("count").textContent = `${all.filter(id => state[id]?.pick !== undefined).length} of ${all.length} picked`;
+}
+
+const main = document.getElementById("rows");
+for (const r of D.rows) {
+  const row = document.createElement("section"); row.className = "row";
+  const s = document.createElement("div"); s.className = "script";
+  s.innerHTML = `<small>${r.time || ""}</small>`; s.append(r.script);
+  const right = document.createElement("div");
+  for (const f of r.frames) {
+    const opts = document.createElement("div"); opts.className = "opts";
+    f.options.forEach((o, i) => {
+      const box = document.createElement("div"); box.className = "opt" + (state[f.id]?.pick === i ? " picked" : "");
+      box.appendChild(frame(o.html, o.cutaway));
+      const label = document.createElement("span"); label.textContent = `${i + 1}. ${o.name || ""}`; box.appendChild(label);
+      box.onclick = () => { state[f.id] = { ...state[f.id], pick: i }; opts.querySelectorAll(".opt").forEach(x => x.classList.remove("picked")); box.classList.add("picked"); save(); };
+      opts.appendChild(box);
+    });
+    const note = document.createElement("textarea"); note.className = "note"; note.placeholder = `Note on ${f.id} (optional)`;
+    note.value = state[f.id]?.note || ""; note.oninput = () => { state[f.id] = { ...state[f.id], note: note.value }; save(); };
+    right.append(opts, note);
+  }
+  row.append(s, right); main.appendChild(row);
+}
+count();
+
+function picksList() {
+  return D.rows.flatMap(r => r.frames.map(f => ({ row: r.id, frame: f.id, pick: state[f.id]?.pick ?? null,
+    option: state[f.id]?.pick !== undefined ? f.options[state[f.id].pick].name : null, note: state[f.id]?.note || "" })));
+}
+const status = t => { document.getElementById("status").textContent = t; };
+document.getElementById("send").onclick = async () => {
+  const lines = picksList().map(p => `${p.frame}: ${p.pick === null ? "no pick" : (p.pick + 1) + ". " + p.option}${p.note ? " | note: " + p.note : ""}`);
+  const text = (`Storyboard picks for "${D.title}":\n` + lines.join("\n")).slice(0, 3900);
+  if (db) await db.doc("picks/latest").set({ title: D.title, picks: picksList(), sentAt: new Date().toISOString() }).catch(() => {});
+  try {
+    if (!comments || (await comments.canSendToClaude()) !== "available") throw { code: "off" };
+    await comments.sendToClaude({ anchor: await comments.anchorFor(document.querySelector("header")), text });
+    status("Sent to Claude. Claude replies in the thread.");
+  } catch (e) {
+    status(db ? "Saved. Tell Claude \"my picks are in\" and Claude will read them." : "Couldn't send from here. Use Copy picks and paste them in the chat.");
+  }
+};
+document.getElementById("copy").onclick = async () => {
+  const picks = picksList();
+  const text = JSON.stringify(picks, null, 1), out = document.getElementById("out");
+  out.style.display = "block"; out.value = text; out.select();
+  try { await navigator.clipboard.writeText(text); out.title = "Copied. Paste it in the chat."; }
+  catch { out.title = "Select all and copy, then paste it in the chat."; }
+};
+</script>
+</body>
+</html>

@@ -32,5 +32,3 @@ The choice is saved in Content Settings (cover_image_option), per brand if they 
 ## Fallback: HTML and a screenshot
 Use this only if Claude Design and artifacts are not available. Build one HTML page at the exact pixel size (no margin, fixed width and height, overflow hidden), open it in Claude's built-in browser, set the window to the cover size at device scale 1, take a PNG screenshot, copy it into the row's folder, and check the size as above. Do not walk the member through any local server steps. If the browser cannot open the page, give the member the layout notes, the size, and the image to place, and tick Cover made only when they say it is done.
 
-## Optional: a CapCut draft
-Only for a cover that is built into the first frame of a video: add the image and the text to the draft with capcut_add_image and capcut_add_text. That puts the cover inside the video edit, so it does not replace the PNG for thumbnails or post covers.

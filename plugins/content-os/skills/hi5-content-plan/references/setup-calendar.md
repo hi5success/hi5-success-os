@@ -5,7 +5,7 @@ Used by `SKILL.md` option D, only when the member wants the calendar and pipelin
 ## Questions (only what is missing)
 1. **Where do you post?** A) Instagram B) Facebook C) TikTok D) LinkedIn E) YouTube (optional) F) Other. They can pick several. Read `distribution` and `primary_platform` from the Content Profile first.
 2. **Who does each role?** Ask once per role, with A, B, C:
-   - **Video editing:** A) Claude (CapCut) B) A person (their name) C) I don't do video
+   - **Video editing:** A) Claude (edits on your computer) B) A person (their name) C) I don't do video
    - **Social media:** A) Claude B) A person (their name) C) Skip
    - **YouTube long-form:** A) Claude B) A person (their name) C) I don't use YouTube
    - **Blog:** A) Claude B) A person (their name) C) Skip
@@ -36,7 +36,7 @@ Used by `SKILL.md` option D, only when the member wants the calendar and pipelin
 Check that the member's Compliance page exists. If it does not, skip the disclosure and brokerage line in the pre-review check and tell the member once: "I could not find your Compliance page, so the pre-review check will skip the disclosure and brokerage lines until it exists." Never hardcode a brokerage or a disclosure.
 
 ## Bridges
-Setup only detects them by exact tool names (the bridges reference), and only for roles set to Claude. If the CapCut bridge or GHL social is missing, point to /hi5-connector (Connectors OS), which installs them. The YouTube uploader is installed by /hi5-connector too. When the YouTube uploader or GHL social is installed, ask the first brand's YouTube channel and social accounts as in "Add a brand" (brands.md) and save `youtube_upload_channel`, `ghl_subaccount`, and `social_account_ids` in Content Settings. Do not install anything from here and do not write Node, Google Cloud, or API key steps. Say once: "The bridges run in the Claude desktop app, which has to be open for them to work."
+Setup only detects them by exact tool names (the bridges reference), and only for roles set to Claude. If GHL social is missing, point to /hi5-connector (Connectors OS), which installs it. If video editing is set to Claude, say once that /hi5-video-edit sets up its own free tools on the first edit. The YouTube uploader is installed by /hi5-connector too. When the YouTube uploader or GHL social is installed, ask the first brand's YouTube channel and social accounts as in "Add a brand" (brands.md) and save `youtube_upload_channel`, `ghl_subaccount`, and `social_account_ids` in Content Settings. Do not install anything from here and do not write Node, Google Cloud, or API key steps. Say once: "The bridges run in the Claude desktop app, which has to be open for them to work."
 
 ## Scheduled tasks
 Offer them (the tasks reference): one task per role set to Claude, plus the daily Published check. Only with the member's OK.

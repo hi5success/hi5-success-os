@@ -61,7 +61,7 @@ Sections in this order: Script and production notes, Edit notes, Captions, Title
 
 ## When a person does the role
 The person works in the row's folder and in Notion. Claude picks up from what they leave.
-- **Video editing (a person):** they drop the finished export in the row's Export folder (short-form files in Export/Shorts) and, if they have one, the transcript as a file in the same folder. They tick Edit done (and Transcript saved if they saved one), and set Reviewing. Claude never edits. If no transcript file is there, Claude writes "Needs from member: the transcript file, or paste it" and skips the text steps for that row.
+- **Video editing (a person):** they drop the finished export in the row's Export folder (short-form files in Export/Shorts) and, if they have one, the transcript as a file in the project's Transcripts folder (or Export). They tick Edit done (and Transcript saved if they saved one), and set Reviewing. Claude never edits. If no transcript file is there, Claude writes "Needs from member: the transcript file, or paste it" and skips the text steps for that row.
 - **Social media (a person):** they write the captions in the row's Captions section, make the graphics, drop them in the row's Export folder, tick Captions drafted, and set the next status. At Optimizing they schedule and set Scheduled.
 - **YouTube long-form (a person):** they write the title, description, chapters, and tags in the row's Title and description section, tick it, upload and schedule in YouTube, and set Scheduled.
 - **Blog (a person):** they write the post in a Blog row and set it ready for review.
@@ -69,7 +69,7 @@ The person works in the row's folder and in Notion. Claude picks up from what th
 
 ## Who picks up what (queue rules, for roles set to Claude)
 - **Content Manager:** the monthly session only. Creates rows, folders, notes, clip rows, and starting statuses, then hands off. Its own queue is rows that need a script or production notes.
-- **Video editing:** Ready to Edit rows (long-form, one-off short), and clip rows whose parent long-form is Finalizing and not yet cut. When the edit is done, pull the transcript from CapCut and export it as a file into the same folder as the video (if that fails, the member pastes it, and the Log says which path was used), tick Edit done and Transcript saved, make the cover, and hand off (see below).
+- **Video editing:** Ready to Edit rows (long-form, one-off short), and clip rows whose parent long-form is Finalizing and not yet cut. When the edit is done, save the transcript as files in the same folder as the video (Whisper, or the member pastes it, and the Log says which path was used), tick Edit done and Transcript saved, make the cover, and hand off (see below).
 - **Social media:** clip, short, and one-off short rows where Edit done is ticked and Captions drafted is open, and long-form rows with Transcript saved ticked, a non-YouTube platform, and Captions drafted open. Not Started statics and carousels (script ready). At Optimizing, clips, shorts, statics, and the non-YouTube platforms of a long-form.
 - **YouTube long-form:** long-form rows where Transcript saved is ticked and Title and description drafted is open. At Optimizing, the YouTube upload and schedule.
 - **Blog:** Published long-form rows with no blog row yet.
@@ -78,7 +78,7 @@ The person works in the row's folder and in Notion. Claude picks up from what th
 Video editing makes the cover for long-forms, clips, and one-off shorts. Social makes the cover for statics and carousels as part of the graphic. Both follow the covers reference. If a person edits, they drop the cover or thumbnail in the Export folder with the export, named like the file with " - Cover.png". If none is there, the next role set to Claude makes it from the Cover Template (Social for clips and shorts, YouTube for a long-form thumbnail), and if no role is Claude, write Needs from member.
 
 ## Where files go
-Every role writes files straight into the member's synced folder (`file_storage` in the Master Profile Tools, or Content Settings `synced_folder_path`), never through the Drive connector. The folder layout is in the folders reference, and a folder is never renamed after it is created. The connector is only for share links. Finished videos are exported from CapCut into that folder, or moved there with capcut_move_export, and no role splits a file into pieces.
+Every role writes files straight into the member's synced folder (`file_storage` in the Master Profile Tools, or Content Settings `synced_folder_path`), never through the Drive connector. The folder layout is in the folders reference, and a folder is never renamed after it is created. The connector is only for share links. Finished videos are rendered straight into that folder by /hi5-video-edit, and no role splits a file into pieces.
 
 ## Dates (defaults from the Content SOP)
 - The Content Manager sets the publish date, then the record dates from the member's recording days (see the plan reference). It does not assign one record date per video.

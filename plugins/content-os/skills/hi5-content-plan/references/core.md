@@ -64,7 +64,7 @@ The **Voice Profile** is a child page of the Master Profile (ID in `voice_profil
 
 **/hi5-content-plan**: The Content Manager. Sets up the content profile and the Notion content calendar, builds the monthly plan, researches topics and YouTube keywords, writes scripts and production notes, sets recording days, and creates rows and folders. Research and scripts work on their own with no setup.
 
-**/hi5-video-edit**: The Video Editor. Edits in CapCut through the local bridge, finds clips, saves the transcript, makes covers, and exports to the row's folder.
+**/hi5-video-edit**: The Video Editor. Edits on the member's computer with free tools (Whisper cuts, HyperFrames captions and graphics, Remotion data videos), previews before rendering, finds clips, saves the transcript, makes covers, and renders to the row's folder.
 
 **/hi5-social**: The Social Media Manager. Captions, posts, short-form scripts, pull quotes, snippets, statics, carousels, and scheduling.
 

@@ -1,6 +1,6 @@
 # The Content Dashboard
 
-Used by `SKILL.md` Step 5 when the member picks the Content dashboard. It reads the Content Planner (`content_planner_db_id`) and nothing else. It never reads local bridges (CapCut, YouTube, or social posting tools). Status comes from Notion. It is its own dashboard, built and updated on its own, with only the Notion connector.
+Used by `SKILL.md` Step 5 when the member picks the Content dashboard. It reads the Content Planner (`content_planner_db_id`) and nothing else. It never reads local bridges (YouTube or social posting tools). Status comes from Notion. It is its own dashboard, built and updated on its own, with only the Notion connector.
 
 ## Scan first
 Read the Content Planner's properties and the Status options. If the content calendar is set up (Content Settings exists, statuses include Reviewing, Finalizing, and Revising, and the property Needs from member exists), use the statuses below. If it is not, say so once, show what you can do with the member's own statuses, and offer /hi5-content-plan to set up the calendar.
