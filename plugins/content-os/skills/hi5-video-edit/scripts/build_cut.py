@@ -19,7 +19,7 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import ffmpeg, read_json, write_json  # noqa: E402
+from common import ffmpeg, ffmpeg_major, read_json, write_json  # noqa: E402
 
 FILLERS = {"um", "uh", "umm", "uhh", "erm", "er", "ah", "hmm", "mm", "mhm"}
 FADE = 0.012  # seconds; a tiny fade at every cut stops clicks
@@ -88,7 +88,9 @@ def main() -> None:
     for fp in files:
         args += ["-i", fp]
     try:
-        ffmpeg(*args, "-filter_complex_script", f.name, "-map", "[out]", "-c:a", "pcm_s16le",
+        # FFmpeg 7+ reads a filter file with -/filter_complex; 9 removed -filter_complex_script
+        opt = "-filter_complex_script" if 0 < ffmpeg_major() < 7 else "-/filter_complex"
+        ffmpeg(*args, opt, f.name, "-map", "[out]", "-c:a", "pcm_s16le",
                str(out_dir / "cut_audio.wav"))
     finally:
         Path(f.name).unlink(missing_ok=True)

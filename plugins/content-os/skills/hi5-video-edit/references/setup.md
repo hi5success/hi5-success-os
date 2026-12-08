@@ -5,7 +5,7 @@ The member says "set up my video tools" (or it is their first edit). Claude chec
 ## 1. Check, ask once, install, test
 
 ```
-python "<skill>/scripts/setup_check.py"              report only (Windows: py ... ; Mac: python3 ...)
+python "<skill>/scripts/setup_check.py"              report only (Mac: python3 ...)
 python "<skill>/scripts/setup_check.py" --install    after the member's yes: Node.js, FFmpeg, then Whisper
 python "<skill>/scripts/setup_check.py" --test       proves FFmpeg, HyperFrames, Remotion and Whisper all start
 ```
@@ -23,7 +23,7 @@ python "<skill>/scripts/setup_check.py" --test       proves FFmpeg, HyperFrames,
 | Node.js 22 or newer | Runs HyperFrames and Remotion | `winget install --id OpenJS.NodeJS.LTS -e` | `brew install node` |
 | FFmpeg | Reads and writes sound and video | `winget install --id Gyan.FFmpeg -e` | `brew install ffmpeg` |
 | Python 3.10 to 3.13 (3.12 is safest) | Runs the scripts and Whisper | `winget install --id Python.Python.3.12 -e` | `brew install python@3.12` |
-| Whisper large-v3-turbo | Transcript with a time on every word, on this computer | `py "<skill>\scripts\setup_check.py" --install-whisper` | `python3 "<skill>/scripts/setup_check.py" --install-whisper` |
+| Whisper large-v3-turbo | Transcript with a time on every word, on this computer | `python "<skill>\scripts\setup_check.py" --install-whisper` | `python3 "<skill>/scripts/setup_check.py" --install-whisper` |
 | HyperFrames | Edit, preview, render | nothing to install: `npx --yes hyperframes@latest` fetches it | same |
 | Remotion | Data videos | nothing to install: a project is made with `npx --yes create-video@latest` when first needed | same |
 
@@ -36,7 +36,9 @@ python "<skill>/scripts/setup_check.py" --test       proves FFmpeg, HyperFrames,
 
 `--install-whisper` makes a private Python environment at `~/.hi5/video/whisper-venv` (Windows: `%USERPROFILE%\.hi5\video\whisper-venv`), so nothing else on the computer changes. It installs mlx-whisper on Apple Silicon Macs (uses the Mac's graphics chip) and faster-whisper everywhere else (uses an NVIDIA card when there is one, otherwise the processor).
 
-The model (about 1.6 GB) downloads the first time a transcript runs. Tell the member the first run is slower. On a normal laptop processor, a transcript takes about a quarter to a half of the video's length (measured: a 3 minute clip in 44 seconds on 4 cores).
+It also downloads the model (about 1.6 GB) to `~/.hi5/video/models/` with a progress line every 5%, and picks up where it stopped if the connection drops (a Mac with Apple Silicon fetches its own model on the first transcript instead). `--test` loads the model for real, so a pass means a transcript will start. On a normal laptop processor, a transcript takes about a third of the video's length (measured: 3 minutes in 44 to 57 seconds). If an NVIDIA card can't be used (missing CUDA files such as cublas64_12.dll), the transcript says so and switches to the processor by itself.
+
+Windows PowerShell shows normal progress from Python, Node and the downloads in red as "NativeCommandError". Tell the member that red text alone is not a failure; read the last lines for OK or FAIL.
 
 ## 4. HyperFrames skills for Claude
 

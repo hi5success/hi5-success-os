@@ -11,6 +11,22 @@ from pathlib import Path
 HOME_DIR = Path.home() / ".hi5" / "video"
 
 
+MODEL_DIR = HOME_DIR / "models" / "faster-whisper-large-v3-turbo"
+MODEL_URL = "https://huggingface.co/mobiuslabsgmbh/faster-whisper-large-v3-turbo/resolve/main/"
+MODEL_FILES = ("config.json", "preprocessor_config.json", "tokenizer.json", "vocabulary.json", "model.bin")
+
+
+def model_ok() -> bool:
+    return all((MODEL_DIR / f).exists() for f in MODEL_FILES)
+
+
+def ffmpeg_major() -> int:
+    exe = shutil.which("ffmpeg")
+    out = subprocess.run([exe, "-version"], capture_output=True, text=True).stdout if exe else ""
+    digits = out.split(" version ")[1].lstrip("n").split(".")[0] if " version " in out else ""
+    return int(digits) if digits.isdigit() else 0  # 0 = unknown (a git build): treated as new
+
+
 def venv_python() -> Path:
     v = HOME_DIR / "whisper-venv"
     return v / ("Scripts/python.exe" if os.name == "nt" else "bin/python")

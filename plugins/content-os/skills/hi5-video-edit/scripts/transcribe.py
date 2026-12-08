@@ -18,7 +18,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import venv_python, fmt_time  # noqa: E402
+from common import venv_python, fmt_time, MODEL_DIR, model_ok  # noqa: E402
+
+os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")  # harmless Windows warning
 
 
 def in_venv() -> bool:
@@ -51,17 +53,25 @@ def transcribe(path: Path, language: str | None):
         cuda = ctranslate2.get_cuda_device_count() > 0
     except Exception:
         cuda = False
-    model = WhisperModel("large-v3-turbo", device="cuda" if cuda else "cpu",
-                         compute_type="float16" if cuda else "int8")
     # decode with FFmpeg ourselves: faster-whisper's own decoder (PyAV) breaks with some versions
     import numpy as np
     raw = subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-i", str(path), "-f", "f32le",
                           "-ac", "1", "-ar", "16000", "-"], capture_output=True, check=True).stdout
     audio = np.frombuffer(raw, dtype=np.float32)
-    segments, _ = model.transcribe(audio, word_timestamps=True, language=language, vad_filter=True)
-    for seg in segments:
-        for w in seg.words or []:
-            yield w.start, w.end, w.word.strip(), w.probability
+    model_path = str(MODEL_DIR) if model_ok() else "large-v3-turbo"
+
+    def run(device: str, compute: str) -> list:
+        model = WhisperModel(model_path, device=device, compute_type=compute)
+        segments, _ = model.transcribe(audio, word_timestamps=True, language=language, vad_filter=True)
+        return [(w.start, w.end, w.word.strip(), w.probability) for seg in segments for w in seg.words or []]
+
+    if cuda:
+        try:
+            yield from run("cuda", "float16")
+            return
+        except Exception as e:  # an NVIDIA card without the CUDA libraries (cublas64_12.dll and similar)
+            print(f"The graphics card could not be used ({str(e)[:120]}). Using the processor instead.", flush=True)
+    yield from run("cpu", "int8")
 
 
 def write_transcript(words: list[dict], path: Path) -> None:

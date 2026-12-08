@@ -20,7 +20,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import HOME_DIR, venv_python  # noqa: E402
+from common import HOME_DIR, MODEL_DIR, MODEL_FILES, MODEL_URL, model_ok, venv_python  # noqa: E402
+
+APPLE = platform.system() == "Darwin" and platform.machine() == "arm64"  # mlx-whisper fetches its own model
 
 WIN = {"node": "winget install --id OpenJS.NodeJS.LTS -e", "ffmpeg": "winget install --id Gyan.FFmpeg -e",
        "python": "winget install --id Python.Python.3.12 -e"}
@@ -50,11 +52,56 @@ def install_whisper() -> None:
     HOME_DIR.mkdir(parents=True, exist_ok=True)
     subprocess.run([sys.executable, "-m", "venv", str(venv)], check=True)
     py = str(venv_python())
-    apple = platform.system() == "Darwin" and platform.machine() == "arm64"
-    pkgs = ["mlx-whisper"] if apple else ["faster-whisper"]
+    pkgs = ["mlx-whisper"] if APPLE else ["faster-whisper"]
     subprocess.run([py, "-m", "pip", "install", "--upgrade", "pip"], check=True)
     subprocess.run([py, "-m", "pip", "install", *pkgs], check=True)
-    print(f"Whisper installed in {venv}. The model (about 1.6 GB) downloads on the first transcript.")
+    print(f"Whisper installed in {venv}.")
+    if not APPLE:
+        download_model()
+
+
+def download_model() -> None:
+    """Fetch the Whisper model ourselves, with progress, resume and retries (the Hugging Face library can hang on Windows)."""
+    import time
+    import urllib.request
+    MODEL_DIR.mkdir(parents=True, exist_ok=True)
+    for name in MODEL_FILES:
+        dest = MODEL_DIR / name
+        if dest.exists():
+            continue
+        part = dest.with_name(name + ".part")
+        for attempt in range(1, 6):
+            try:
+                have = part.stat().st_size if part.exists() else 0
+                req = urllib.request.Request(MODEL_URL + name, headers={"Range": f"bytes={have}-"} if have else {})
+                with urllib.request.urlopen(req, timeout=60) as r, open(part, "ab" if have and r.status == 206 else "wb") as out:
+                    total = have + int(r.headers.get("Content-Length") or 0) if r.status == 206 else int(r.headers.get("Content-Length") or 0)
+                    done, shown = (have if r.status == 206 else 0), -1
+                    while chunk := r.read(1 << 20):
+                        out.write(chunk)
+                        done += len(chunk)
+                        pct = done * 100 // total if total else -1
+                        if total > 50_000_000 and pct != shown and pct % 5 == 0:
+                            print(f"  Whisper model {pct}% ({done >> 20} of {total >> 20} MB)", flush=True)
+                            shown = pct
+                part.replace(dest)
+                break
+            except Exception as e:
+                print(f"  Download of {name} stopped ({e}). Retrying ({attempt} of 5)...", flush=True)
+                time.sleep(5 * attempt)
+        else:
+            sys.exit("Could not download the Whisper model. Check the internet connection and run --install-whisper again.")
+    print(f"Whisper model ready in {MODEL_DIR}.")
+
+
+def model_loads() -> bool:
+    """Load the model for real, so --test proves a transcript will start."""
+    if APPLE:
+        return whisper_ok()
+    if not (whisper_ok() and model_ok()):
+        return False
+    code = f"from faster_whisper import WhisperModel; WhisperModel({str(MODEL_DIR)!r}, device='cpu', compute_type='int8')"
+    return subprocess.run([str(venv_python()), "-c", code], capture_output=True).returncode == 0
 
 
 BLOCKED = ("application control", "0x800711c7", "blocked by your organization", "smart app control")
@@ -97,8 +144,8 @@ def smoke_test() -> int:
         else:
             print(f"{'OK  ' if ok else 'FAIL'} {name} starts")
         bad += not ok
-    ok = whisper_ok()
-    print(f"{'OK  ' if ok else 'FAIL'} Whisper is installed")
+    ok = model_loads()
+    print(f"{'OK  ' if ok else 'FAIL'} Whisper model loads" + ("" if ok else " (run: setup_check.py --install-whisper)"))
     bad += not ok
     print("Everything works." if not bad else f"{bad} problem(s).")
     return bad
@@ -117,17 +164,21 @@ def main() -> None:
         if platform.system() == "Darwin" and not shutil.which("brew"):
             sys.exit("Homebrew is needed first: see brew.sh (the member types their Mac password in the terminal).")
         node = version(["node", "--version"])
+        ran = False
         if not node or int(node.lstrip("v").split(".")[0]) < 22:
-            run_install(cmds["node"])
+            run_install(cmds["node"]); ran = True
         if not version(["ffmpeg", "-version"]):
-            run_install(cmds["ffmpeg"])
-        if platform.system() == "Windows":
-            print("If anything was installed, close and reopen Claude, then run --install-whisper and --test.")
-        a.install_whisper = not whisper_ok()
+            run_install(cmds["ffmpeg"]); ran = True
+        if ran and platform.system() == "Windows":
+            print("New tools were installed: close and reopen Claude, then run --install-whisper and --test.")
+        a.install_whisper = not (whisper_ok() and (model_ok() or APPLE))
     if a.install_whisper:
         if sys.version_info < (3, 9):
             sys.exit("Python 3.9 or newer is needed. Install Python 3.12 first.")
-        install_whisper()
+        if not whisper_ok():
+            install_whisper()
+        elif not APPLE:
+            download_model()  # the package is there, only the model is missing
     cmds = WIN if platform.system() == "Windows" else MAC
     node = version(["node", "--version"])
     node_ok = bool(node) and int(node.lstrip("v").split(".")[0]) >= 22
@@ -135,7 +186,7 @@ def main() -> None:
         ("Node.js 22+ (HyperFrames, Remotion)", node_ok, node, cmds["node"]),
         ("FFmpeg", bool(version(["ffmpeg", "-version"])), "", cmds["ffmpeg"]),
         ("Python 3.9+", sys.version_info >= (3, 9), platform.python_version(), cmds["python"]),
-        ("Whisper large-v3-turbo", whisper_ok(), "", "python setup_check.py --install-whisper"),
+        ("Whisper large-v3-turbo", whisper_ok() and (model_ok() or APPLE), "", "python setup_check.py --install-whisper"),
     ]
     missing = 0
     for name, ok, ver, fix in rows:
@@ -143,8 +194,6 @@ def main() -> None:
         if not ok:
             missing += 1
             print(f"        install: {fix}")
-    if platform.system() == "Windows" and missing:
-        print("After a winget install, close and reopen Claude so the new tools are found.")
     print("All set." if not missing else f"{missing} missing.")
 
 

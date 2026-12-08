@@ -4,7 +4,7 @@ Goal: a tight cut matched to the script, checked by the member in the preview. N
 
 Why the words: once Claude knows every word and exactly when it was said, it can take out pauses, repeats, and wrong takes precisely, and later time every caption and graphic to the word.
 
-Paths below are from the video's folder. `<skill>` is this skill's folder. Windows uses `py`, a Mac `python3`.
+Paths below are from the video's folder. `<skill>` is this skill's folder. Commands show `python` (Windows); on a Mac type `python3`.
 
 ## 1. Transcript, with a time on every word
 
