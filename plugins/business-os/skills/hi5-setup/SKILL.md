@@ -1,6 +1,6 @@
 ---
 name: hi5-setup
-description: Master onboarding skill for Hi5 Success OS. Connects the member's Notion, captures their industry, sets up their Hi5 Success OS workspace from the official Hi5 template (or builds a basic one), and runs a staged, resumable interview that fills the Master Profile every other Hi5 skill reads. Run this first before any other Hi5 skill. Run it again any time to continue setup, update the profile, or add to it. Triggers when the user runs /hi5-setup, says "set me up", "get started with Hi5", "setup my workspace", "continue setup", "update my profile", "refresh my skill guide", or "connect my Notion".
+description: Master onboarding skill for Hi5 Success OS. Connects the member's Notion, captures their industry, sets up their Hi5 Success OS workspace from the official Hi5 template (or builds a basic one), and runs a staged, resumable interview that fills the Master Profile every other Hi5 skill reads. Run this first before any other Hi5 skill. Run it again any time to continue setup, update the profile, or add to it. Triggers when the user runs /hi5-setup, says "set me up", "get started with Hi5", "setup my workspace", "continue setup", "update my profile", "refresh my skill guide", "update my workspace", or "connect my Notion".
 ---
 
 # Hi5 Success OS: Master Setup
@@ -278,7 +278,7 @@ If they want to continue, run the next available stage from the industry file.
 
 On a re-run, quietly check the member's databases against `templates/workspace-build.md`. This is how members who set up earlier receive anything that was added later, and how a missing database never makes a skill's save fail.
 
-**1. Missing databases.** For each database defined in `templates/workspace-build.md` that Hi5 skills save to (the Content Planner, the Marketing Hub, the Voice Library, the Dashboards database, the People database, the AI Employees database, the Bottlenecks database, Tasks, SOPs, Software Stack, Offers and Services, Proof, the Decisions Log, AI Memory, and the two meeting notes databases), confirm that the saved ID (`content_planner_db_id`, `marketing_hub_db_id`, `voice_library_db_id`, `dashboards_db_id`, `people_db_id`, `ai_employees_db_id`, `bottlenecks_db_id`, `tasks_db_id`, `sops_db_id`, `software_stack_db_id`, `offers_db_id`, `proof_db_id`, `decisions_log_db_id`, `ai_memory_db_id`, `client_meetings_db_id`, `internal_meetings_db_id`) opens a database. Find the Tasks database by the title "Tasks".
+**1. Missing databases.** For each database defined in `templates/workspace-build.md` that Hi5 skills save to (the Content Planner, the Marketing Hub, the Voice Library, the Dashboards database, the People database, the AI Employees database, the Bottlenecks database, Tasks, SOPs, Software Stack, Offers and Services, Proof, the Decisions Log, AI Memory, the Links Library, and the two meeting notes databases), confirm that the saved ID (`content_planner_db_id`, `marketing_hub_db_id`, `voice_library_db_id`, `dashboards_db_id`, `people_db_id`, `ai_employees_db_id`, `bottlenecks_db_id`, `tasks_db_id`, `sops_db_id`, `software_stack_db_id`, `offers_db_id`, `proof_db_id`, `decisions_log_db_id`, `ai_memory_db_id`, `links_library_db_id`, `client_meetings_db_id`, `internal_meetings_db_id`) opens a database. Find the Tasks database by the title "Tasks".
 - If it does not, search under the root page for a database with that exact title. If you find one, fix the saved ID in Page IDs.
 - If none exists, say: "Your [name] isn't in your workspace yet. I can add it with the standard Hi5 layout. OK?" If they agree, create ONE database with that name inside the root page, using the properties and options in `templates/workspace-build.md`, and save its ID in Page IDs. If they say no, skip it and do not ask again in this session.
 - Never create a duplicate, never create any other database, and never touch existing rows.
@@ -300,7 +300,25 @@ This is how members who set up earlier receive new labels such as the Marketing 
 
 **5. Skill Guide and Reference Hub.** They were removed from the template. If the member still has one, leave it alone. Never recreate it, never refresh it, and point to the Hi5 Vault (vault.hi5success.com) for skills and the setup order.
 
-**6. Content Planner statuses.** If the Content Planner has old Status options (Idea, Planned, Scripted, Draft), offer once to add the current ones (Not Started, Brainstorming, and the rest of the list in `templates/workspace-build.md`) and the new properties (Role, Channel, the brand tag on each row, Review Notes, Published Links, Status Changed). Also offer the one property the template lacks, Needs from member (text), and accept Carousel Post as the carousel option. Say each offer once. Keep every option and property the member has. Never rename or remove.
+**6. Content Planner statuses.** The current Status is Notion's status type with three groups. To-do: Not Started, Brainstorming, Recording, Ready to Edit. In progress: Editing, Reviewing, Revising, Finalizing, Optimizing, Scheduled. Complete: Published. If the Content Planner's Status already matches, say nothing. If it is a select, or is missing Recording or Editing, or still has In Progress, Idea, Planned, Scripted, or Draft, offer it once (it is part of item 7 when that runs):
+> "Your content calendar's statuses are from an older version. I can switch them to the new ones, grouped as Not started, In progress, and Complete: Brainstorming, Recording, Ready to Edit, Editing, Reviewing, and so on. I'll move every row to its new status first, so nothing is lost. OK?"
+If yes, in this order:
+1. Read every row's Status. Move rows to their new status, one at a time: In Progress and Draft to Editing, Idea and Planned to Brainstorming, Scripted to Recording. Set Status Changed to today on each and add a Log line ("[date time] Claude: status renamed to [new] in the workspace update"). Any other option the member made themselves: ask once which new status it should become, and leave those rows alone if they say keep it.
+2. Update the Status property with the connector's data source update: `ALTER COLUMN "Status" SET STATUS(...)` with the list in `templates/workspace-build.md`, plus any option the member chose to keep (in the group they say). This turns a select into the status type and keeps every row's value. An option left out is removed, and a row still on it falls back to Not Started, so step 1 comes first, always.
+3. Query the rows again and confirm none fell back to Not Started by mistake. If one did, set it back from your step 1 notes and tell the member.
+4. A view whose filter or grouping named an old option may now be empty: fix that view's filter to the new name, or tell the member which view to check.
+If they say no, or the update fails, skip it and do not ask again in this session. Skills work with either list. Never rename or remove anything else, and also offer the one property the template lacks, Needs from member (text), and accept Carousel Post as the carousel option.
+
+**7. Template version 4 ("update my workspace").** If `template_version` in Setup Status is lower than 4, or the member says "update my workspace", tell the member in one message what is new and ask once:
+> "Your workspace is missing a few things from the latest Hi5 template:
+> - New content statuses, grouped Not started, In progress, Complete [only if item 6 applies]
+> - A Links Library for the links you use in content (home searches, landing pages, guides, home value, booking page)
+> - A Brand and Preferences page that points to where your look and preferences live
+> - [real estate] An Area dropdown on your content calendar
+> - Content categories for your industry [only if Content Category still has only the starter options]
+> Want me to add them? I'll ask before each one that changes something you have."
+If yes: run item 6, create the Links Library (item 1), create the Brand and Preferences page (title, icon and lines from `templates/workspace-build.md`, with the Content Preferences file path filled in from `file_storage` if it is set), add Area for real estate, and offer the content categories from the member's industry (Content OS `setup.md` question 11), each the way the notion structure reference in Content OS says. Save the new IDs in Page IDs and set `template_version: 4`. Then say what changed in one short list and offer to add their links now ("add my links").
+If no: skip it and offer again next time. Never touch rows except for item 6's status moves.
 
 ## PROFILE UPDATE
 
@@ -325,9 +343,10 @@ When /hi5-setup is run and a workspace already exists, read the Master Profile's
 > 5. Run the setup self-test
 > 6. Show me what I can do
 > 7. Show me the Hi5 first line again, or point me to the Hi5 Vault
-> 8. Add a brand"
+> 8. Add a brand
+> 9. Update my workspace (new template pieces)"
 
-Only show option 4 when the member's industry file has a neighborhoods stage. Only show option 1 when a stage is unfinished. Options 5, 6, 7, and 8 are always shown. If the member asks for the Skill Guide, say it moved: every skill and the setup order are in the Hi5 Vault (vault.hi5success.com).
+Only show option 4 when the member's industry file has a neighborhoods stage. Only show option 1 when a stage is unfinished. Options 5, 6, 7, 8, and 9 are always shown. Option 9 runs item 7 of the WORKSPACE CHECK, even if it was declined earlier in this session. If the member asks for the Skill Guide, say it moved: every skill and the setup order are in the Hi5 Vault (vault.hi5success.com).
 
 - **1** → run that stage from the industry file. If Stage 1 is unfinished, resume at the first question group that is not saved yet (see Checkpoints in Phase 5) instead of starting over.
 - **2** → ask which section (Identity, Market, Tools, Presence, Brand, or another section on the profile) or which saved page (such as Compliance Guardrails or Voice Profile), show the current values, ask what to change, confirm, then update that section only.
