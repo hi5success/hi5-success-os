@@ -3,9 +3,11 @@
 Usage:
     python make_project.py WORK/cut/cut_plan.json --out WORK/video
         [--audio WORK/cut/cut_audio.clean.wav] [--captions WORK/cut/cut_words.json]
-        [--lower-third "Name" "Title"] [--end-card "Call to action"] [--disclosure "..."] [--logo logo.png]
+        [--lower-third "Name" "Title"] [--end-card "Call to action"] [--end-screen] [--disclosure "..."] [--logo logo.png]
         [--size 1920x1080] [--range START END] [--fit cover|contain]
 
+--end-screen makes the end card a 20 s YouTube end screen: text on the left, empty slots on the right
+where YouTube places the next-video and subscribe elements (added in YouTube Studio). Long-form only.
 --range START END takes one part of the cut (seconds on the cut timeline): use it with --size 1080x1920
 for a short. --fit contain keeps the whole picture (screen shares); cover fills the frame (talking head).
 The raw files are hard-linked into assets/ when the disk allows, otherwise copied. Nothing is rendered.
@@ -59,6 +61,7 @@ def main() -> None:
     ap.add_argument("--captions", type=Path)
     ap.add_argument("--lower-third", nargs=2, metavar=("NAME", "TITLE"))
     ap.add_argument("--end-card")
+    ap.add_argument("--end-screen", action="store_true")
     ap.add_argument("--disclosure", default="")
     ap.add_argument("--logo", type=Path)
     ap.add_argument("--size", default="1920x1080")
@@ -91,7 +94,7 @@ def main() -> None:
                      f'data-duration="{ce - cs:.3f}" data-media-start="{seg["in"] + cs - s:.3f}" '
                      f'data-track-index="0"></video>')
     length = r1 - r0
-    end = END_SECONDS if a.end_card else 0.0
+    end = (20.0 if a.end_screen else END_SECONDS) if a.end_card else 0.0
     dur = length + end
     aud = link_asset(audio, assets)
     clips.append(f'      <audio id="cut-audio" src="{aud}" data-start="0" data-duration="{length:.3f}" '
@@ -123,9 +126,10 @@ def main() -> None:
                   'tl.to("#lt",{opacity:0,duration:0.25},6.2);')
     if a.end_card:
         logo = f'<img src="{link_asset(a.logo, assets)}" alt="">' if a.logo else ""
-        clips.append(f'      <div id="end" class="end clip" data-start="{length:.3f}" data-duration="{end}" '
-                     f'data-track-index="5">{logo}<div class="cta">{html.escape(a.end_card)}</div>'
-                     f'<div class="disc">{html.escape(a.disclosure)}</div></div>')
+        slots = '<div class="slot-video"></div><div class="slot-sub"></div>' if a.end_screen else ""
+        clips.append(f'      <div id="end" class="end clip{" screen" if a.end_screen else ""}" data-start="{length:.3f}" '
+                     f'data-duration="{end}" data-track-index="5">{logo}<div class="cta">{html.escape(a.end_card)}</div>'
+                     f'<div class="disc">{html.escape(a.disclosure)}</div>{slots}</div>')
         js.append(f'tl.fromTo("#end",{{opacity:0}},{{opacity:1,duration:0.4}},{length:.3f});')
 
     scale = "" if not vertical else ":root{--cap-size:72px}"

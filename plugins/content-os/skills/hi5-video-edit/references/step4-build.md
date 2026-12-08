@@ -18,10 +18,11 @@ Goal: the cut built from the approved storyboard (b-roll, motion graphics, name 
 Start from the cut with the look's built-in pieces:
 
 ```
-python "<skill>/scripts/make_project.py" "Edit/cut/cut_plan.json" --out "Edit/video" --audio "Edit/cut/cut_audio.clean.wav" --lower-third "Name" "Title" --end-card "Call to action" --disclosure "disclosure line exactly as saved" --logo "Content/Brand/logo.png"
+python "<skill>/scripts/make_project.py" "Edit/cut/cut_plan.json" --out "Edit/video" --audio "Edit/cut/cut_audio.clean.wav" --lower-third "Name" "Title" --end-card "Call to action" --end-screen --disclosure "disclosure line exactly as saved" --logo "Content/Brand/logo.png"
 ```
 
 - If the member has their own look (`Content/Brand/Video Look/look.css`), copy it over `Edit/video/look.css` after the script runs.
+- `--end-screen` (every YouTube long-form) makes the last 20 s an end screen: the member's info on the left and two empty slots on the right where YouTube Studio places the next-video and subscribe elements. Fill the background with dimmed area b-roll and the member's photo or the speaker in a framed panel; keep the right side empty apart from the slots. The script names one next video ("If you're still searching in Sugar Land, watch this next"): note it in the row so the YouTube role picks that video in the end screen. Shorts keep the 4 s end card.
 - No disclosure line saved yet: use `[DISCLOSURE LINE]` and point it out.
 - Long-forms have no captions (add `--captions "Edit/cut/cut_words.json"` only when Video Preferences ask). Shorts always get them.
 - Leave out the lower third or the end card when Video Preferences say so.
