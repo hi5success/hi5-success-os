@@ -10,6 +10,7 @@ Split the cut into beats (a sentence or short thought each, from `cut_words.json
 - Aim for graphics and b-roll on 1/4 to 1/3 of a calm video (1/3 to 1/2 of a fast one), busiest at the hook, the re-engage beat and the end (editing-primer.md, section 2). Count it and write the share on the page ("graphics and b-roll: 29% of the time").
 - Every number spoken matches the number on screen, word for word.
 - Clip by clip (the first few videos): one beat map and storyboard per clip.
+- Script cues from the content plan: `SCREEN: [saved link]` becomes that page as b-roll (broll.md, source 3, never a screen share); `END SCREEN: 20 seconds` on the close clip means build with `--end-screen` and name the header's `next_video`. CTA, LOOP and TRANSITION lines are spoken and need no edit action.
 Then check the stills before publishing: nothing over a face, no text off the edge or under the apps' buttons, and every word readable at phone size.
 
 ## 1. Ask (one message)
