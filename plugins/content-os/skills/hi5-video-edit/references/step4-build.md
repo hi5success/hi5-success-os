@@ -30,7 +30,8 @@ Then add graphics in `Edit/video/index.html`:
 - **Library first:** reuse a template from `Content/Brand/Video Look/templates/` (or the Hi5 real estate pack, look/components.md) before building anything new.
 - One graphic per approved storyboard frame (components from `references/look/components.md` are the starting point), built from `Edit/storyboard/approved-frames/`, keeping what the member approved and adding only the motion.
 - **Timing from the words:** find the words in `cut_words.json` where the idea is said. The graphic starts on the first of them; each bullet, number, or step appears on the word that says it. Never guess times.
-- **The speaker:** graphics never cover the face. Put the graphic on the free side, or go full screen for a moment.
+- **The speaker:** graphics never enter the keep-out zone (the face, half a face width around it, and the space above the head; editing-primer.md, 3b). Put the graphic on the free third, or go full screen for a moment.
+- **Stills first:** critique each graphic as a still on its frame (editing-primer.md, 3d) before animating it.
 - Big videos: build graphics in parts (one per section), with subagents when available, then join them.
 
 ## 3. The check (job 6), before the member sees it

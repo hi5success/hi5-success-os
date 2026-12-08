@@ -49,6 +49,27 @@ Pick from the purpose and platform: teaching, area guides, market updates and an
 - **Readable on a phone:** big type, high contrast, a dark overlay on busy b-roll, and no more than about 7 words on screen at once.
 - **Make it feel premium:** clean motion (ease out, nothing bounces unless the brand is playful), consistent spacing, numbers that count up or flip, and lines that draw on. Fewer, better graphics beat many cheap ones.
 
+## 3b. Composition and proportions (measured, not guessed)
+- **Find the face first.** From a snapshot of each camera setup, note the face box (left, top, width, height as fractions of the frame) in `Edit/video/layout.md`.
+- **Keep-out zone:** the face box widened by half a face width on each side, plus all the space above the head to the top of the frame. No text, logo or graphic goes in it (the one exception is the deliberate "text behind the head" effect). Text sits at least half a face width from the head.
+- **Rule of thirds:** the speaker's eyes near the upper third line and the speaker on one vertical third; graphics on the opposite third, or full screen. Never a graphic dead center over a centered speaker.
+- **Safe margins:** 16:9, 5% on every side (titles 10%); 9:16, 10% top, 20% bottom, 12% right (the apps' buttons).
+- **Proportions:** one type scale per series (each step about 1.25 to 1.5 times the last); on 1920x1080 body text at least 40 px and headlines 80 to 140 px; at most two text sizes plus one number size per graphic; lines of 35 characters or less; spacing on an 8 px grid; the same corner radius and border weight everywhere.
+
+## 3c. The anti-AI look (what makes graphics look amateur or machine-made)
+Never, unless the member's own look asks for it: purple-to-blue or rainbow gradients, gradient text, neon glows and halos, emoji as icons, generic icons in circles, everything centered, the same entrance on every element, drop shadows on everything, default fonts (Arial, plain system fonts) instead of the brand's, grids of icon-plus-title-plus-text cards, glass blur as decoration, more than one or two accent colors, bouncy easing, sparkles or particles, and text where nothing is clearly the most important.
+Instead: one clear focal point per graphic, real contrast in size and weight, generous empty space, the brand's own colors and fonts, one well-made movement, and real images (the member's photos, real places, real data) over decoration.
+
+## 3d. Critique the stills before animating
+Before any motion, render each graphic as a still on its real frame (the storyboard frames, or a snapshot of the project) and score it against six questions. Fix and re-render until all six pass; animation never fixes a weak still.
+1. Is the face and the space above the head clear (3b)?
+2. Is the most important thing obvious in one second?
+3. Do the sizes follow the series type scale, inside the safe margins?
+4. Is everything aligned, with even spacing?
+5. Only the brand's colors and fonts, and do the fonts really load?
+6. Any anti-AI tell from 3c?
+For a bigger review, the impeccable design skill (critique) can be used on the stills when it is installed.
+
 ## 4. B-roll and sound
 - B-roll for every place or topic named: the member's own footage first, then free stock downloaded on their computer, with credits saved. Generic stock is never labeled as the real place.
 - Muted b-roll, a slow push, and cut on the word.
