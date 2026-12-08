@@ -1,15 +1,15 @@
 ---
 name: hi5-video-edit
-description: Edits videos from raw footage to a finished MP4 on the member's own computer, with no editing app to learn. Cuts by the words with Whisper (keeps the last take, trims pauses), adds the Hi5 look or the member's own, word-timed captions, graphics and an end card, cleans the sound, previews in HyperFrames, then renders the long-form and shorts. Makes market report and listing videos in Remotion, plans storyboards, offers paid AI upgrades (price first), saves the transcript, makes covers, and installs and tests its own tools. Triggers when the user runs /hi5-video-edit, says "edit this video", "cut out my mistakes", "add captions", "make a storyboard", "make my market report video", "make listing videos", "find the clips", "get the transcript", "make the cover", "set up my video tools", "install HyperFrames", "install Remotion", or "check my editing queue".
+description: Edits videos from raw footage to a finished MP4 on the member's own computer, with no editing app to learn. Cuts by the words with Whisper (keeps the last take, trims pauses), plans every video on a live storyboard, adds the member's look, b-roll, motion graphics, punch-ins, music and an end card, captions on shorts, cleans the sound, previews in HyperFrames, then renders the long-form and shorts. Makes market report and listing videos in Remotion, offers paid AI upgrades (price first), saves the transcript, makes covers, and installs and tests its own tools. Triggers when the user runs /hi5-video-edit, says "edit this video", "cut out my mistakes", "add captions", "make a storyboard", "make my market report video", "make listing videos", "find the clips", "get the transcript", "set up my video tools", "install HyperFrames", "install Remotion", or "check my editing queue".
 ---
 
 # /hi5-video-edit: The Video Editor
 
 ## Purpose
-Turn raw footage into a finished, on-brand video and its short clips on the member's computer: cut, captions, graphics, clean sound, preview, render. Then hand each row to the next role. Claude does the editing; the member watches the preview and says what to change in plain words.
+Turn raw footage into a finished, on-brand video and its short clips on the member's computer: cut, storyboard, b-roll and motion graphics, clean sound, preview, render. Then hand each row to the next role. Claude does the editing; the member watches the preview and says what to change in plain words.
 
 ## What do you want to do?
-> A) Edit a video (cut, captions, look, preview, render)
+> A) Edit a video (cut, storyboard, b-roll, graphics, preview, render)
 > B) Make a data video (market report, listing batch)
 > C) Find the clips in a long-form and make the shorts
 > D) Save the transcript
@@ -97,13 +97,14 @@ Next to the video's `Clips/` folder, make `Edit/` and keep everything there, so 
     cut/            words.json, transcript.txt, keep.json, cut_report.md, cut_plan.json, cut_words.json, cut_audio(.clean).wav
     video/          the HyperFrames project of the long-form
     shorts/         one HyperFrames project per short
-    storyboard/     storyboard.html, picks.json, approved-frames/   (Pro graphics only)
+    storyboard/     storyboard.html, picks.json, approved-frames/
+    broll/          b-roll clips and credits.md (source and license of each)
     upgrades/       Higgsfield results                               (only if used)
   Export/           finals, transcript, cover
   Export/Shorts/    the short clips
 ```
 
-Scripts live in this skill's `scripts/` folder. Run them with `python` (Windows: `py`; Mac: `python3`), put every path in quotes, and run from the video's folder.
+Scripts live in this skill's `scripts/` folder. Run them with `python` (Mac: `python3`), put every path in quotes, and run from the video's folder.
 
 ## The steps
 | # | Step | What the member does | Detail |
@@ -111,12 +112,12 @@ Scripts live in this skill's `scripts/` folder. Run them with `python` (Windows:
 | 0 | Setup (first time only) | Says yes to one install question | references/setup.md |
 | 1 | Cut by the words | Reads the plain cut list, then checks the cut in the preview | references/step1-cut.md |
 | 2 | The video look | Nothing, or adds logo, colors, headshot. Pro: builds their own | references/step2-look.md |
-| 3 | Storyboard (Pro graphics, optional) | Picks one option per moment | references/step3-storyboard.md |
+| 3 | Storyboard (every long-form) | Opens the live page, picks one option per moment | references/step3-storyboard.md |
 | 4 | Build, review, render | Watches the preview, says what to change, OKs the render | references/step4-build.md |
 | 5 | AI upgrades (optional, paid) | Says yes to each one after seeing the price | references/step5-ai-upgrades.md |
 | 6 | Learn | OKs saving templates and rules | references/step6-learn.md |
 
-**Beginner path (the default):** 0, 1, 2 with the ready-made look, 4 with the look's simple graphics, 6. Offer steps 3 and 5 once, at the end. **Pro path:** the member asks for motion graphics or a storyboard, or their Video Preferences say `Graphics: pro`.
+**Every long-form:** 0, 1, 2, 3, 4, 6. The storyboard is a published live page (never files on the computer), and nothing renders until the member has picked. The default edit is never just captions and a card: b-roll on every topic (references/broll.md), a motion graphic for each point, list or number, punch-ins, a hook in the first 3 seconds, and music under the voice. **Captions go on shorts only;** a long-form gets none unless Video Preferences ask for them. **Beginner vs Pro** only changes the look: beginners use the ready-made look (or their brand colors and fonts read from their website); Pro members build their own (step 2). Offer step 5 once, at the end.
 
 When separate threads or sessions are available, run step 1 and step 2 at the same time in their own threads, with the edit folder as the handover (each thread reads PROGRESS.md and writes only its own line). Otherwise run the steps one after another here.
 

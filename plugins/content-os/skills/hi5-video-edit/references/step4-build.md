@@ -1,12 +1,12 @@
 # Step 4: build, review, render
 
-Goal: the cut with the look on top (captions, lower third, graphics, end card), reviewed by the member in the preview, then rendered once. Read the installed `hyperframes` skill before writing graphics: it is the reference for how a project works.
+Goal: the cut built from the approved storyboard (b-roll, motion graphics, name tag, punch-ins, music, end card; captions on shorts only), reviewed by the member in the preview, then rendered once. Read the installed `hyperframes` skill before writing graphics: it is the reference for how a project works.
 
 ## 1. Edits by video type
 
 | Type | Edits that fit |
 |---|---|
-| **Talking head** | Tight cut, captions, a graphic on each list, number, or step, the lower third the first time on camera, a clean hook in the first 3 seconds |
+| **Talking head** | Tight cut, a hook in the first 3 seconds, b-roll on every topic or place named, a motion graphic on each list, number, or step, the name tag the first time on camera, a punch-in (scale 1.0 to 1.12) every 5 to 10 seconds of talking, music under the voice. No captions on a long-form |
 | **Property tour** | Order: outside, entry, main rooms, best feature first or last. Short room and feature labels from the listing facts only. Light music if the member has licensed music. No captions over the room |
 | **Community tour** | Place-name labels, a map card with drive times, music. Describe places, never people |
 | **Interview or podcast** | Lower thirds the first time each person speaks, captions, the strongest answers for clips |
@@ -18,16 +18,16 @@ Goal: the cut with the look on top (captions, lower third, graphics, end card), 
 Start from the cut with the look's built-in pieces:
 
 ```
-python "<skill>/scripts/make_project.py" "Edit/cut/cut_plan.json" --out "Edit/video" --audio "Edit/cut/cut_audio.clean.wav" --captions "Edit/cut/cut_words.json" --lower-third "Name" "Title" --end-card "Call to action" --disclosure "disclosure line exactly as saved" --logo "Content/Brand/logo.png"
+python "<skill>/scripts/make_project.py" "Edit/cut/cut_plan.json" --out "Edit/video" --audio "Edit/cut/cut_audio.clean.wav" --lower-third "Name" "Title" --end-card "Call to action" --disclosure "disclosure line exactly as saved" --logo "Content/Brand/logo.png"
 ```
 
 - If the member has their own look (`Content/Brand/Video Look/look.css`), copy it over `Edit/video/look.css` after the script runs.
 - No disclosure line saved yet: use `[DISCLOSURE LINE]` and point it out.
-- Leave out captions, the lower third, or the end card when Video Preferences say so.
+- Long-forms have no captions (add `--captions "Edit/cut/cut_words.json"` only when Video Preferences ask). Shorts always get them.
+- Leave out the lower third or the end card when Video Preferences say so.
 
 Then add graphics in `Edit/video/index.html`:
-- **Beginner:** components from `references/look/components.md`, where the script calls for them.
-- **Pro:** one graphic per approved storyboard frame, built from `Edit/storyboard/approved-frames/`, keeping what the member approved and adding only the motion.
+- One graphic per approved storyboard frame (components from `references/look/components.md` are the starting point), built from `Edit/storyboard/approved-frames/`, keeping what the member approved and adding only the motion.
 - **Timing from the words:** find the words in `cut_words.json` where the idea is said. The graphic starts on the first of them; each bullet, number, or step appears on the word that says it. Never guess times.
 - **The speaker:** graphics never cover the face. Put the graphic on the free side, or go full screen for a moment.
 - Big videos: build graphics in parts (one per section), with subagents when available, then join them.

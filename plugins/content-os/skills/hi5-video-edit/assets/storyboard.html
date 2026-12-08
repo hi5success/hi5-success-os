@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Storyboard</title>
-<!-- Claude fills ONLY the JSON in <script id="data">. Each option's html is a full frame (inline HTML and CSS).
+<!-- The speaker (camera box with the face still) sits UNDER the graphics; for a full-frame still use camera 0,0,1,1.
+     Claude fills ONLY the JSON in <script id="data">. Each option's html is a full frame (inline HTML and CSS).
+     "cutaway": true on an option hides the speaker (b-roll or a full-screen graphic).
      Frames are drawn in their own shadow root, so their styles never leak. Animations play on hover. -->
 <script id="data" type="application/json">
 {
@@ -53,7 +55,7 @@ const state = JSON.parse(localStorage.getItem(KEY) || "{}");
 for (const f of D.fonts || []) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = f; document.head.appendChild(l); }
 document.getElementById("title").textContent = D.title;
 
-function frame(html) {
+function frame(html, cutaway) {
   const stage = document.createElement("div");
   stage.className = "stage"; stage.style.width = THUMB + "px"; stage.style.height = H * SCALE + "px";
   const inner = document.createElement("div");
@@ -61,8 +63,8 @@ function frame(html) {
   const root = inner.attachShadow({ mode: "open" });
   const c = D.camera, face = D.face ? `background:url(${D.face}) center/cover;` : "border:4px dashed #fff8;";
   root.innerHTML = `<style>:host{all:initial}*{animation-play-state:paused!important}:host(.play) *{animation-play-state:running!important}</style>
-    <div style="position:absolute;inset:0">${html}</div>
-    <div style="position:absolute;left:${c.x*100}%;top:${c.y*100}%;width:${c.w*100}%;height:${c.h*100}%;border-radius:24px;${face}"></div>`;
+    ${cutaway ? "" : `<div style="position:absolute;left:${c.x*100}%;top:${c.y*100}%;width:${c.w*100}%;height:${c.h*100}%;${face}"></div>`}
+    <div style="position:absolute;inset:0">${html}</div>`;
   // at rest show the finished frame; on hover replay from the start
   const settle = () => root.querySelectorAll("*").forEach(e => e.getAnimations().forEach(a => a.finish()));
   requestAnimationFrame(settle);
@@ -88,7 +90,7 @@ for (const r of D.rows) {
     const opts = document.createElement("div"); opts.className = "opts";
     f.options.forEach((o, i) => {
       const box = document.createElement("div"); box.className = "opt" + (state[f.id]?.pick === i ? " picked" : "");
-      box.appendChild(frame(o.html));
+      box.appendChild(frame(o.html, o.cutaway));
       const label = document.createElement("span"); label.textContent = `${i + 1}. ${o.name || ""}`; box.appendChild(label);
       box.onclick = () => { state[f.id] = { ...state[f.id], pick: i }; opts.querySelectorAll(".opt").forEach(x => x.classList.remove("picked")); box.classList.add("picked"); save(); };
       opts.appendChild(box);

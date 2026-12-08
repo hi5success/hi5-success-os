@@ -1,6 +1,8 @@
-# Step 3 (Pro): the storyboard
+# Step 3: the storyboard (every long-form)
 
-Goal: the whole video, frame by frame, next to the script, as a live artifact. The member picks one option per frame and comments. Their picks become the plan for step 4 and start their template bank. Nothing is animated in the video yet.
+Goal: the whole video, frame by frame, next to the script, as a live artifact. The member picks one option per frame and comments. Their picks become the plan for step 4 and start their template bank. Nothing renders until they have picked.
+
+Cover every moment the picture changes: the hook, the name tag, each topic (with its b-roll shot and graphic), each data graphic, the call to action, and the end card. Show the b-roll planned for each moment (a still or a drawn stand-in labelled "B-ROLL: ..." with its source). Data graphics show blanks (`$___`) until the numbers come from a dated public source or the member; never invent a number.
 
 ## 1. Ask (one message)
 1. "How many options per frame? I suggest 3, with one creative one that is clearly different."
@@ -14,14 +16,14 @@ Goal: the whole video, frame by frame, next to the script, as a live artifact. T
 - If `Edit/cut/cut_words.json` exists, put the cut time next to each row.
 
 ## 3. Build the page
-Copy `<skill>/assets/storyboard.html` to `Edit/storyboard/storyboard.html` and fill only the JSON in `<script id="data">`: `size` (1920x1080 or 1080x1920), `fonts` (stylesheet links), `camera` (the speaker's box as fractions of the frame), `face` (a still of the member as a data URI, so it shows in a published artifact), and `rows`, each with `frames`, each with `options` whose `html` is the full frame in inline HTML and CSS. Use CSS animations that end on the finished frame (`animation-fill-mode: both`); the page plays them on hover. Scripts inside a frame do not run.
+Copy `<skill>/assets/storyboard.html` to `Edit/storyboard/storyboard.html` and fill only the JSON in `<script id="data">`: `size` (1920x1080 or 1080x1920), `fonts` (stylesheet links), `camera` (the speaker's box as fractions of the frame), `face` (a full-frame still of the member as a data URI with `camera` 0, 0, 1, 1, so frames show over the real shot), `"cutaway": true` on options that hide the speaker (b-roll, full-screen graphics), and `rows`, each with `frames`, each with `options` whose `html` is the full frame in inline HTML and CSS. Frames use single-quoted style attributes, so write font names unquoted (`font: 700 90px Playfair Display, serif`). Use CSS animations that end on the finished frame (`animation-fill-mode: both`); the page plays them on hover. Scripts inside a frame do not run.
 
 The still: `ffmpeg -ss 5 -i "Clips/part1.mp4" -frames:v 1 -vf scale=480:-1 "Edit/storyboard/face.jpg"`, then base64 it into `data:image/jpeg;base64,...`. Pick a moment where the member looks at the camera.
 
 Build long videos in batches of rows (subagents, when available), then join the JSON. Open the page and fix frames that overflow, cover the speaker, or have small text before showing it.
 
 ## 4. Show it as a live artifact
-Publish with the Artifact tool and give the member the link. They click an option to pick it, comment on any frame, then press **Copy picks** and paste them in the chat. Read every comment after each round, change the frames, and publish again to the same link until every frame has a pick and they approve. Without an Artifact tool, have them open the file from their computer and give notes in the chat.
+Publish with the Artifact tool (always: the member reviews on a live page, not files on their computer) and give the member the link. They click an option to pick it, comment on any frame, then press **Copy picks** and paste them in the chat. Read every comment after each round, change the frames, and publish again to the same link until every frame has a pick and they approve. Without an Artifact tool, have them open the file from their computer and give notes in the chat.
 
 ## 5. Save
 Save the picks as `Edit/storyboard/picks.json` and each picked option as `Edit/storyboard/approved-frames/<frame-id>.html` with the script line in a comment at the top. Step 4 builds from these, and step 6 adds them to the member's template bank.
