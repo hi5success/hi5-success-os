@@ -9,7 +9,7 @@
 For a team editor, all of these are the client's, never another client's.
 
 ## Video Preferences (the member's standing preferences)
-A plain file at `Content/Brand/Video Preferences.md` in the member's root (for a team, in that client's Brand folder). The member lists how they always want videos edited, one line each, for example "captions yellow, bottom third", "no music on talking-head videos", "always end on the logo card", "I have Claude Motion: yes". Read it before every edit, and say in one line which preferences you applied.
+The shared preferences file `Content/Brand/Content Preferences - [brand].md` in the member's synced folder (the content planner writes it; Notion only links to it), and the video section in it. Until that file exists, a plain file at `Content/Brand/Video Preferences.md` in the member's root (for a team, in that client's Brand folder). The member lists how they always want videos edited, one line each, for example "captions yellow, bottom third", "no music on talking-head videos", "always end on the logo card", "I have Claude Motion: yes". Read it before every edit, and say in one line which preferences you applied.
 - If it does not exist, edit with the defaults, and at the end ask once: "Want me to save any of these choices as your standing video preferences?" Create the file only with their OK.
 - When the member corrects an edit and says it applies every time, offer to add it as one line. One line per lesson. Never remove a line without their OK.
 - This file is for editing style only, never passwords, logins, or personal information.
