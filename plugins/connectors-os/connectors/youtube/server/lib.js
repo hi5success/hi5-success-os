@@ -29,7 +29,9 @@ export function uploadStatus(privacy, publishAt, postNow, now = Date.now()) {
   return { privacyStatus: privacy };
 }
 
+// Windows paths on purpose: the connector runs on Windows, and this keeps the check (and its test) the same on any CI OS.
 export function mediaInside(file, roots) {
-  const f = path.resolve(file).toLowerCase() + path.sep;
-  return roots.some(r => f.startsWith(path.resolve(r).toLowerCase() + path.sep));
+  const w = path.win32;
+  const f = w.resolve(file).toLowerCase() + w.sep;
+  return roots.some(r => f.startsWith(w.resolve(r).toLowerCase() + w.sep));
 }
