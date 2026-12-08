@@ -31,7 +31,7 @@ All free and on the member's computer, except the optional AI upgrades. Setup: r
 | Data videos: market reports, listing batches, any template filled from a sheet | Remotion |
 | AI upgrades: relight, new background, b-roll, camera angle (paid, optional) | Higgsfield connector |
 
-Which engine for which job: references/routing.md. Read it before every job and say the engine in one line ("Using HyperFrames: this is a recorded talking head"). Graphics rules (what to make, placing it, facts on screen): references/graphics-and-motion.md.
+Read references/editing-primer.md before every edit (the taste rules, plus the first-run design check for a new brand). Which engine for which job: references/routing.md. Read it before every job and say the engine in one line ("Using HyperFrames: this is a recorded talking head"). Graphics rules (what to make, placing it, facts on screen): references/graphics-and-motion.md.
 
 ## Core Rules
 - **Brain rules.** Before you save anything to the member's workspace, read `../../references/brain-rules.md`: where a new thing goes, never a second copy, no passwords, and one Decisions Log or AI Memory row for a lasting change or correction.
