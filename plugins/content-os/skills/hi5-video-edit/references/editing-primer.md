@@ -4,7 +4,7 @@ The taste rules behind every Hi5 edit. The steps say what to do; this says what 
 
 ## 1. Plan before you touch the timeline
 - **Look first, then frames, then motion.** Lock the colors, fonts and logo (the look), then pick the frames on the storyboard, and only then animate. Never animate a frame the member has not seen.
-- **Every moment earns its place.** For each beat ask: what does the viewer see, and why now? If the answer is "the speaker again," add b-roll, a graphic or a punch-in.
+- **Every moment earns its place.** For each beat ask: what does the viewer see, and why now? "The speaker" is often the right answer (section 2).
 - **Time everything to the words.** A graphic lands on the word that says it, and each bullet lands on its own word. Never guess a time.
 
 ## 1b. Record in clips, edit clip by clip at first
@@ -12,12 +12,34 @@ The taste rules behind every Hi5 edit. The steps say what to do; this says what 
 - For the first few videos, edit one clip at a time (cut, that clip's storyboard, OK, build) and add it to the running video. Once the look and feel are locked (saved in Video Preferences), storyboard the whole video at once.
 - The cut runs with no stop. "Put that word back" restores any cut word, because the raw footage is never touched. **The storyboard is the key stop.**
 
-## 2. Hook and pacing
-- **The first 3 seconds decide the view.** Open on the payoff or the most interesting line, with movement on screen (a punch-in, a title, b-roll). No logo intro, no "hey guys".
-- **Cut the air.** Remove filler, false starts and pauses over half a second. Keep breaths that carry meaning.
-- **Change the picture every 3 to 6 seconds:** a punch-in (1.0 to 1.12), b-roll, a graphic, or a cut. A static shot past about 8 seconds is a drop-off point.
-- **One idea per graphic,** on screen 3 to 8 seconds.
-- **The close is a motion graphic,** never plain text beside the speaker: the speaker in a framed panel on one side, area b-roll on the other, then the closing line, a brand accent and the logo, then one call to action and the end card.
+## 2. Pacing SOP (the heart of the edit)
+**The person is the star.** This is pull marketing: viewers should get to know, like and trust the member, so the edit supports the message and never hides the person behind flash. Nothing happening is fine while they explain something that has nothing to show; a viewer left with nothing to look at for too long is not.
+
+**Step 1: pick the mode and say it in one line** ("Calm authority mode: a 9-minute area guide for YouTube").
+| | Calm authority (default for long-form) | Fast (shorts, reels, hype) |
+|---|---|---|
+| Graphics and b-roll | 1/4 to 1/3 of the runtime | 1/3 to 1/2 |
+| Small camera move (slow zoom in or out, or a punch-in) | every 4 to 8 s of talking | every 2 to 4 s |
+| Longest shot with no change | about 8 s | about 4 s |
+| Cuts | clean, only to remove air | jump cuts welcome |
+| Sound effects | only when a graphic lands | on most changes, soft |
+| Captions | off (unless preferences say on) | on, word by word |
+Pick from the purpose and platform: teaching, area guides, market updates and anything over 3 minutes are calm; shorts, reels, teasers and event recaps are fast. Ask only if it is truly unclear.
+
+**Step 2: shape the energy across the video.**
+- **Hook (first 5 to 15 s): the busiest part.** Open on the payoff or the boldest true line, with movement on screen (a punch-in, a title, b-roll). No logo intro, no "hey guys".
+- **Middle: calmer.** Mostly the speaker, with slow zooms, and graphics only where they earn it.
+- **Re-engage beat, about halfway** (and every 2 to 3 minutes on long videos): one stronger moment (a full-screen graphic, a b-roll run, or a quote pop-out) to win back attention.
+- **Ending: busy again.** The motion-graphic close (the speaker in a framed panel beside area b-roll, the closing line, a brand accent and the logo), then one call to action and the end card.
+
+**Step 3: what earns a graphic or b-roll.**
+- **A place or thing they name** ("check out this restaurant", "the lake trail"): b-roll of it, from their library first, then stock, cut on the word. Generic stock is never labeled as the real place.
+- **A number, trend or comparison:** a chart or count-up with its dated source.
+- **A list or steps:** cards that land on each word.
+- **The one line that matters most in a section:** a **quote pop-out**, where the words type out and come toward the viewer, 2 to 4 s, about once every 1 to 2 minutes at most.
+- **An explanation with nothing to show:** stay on the person, with a slow zoom. No decoration for its own sake.
+
+**Always:** cut the air (filler, false starts, pauses over 0.5 s, but keep breaths that carry meaning); one idea per graphic, on screen 3 to 8 s; never more than one thing moving for attention at a time.
 
 ## 3. Design
 - **Brand colors only:** read them from the member's website or Brand folder, and check them on the rendered page. Never guess a color from the logo alone.

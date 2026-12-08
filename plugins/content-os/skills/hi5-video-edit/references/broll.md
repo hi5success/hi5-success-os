@@ -21,6 +21,7 @@ Save every clip in `Edit/broll/` and one line per clip in `Edit/broll/credits.md
 - **Cards fly out on a list:** each item lands on the word that says it.
 - **Number roll-up:** digits spin and settle; a teaser (`$XXX,XXX`) when the real number comes later.
 - **Punch-in on a key word:** scale 1.0 to 1.12 in about 0.3 s.
+- **Quote pop-out:** the key line of a section types out and comes toward the viewer, 2 to 4 s, at most about once every 1 to 2 minutes.
 - **Keyword captions** (shorts only): just the key words, big, in the brand accent.
 The member can say a feel ("punchy", "calm and luxury") and Claude picks from the pack.
 

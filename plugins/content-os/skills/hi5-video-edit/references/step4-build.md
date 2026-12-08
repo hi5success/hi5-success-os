@@ -6,7 +6,7 @@ Goal: the cut built from the approved storyboard (b-roll, motion graphics, name 
 
 | Type | Edits that fit |
 |---|---|
-| **Talking head** | Tight cut, a hook in the first 3 seconds, b-roll on every topic or place named, a motion graphic on each list, number, or step, the name tag the first time on camera, a punch-in (scale 1.0 to 1.12) every 5 to 10 seconds of talking, music under the voice. No captions on a long-form |
+| **Talking head** | Tight cut, a hook in the first 3 seconds, b-roll on every topic or place named, a motion graphic on each list, number, or step, the name tag the first time on camera, a slow zoom or punch-in (scale 1.0 to 1.12) every 4 to 8 seconds of talking (calm mode; 2 to 4 in fast mode), music under the voice. No captions on a long-form |
 | **Property tour** | Order: outside, entry, main rooms, best feature first or last. Short room and feature labels from the listing facts only. Light music if the member has licensed music. No captions over the room |
 | **Community tour** | Place-name labels, a map card with drive times, music. Describe places, never people |
 | **Interview or podcast** | Lower thirds the first time each person speaks, captions, the strongest answers for clips |

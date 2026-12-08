@@ -125,7 +125,7 @@ An edit is six small jobs, never one big one. Each works on its own ("just cut t
 
 **Record in clips, edit clip by clip at first.** Members record each part as its own file (`01 Hook.mp4`, `02 Intro.mp4`, `03 Point 1.mp4`, ...; a retake is `03 Point 1 (2).mp4` and the newest wins). Until the look is locked (`edit_mode: clip-by-clip` in the preferences), run jobs 1 to 6 on one clip at a time, with a storyboard per clip, and append each finished clip to the running video. After that (`edit_mode: whole-video`), storyboard the whole video at once.
 
-**Every long-form** gets the full edit: b-roll on every picturable line, a graphic on about a quarter of the beats (numbers, lists, things you can picture), punch-ins, a hook in the first 3 seconds, a motion-graphic close, and music under the voice. **Captions go on shorts only** unless the preferences ask for them. **Beginner vs Pro** only changes the look. Offer AI upgrades once, at the end.
+**Every long-form** gets the full edit, paced by the Pacing SOP (editing-primer.md, section 2): pick calm or fast and say which; graphics and b-roll on 1/4 to 1/3 of a calm video, busiest at the hook, a re-engage beat and the end; a small zoom every few seconds; the person stays the star; a motion-graphic close; music under the voice. **Captions go on shorts only** unless the preferences ask for them. **Beginner vs Pro** only changes the look. Offer AI upgrades once, at the end.
 
 **Computer profile** (setup prints it): `light` (8 GB) runs one edit at a time, never transcribes and renders together, renders in low-memory mode, and offers the free Groq key; `standard` (16 GB) renders with 1 worker, one render at a time; `full` uses the defaults. Follow it before starting a second edit.
 

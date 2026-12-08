@@ -7,7 +7,7 @@ Cover every moment the picture changes: the hook, the name tag (small, bottom le
 ## The beat map (before any frame is drawn)
 Split the cut into beats (a sentence or short thought each, from `cut_words.json`). For each beat, choose what the viewer sees: **the speaker**, **a small graphic beside the speaker**, **a full-screen graphic**, or **b-roll**.
 - A beat gets a graphic only when the speaker says a number, a list, a step, or something the viewer can picture. Everything else stays on the speaker or b-roll.
-- Aim for graphics on about a quarter of the video. Count it and write the share on the page ("graphics: 24% of the time").
+- Aim for graphics and b-roll on 1/4 to 1/3 of a calm video (1/3 to 1/2 of a fast one), busiest at the hook, the re-engage beat and the end (editing-primer.md, section 2). Count it and write the share on the page ("graphics and b-roll: 29% of the time").
 - Every number spoken matches the number on screen, word for word.
 - Clip by clip (the first few videos): one beat map and storyboard per clip.
 Then check the stills before publishing: nothing over a face, no text off the edge or under the apps' buttons, and every word readable at phone size.
