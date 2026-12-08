@@ -64,6 +64,17 @@ def main() -> None:
         run("permission", "--log", str(lib / "media-permissions.csv"), "--member", "Demo Agent", "--answer", "yes", "a.mp4", "b.jpg")
         row = next(csv.DictReader((lib / "media-permissions.csv").open()))
         assert row["files"] == "a.mp4; b.jpg" and row["answer"] == "yes" and "ip" not in row, row
+    with tempfile.TemporaryDirectory() as d:  # shorts end: full-video card, then calling card
+        d = Path(d)
+        for f in ("clip.mp4", "cut_audio.wav", "me.jpg"):
+            (d / f).write_bytes(b"x")
+        (d / "cut_plan.json").write_text(json.dumps([{"file": str(d / "clip.mp4"), "in": 0, "out": 5, "at": 0}]))
+        (d / "card.json").write_text(json.dumps({"photo": "me.jpg", "name": "Demo <Agent>", "lines": ["demo.com"]}))
+        subprocess.run([sys.executable, str(HERE / "make_project.py"), str(d / "cut_plan.json"), "--out", str(d / "v"),
+                        "--size", "1080x1920", "--calling-card", str(d / "card.json"), "--full-video", "Full"],
+                       check=True, capture_output=True)
+        page = (d / "v" / "index.html").read_text()
+        assert 'data-duration="12.500"' in page and 'id="full"' in page and "Demo &lt;Agent&gt;" in page, page[-800:]
     print("selftest ok")
 
 

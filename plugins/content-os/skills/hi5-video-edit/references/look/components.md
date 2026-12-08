@@ -13,7 +13,7 @@ Beginner videos use only these, built from `look.css` (or the member's copy in `
 | 7 | Map card | names a place and a drive time | Place names and drive times only |
 | 8 | Quote card | quotes a real, approved review | Never an invented or edited quote |
 | 9 | Chapter card | starts a new section of a long-form | 2 to 5 words |
-| 10 | End card | the video ends | Call to action, logo, disclosure line. YouTube long-form: a 20 s end screen (`--end-screen`) with empty slots for the next-video and subscribe elements |
+| 10 | End card | the video ends | Call to action, logo, disclosure line. YouTube long-form: a 20 s end screen (`--end-screen`) with empty slots for the next-video and subscribe elements. Shorts and reels: the calling card (`--calling-card`), with a "Watch the full video on YouTube" card first when the short is a clip (`--full-video`) |
 
 ## Real estate pack
 Ready-made pieces in the member's look, for real estate members. All of them show places, never who lives there; no school or safety ratings; numbers only with a dated source, or a teaser.

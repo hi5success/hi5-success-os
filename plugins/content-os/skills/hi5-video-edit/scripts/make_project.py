@@ -5,9 +5,14 @@ Usage:
         [--audio WORK/cut/cut_audio.clean.wav] [--captions WORK/cut/cut_words.json]
         [--lower-third "Name" "Title"] [--end-card "Call to action"] [--end-screen] [--disclosure "..."] [--logo logo.png]
         [--size 1920x1080] [--range START END] [--fit cover|contain]
+        [--calling-card "Content/Brand/Video Look/calling-card.json"] [--full-video "Long video title"]
 
 --end-screen makes the end card a 20 s YouTube end screen: text on the left, empty slots on the right
 where YouTube places the next-video and subscribe elements (added in YouTube Studio). Long-form only.
+--calling-card ends a short or reel on the member's calling card (4 s): round photo, name, title, contact
+pills, brokerage logo. The JSON holds photo, name, title, lines (list), logo, handle; paths are relative to
+the JSON file. --full-video "Title" puts a "Watch the full video on YouTube" card (3.5 s) before it, for a
+short cut from a long video. Shorts only; the YouTube end screen is for long-form.
 --range START END takes one part of the cut (seconds on the cut timeline): use it with --size 1080x1920
 for a short. --fit contain keeps the whole picture (screen shares); cover fills the frame (talking head).
 The raw files are hard-linked into assets/ when the disk allows, otherwise copied. Nothing is rendered.
@@ -27,6 +32,7 @@ from common import read_json, write_json  # noqa: E402
 
 LOOK = Path(__file__).resolve().parent.parent / "references" / "look" / "look.css"
 END_SECONDS = 4.0
+CARD_SECONDS, FULL_SECONDS = 4.0, 3.5
 
 
 def link_asset(src: Path, assets: Path) -> str:
@@ -67,7 +73,11 @@ def main() -> None:
     ap.add_argument("--size", default="1920x1080")
     ap.add_argument("--range", nargs=2, type=float, metavar=("START", "END"))
     ap.add_argument("--fit", choices=["cover", "contain"], default="cover")
+    ap.add_argument("--calling-card", type=Path)
+    ap.add_argument("--full-video")
     a = ap.parse_args()
+    if a.full_video and not a.calling_card:
+        sys.exit("--full-video goes with --calling-card.")
 
     plan = read_json(a.plan)
     w, h = (int(x) for x in a.size.lower().split("x"))
@@ -95,6 +105,9 @@ def main() -> None:
                      f'data-track-index="0"></video>')
     length = r1 - r0
     end = (20.0 if a.end_screen else END_SECONDS) if a.end_card else 0.0
+    full = FULL_SECONDS if a.full_video else 0.0
+    card_at = length + end + full
+    end += full + (CARD_SECONDS if a.calling_card else 0.0)
     dur = length + end
     aud = link_asset(audio, assets)
     clips.append(f'      <audio id="cut-audio" src="{aud}" data-start="0" data-duration="{length:.3f}" '
@@ -131,6 +144,26 @@ def main() -> None:
                      f'data-duration="{end}" data-track-index="5">{logo}<div class="cta">{html.escape(a.end_card)}</div>'
                      f'<div class="disc">{html.escape(a.disclosure)}</div>{slots}</div>')
         js.append(f'tl.fromTo("#end",{{opacity:0}},{{opacity:1,duration:0.4}},{length:.3f});')
+
+    if a.full_video:
+        e = html.escape
+        handle = e(read_json(a.calling_card).get("handle", ""))
+        clips.append(f'      <div id="full" class="full clip" data-start="{card_at - full:.3f}" data-duration="{full}" '
+                     f'data-track-index="5"><div class="yt"></div><div class="kicker">Watch the full video on YouTube</div>'
+                     f'<div class="vt">{e(a.full_video)}</div><div class="handle">{handle}</div></div>')
+        js.append(f'tl.fromTo("#full",{{opacity:0,scale:1.04}},{{opacity:1,scale:1,duration:0.35}},{card_at - full:.3f});'
+                  f'tl.from("#full .vt",{{y:40,opacity:0,duration:0.4}},{card_at - full + 0.2:.3f});')
+    if a.calling_card:
+        cc, base, e = read_json(a.calling_card), a.calling_card.parent, html.escape
+        img = lambda k, c: f'<img class="{c}" src="{link_asset(base / cc[k], assets)}" alt="">' if cc.get(k) else ""
+        pills = "".join(f'<div class="pill">{e(x)}</div>' for x in cc.get("lines", []))
+        clips.append(f'      <div id="card" class="card clip" data-start="{card_at:.3f}" data-duration="{CARD_SECONDS}" '
+                     f'data-track-index="6">{img("photo", "photo")}<div class="name">{e(cc.get("name", ""))}</div>'
+                     f'<div class="title">{e(cc.get("title", ""))}</div><div class="pills">{pills}</div>'
+                     f'{img("logo", "logo")}</div>')
+        js.append(f'tl.fromTo("#card",{{opacity:0}},{{opacity:1,duration:0.3}},{card_at:.3f});'
+                  f'tl.from("#card .photo",{{scale:0.6,opacity:0,duration:0.4,ease:"back.out(1.7)"}},{card_at + 0.1:.3f});'
+                  f'tl.from("#card .pill",{{x:-60,opacity:0,duration:0.3,stagger:0.12}},{card_at + 0.4:.3f});')
 
     scale = "" if not vertical else ":root{--cap-size:72px}"
     page = f"""<!doctype html>
