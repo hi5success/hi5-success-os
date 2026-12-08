@@ -8,7 +8,7 @@
 
 ## Decisions (Jacob, 2026-12-08)
 
-1. **Members edit locally for now.** The main path is the one the plugin already has: the CapCut bridge and the other local connectors (transcript, YouTube uploader, GHL social) on the member's computer, with files in the synced Drive folder.
+1. **Members edit locally for now.** The main path is the one the plugin already has: the CapCut bridge and the other local connectors (transcript, YouTube uploader, GHL social) on the member's computer, with files in the member's Content folder (Google Drive, Dropbox, OneDrive, or a plain local folder).
 2. **Cloud editing is parked** as a future option. Why: the member Drive test showed the narrow Drive access a member's own app can get (`drive.file`) cannot see clips the member drops into Drive, and full Drive access is a restricted scope that needs Google's paid security review. Findings are kept in Part 3 so the work is not lost.
 3. **The earlier "cloud first, CapCut optional" decision no longer applies** and does not go into the Brain.
 4. **The plugin repo stays public** so members can install and sync it. Nothing secret or private goes in it.
@@ -24,7 +24,7 @@ Three parts:
 
 ## Purpose
 
-A member records, the files land in their synced Drive folder, and `/hi5-video-edit` on their computer does the transcript, the CapCut project, the graphics, the 5 clips, and the cover. The member exports from CapCut, reviews, and `/hi5-youtube` uploads through the local YouTube connector after their OK.
+A member records, the files land in their Content folder (synced by Google Drive, Dropbox, or OneDrive, or local only), and `/hi5-video-edit` on their computer does the transcript, the CapCut project, the graphics, the 5 clips, and the cover. The member exports from CapCut, reviews, and `/hi5-youtube` uploads through the local YouTube connector after their OK.
 
 ## Who uses it
 
@@ -41,6 +41,15 @@ Most of this path is built. The changes:
 | `hi5-video-edit/references/rights.md` (new) | Rights rule for B-roll, music, images, and fonts (see Guardrails). The skill reads it before placing any outside asset. |
 | `hi5-video-edit/references/transcript.md` | Keep the local order (capcut_transcribe, CapCut captions export, paste). Add ElevenLabs and Descript connectors as optional paths when the member has them, since both run without the computer doing the work. Keep "CapCut is the editor taught". |
 | Hard rules block | Unchanged. Files go into the synced folder, never through the Drive connector. |
+
+## Storage: Google Drive, Dropbox, OneDrive, or local
+
+Checked 2026-12-08: the skills already work with any of the four. Setup asks once for the root folder (the Google Drive, Dropbox, or OneDrive desktop app folder, or a plain local folder) and saves it as `file_storage` and `synced_folder_path` (`hi5-content-plan/references/setup-calendar.md`, `folders.md`). `/hi5-content-plan` creates each video's folder there, `/hi5-video-edit` finds videos there, and every role reads and writes with local file tools, never a storage API. The YouTube and GHL connectors already allow uploads from Google Drive, Dropbox, and OneDrive folders, and a plain folder elsewhere is added with `-MediaFolder`.
+
+Small changes only:
+- `folders.md`: say the Asset Folder URL is a share link only when the member wants one (from the Drive connector, or one they paste from Dropbox or OneDrive), otherwise the local path. Today the line names only the Drive connector.
+- `folders.md` and `hi5-connector`: one line for all three sync apps: keep the `Content/` folder (or at least the video's `Clips/` folder) set to "available offline" / "always keep on this device", because CapCut needs the real file, and leave the computer on a few minutes after a big export so it can sync. Today this note only mentions Google Drive streaming. **To check** on OneDrive and Dropbox online-only files with CapCut.
+- No change to the hard rule ("never through the Drive connector"). It limits the connector; it does not assume Google Drive.
 
 ## Inputs and outputs
 
