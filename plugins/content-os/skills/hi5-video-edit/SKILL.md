@@ -131,7 +131,7 @@ An edit is six small jobs, never one big one. Each works on its own ("just cut t
 
 **Series and learning:** videos in a series share one design (its look and template library), and every storyboard pick, pass and note updates it automatically, with a dated design log the member can view and undo (references/step6-learn.md).
 
-**Style library (coming):** when the member asks for a named style ("use the Hi5 Bold style"), look for its recipe in `Content/Brand/Video Look/styles/[name].md` (or the Hi5 library when it ships) and apply it in the member's colors and fonts. If there is no recipe, say so in one line and use their look.
+**Style library:** when the member asks for a named style ("use Hi5 Slot Reveal for the price"), use their own recipe in `Content/Brand/Video Look/styles/[name].md` first, then the Hi5 recipes (references/style-recipes.md), built in their series look. Offer a fitting recipe on the storyboard as one of the options. If no recipe matches, say so in one line and use their look.
 
 When separate threads or sessions are available, run job 1 (the cut) and job 3 (the look) at the same time in their own threads, with the edit folder as the handover (each thread reads PROGRESS.md and writes only its own line). Otherwise run the jobs one after another here.
 
