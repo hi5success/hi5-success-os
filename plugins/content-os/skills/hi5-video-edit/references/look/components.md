@@ -5,7 +5,7 @@ Beginner videos use only these, built from `look.css` (or the member's copy in `
 | # | Component | Use it when the speaker... | Content rules |
 |---|---|---|---|
 | 1 | Captions | always (members can turn them off in Video Preferences) | The spoken words only, 1 to 2 lines, the current word in the accent color |
-| 2 | Lower third | first appears on camera | Name, title, and brokerage if their Compliance page requires it |
+| 2 | Lower third | first appears on camera | Name, title, and brokerage if their Compliance page requires it. Small: about a third of the frame wide at most, bottom left inside the safe margin, below the chin, never over the face |
 | 3 | Three-point list | lists two to four things | Few words per point; each point appears on the word that says it |
 | 4 | Big number | says a number that matters | Only numbers from the script, row, or member; else [confirm: ...] |
 | 5 | Steps | walks through a process ("how escrow works") | 3 to 5 steps, numbered |

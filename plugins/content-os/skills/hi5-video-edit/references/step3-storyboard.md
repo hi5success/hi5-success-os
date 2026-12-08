@@ -2,7 +2,7 @@
 
 Goal: the whole video, frame by frame, next to the script, as a live artifact. The member picks one option per frame and comments. Their picks become the plan for step 4 and start their template bank. Nothing renders until they have picked.
 
-Cover every moment the picture changes: the hook, the name tag, each topic (with its b-roll shot and graphic), each data graphic, the call to action, and the end card. Show the b-roll planned for each moment (a still or a drawn stand-in labelled "B-ROLL: ..." with its source). Data graphics show blanks (`$___`) until the numbers come from a dated public source or the member; never invent a number.
+Cover every moment the picture changes: the hook, the name tag (small, bottom left, about a third of the frame wide), each topic (with its b-roll shot and graphic), each data graphic, the call to action, and the end card. Show the b-roll planned for each moment (a still or a drawn stand-in labelled "B-ROLL: ..." with its source). Data graphics show blanks (`$___`) until the numbers come from a dated public source or the member; never invent a number.
 
 ## 1. Ask (one message)
 1. "How many options per frame? I suggest 3, with one creative one that is clearly different."
