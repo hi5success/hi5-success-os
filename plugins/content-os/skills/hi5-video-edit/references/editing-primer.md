@@ -7,6 +7,11 @@ The taste rules behind every Hi5 edit. The steps say what to do; this says what 
 - **Every moment earns its place.** For each beat ask: what does the viewer see, and why now? If the answer is "the speaker again," add b-roll, a graphic or a punch-in.
 - **Time everything to the words.** A graphic lands on the word that says it, and each bullet lands on its own word. Never guess a time.
 
+## 1b. Record in clips, edit clip by clip at first
+- Members record each part as its own clip: the hook or intro, the channel intro, point 1, point 2, and so on, then the close.
+- For the first few videos, edit one clip at a time (cut, that clip's storyboard, OK, build) and add it to the running video. Once the look and feel are locked (saved in Video Preferences), storyboard the whole video at once.
+- The cut runs with no stop. "Put that word back" restores any cut word, because the raw footage is never touched. **The storyboard is the key stop.**
+
 ## 2. Hook and pacing
 - **The first 3 seconds decide the view.** Open on the payoff or the most interesting line, with movement on screen (a punch-in, a title, b-roll). No logo intro, no "hey guys".
 - **Cut the air.** Remove filler, false starts and pauses over half a second. Keep breaths that carry meaning.
@@ -46,3 +51,4 @@ Ask these in one message, with the defaults filled in so the member can just say
 4. Music under the voice? (default: yes, calm, from a free library)
 5. Captions on long-form? (default: no; shorts always have them)
 Show one sample frame (name tag plus title card) in their look before the first edit, and save the answers.
+Then share three recording tips once: record each part as its own clip (intro, each point, the close); film b-roll while you are out (10 to 15 steady seconds of the sign, the inside and the outside); and film horizontal for long-form as well as vertical for shorts.
