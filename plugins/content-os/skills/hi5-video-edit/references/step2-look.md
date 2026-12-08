@@ -10,6 +10,7 @@ Taste comes from examples. Ask for 2 to 4 (more is fine), any mix of:
 | **Pinterest pins or boards** | Open the link and look at the pin images. A board: the first 6 to 10 pins. If it will not open (sign-in wall), ask for screenshots. |
 | **A website** | Screenshot it at 1920 wide (Playwright, or the browser tool) and read its real colors and fonts from the page, not from the screenshot. |
 | **A sample video file** (short or long) | Grab a frame every few seconds with FFmpeg (`ffmpeg -i "sample.mp4" -vf fps=1/3,scale=960:-1 "Edit/look-refs/f%02d.jpg"`) and look at the frames with graphics on them. |
+| **A Prompt Motion pick** (prompt-motion.com: a gallery of motion graphics made with Claude) | Suggest it when they have no motion examples. They paste the page link, or the prompt the site lets them copy. Watch the preview (grab frames as for a video) and read the prompt as a description of the movement only, then build that motion in their look. Never copy it into the skill or share it on. |
 | **A video link** (YouTube, Instagram, TikTok) | Download it on the member's computer when the site allows it, and grab frames the same way; if not, ask for 2 or 3 screenshots of the moments they like (a timestamp each helps). |
 Save every reference in the series' `style-refs/` folder (a link goes in `style-refs/links.md` with the date).
 
