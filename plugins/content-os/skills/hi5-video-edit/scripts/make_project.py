@@ -7,8 +7,11 @@ Usage:
         [--size 1920x1080] [--range START END] [--fit cover|contain]
         [--calling-card "Content/Brand/Video Look/calling-card.json"] [--full-video "Long video title"]
 
---end-screen makes the end card a 20 s YouTube end screen: text on the left, empty slots on the right
-where YouTube places the next-video and subscribe elements (added in YouTube Studio). Long-form only.
+--end-screen makes the last 20 s of a long-form the YouTube end screen, inside the exported video: the
+member keeps talking, shrunk into a frame on the left; on the right "Watch this video" (or the --end-card
+text), an empty slot where YouTube shows the next video, their name and contact lines (from
+--calling-card), and a round slot for the subscribe element. Under 25 s of footage it is added after the
+cut instead, with their photo in the frame. Long-form only.
 --calling-card ends a short or reel on the member's calling card (4 s): round photo, name, title, contact
 pills, brokerage logo. The JSON holds photo, name, title, lines (list), logo, handle, and
 layout ("separate", the default, or "combined": the watch line sits on the calling card itself); paths are relative to
@@ -105,12 +108,14 @@ def main() -> None:
                      f'data-duration="{ce - cs:.3f}" data-media-start="{seg["in"] + cs - s:.3f}" '
                      f'data-track-index="0"></video>')
     length = r1 - r0
-    end = (20.0 if a.end_screen else END_SECONDS) if a.end_card else 0.0
+    talk = a.end_screen and length >= 25  # the member keeps talking, framed left, through the last 20 s
+    end = 0.0 if talk else (20.0 if a.end_screen else END_SECONDS) if (a.end_card or a.end_screen) else 0.0
+    end_at, end_dur = (length - 20, 20.0) if talk else (length, end)
     combined = bool(a.calling_card) and read_json(a.calling_card).get("layout") == "combined"
     full = FULL_SECONDS if a.full_video and not combined else 0.0
     card_at = length + end + full
-    end += full + (CARD_SECONDS if a.calling_card else 0.0)
-    dur = length + end
+    card = bool(a.calling_card) and not a.end_screen  # long-form puts the contact info on the end screen
+    dur = length + end + full + (CARD_SECONDS if card else 0.0)
     aud = link_asset(audio, assets)
     clips.append(f'      <audio id="cut-audio" src="{aud}" data-start="0" data-duration="{length:.3f}" '
                  f'data-media-start="{r0:.3f}" data-track-index="1" data-volume="1"></audio>')
@@ -139,12 +144,31 @@ def main() -> None:
                      f'<div class="name">{n}</div><div class="title">{t}</div></div>')
         js.append('tl.fromTo("#lt",{opacity:0,x:-40},{opacity:1,x:0,duration:0.35},1);'
                   'tl.to("#lt",{opacity:0,duration:0.25},6.2);')
-    if a.end_card:
+    if a.end_screen:
+        e = html.escape
+        cc = read_json(a.calling_card) if a.calling_card else {}
+        photo = (f'<img src="{link_asset(a.calling_card.parent / cc["photo"], assets)}" alt="">'
+                 if cc.get("photo") and not talk else "")
+        lines = "".join(f'<div class="line">{e(x)}</div>' for x in cc.get("lines", []))
+        logo = f'<img class="logo" src="{link_asset(a.logo, assets)}" alt="">' if a.logo else ""
+        clips.append(f'      <div id="end" class="endscreen clip" data-start="{end_at:.3f}" data-duration="{end_dur}" '
+                     f'data-track-index="5"><div class="frame">{photo}</div><div class="side">'
+                     f'<div class="kicker">{e(a.end_card or "Watch this video")}</div><div class="slot-video"></div>'
+                     f'<div class="name">{e(cc.get("name", ""))}</div>{lines}</div><div class="slot-sub"></div>{logo}'
+                     f'<div class="disc">{e(a.disclosure)}</div></div>')
+        js.append(f'tl.set("#root",{{background:"var(--brand)"}},{end_at:.3f});'
+                  f'tl.fromTo("#end",{{opacity:0}},{{opacity:1,duration:0.5}},{end_at + 0.2:.3f});'
+                  f'tl.from("#end .side > *",{{x:60,opacity:0,duration:0.4,stagger:0.1}},{end_at + 0.4:.3f});')
+        if talk:
+            # transforms only (seek-safe): scale to the frame's height, crop the sides, move into the frame (look.css)
+            js.append(f'tl.fromTo(".seg",{{xPercent:0,scale:1,clipPath:"inset(0% 0% 0% 0% round 0px)"}},'
+                      f'{{xPercent:-23,scale:0.66,clipPath:"inset(0% 16.67% 0% 16.67% round 36px)",'
+                      f'duration:0.6,ease:"power2.inOut"}},{end_at:.3f});')
+    elif a.end_card:
         logo = f'<img src="{link_asset(a.logo, assets)}" alt="">' if a.logo else ""
-        slots = '<div class="slot-video"></div><div class="slot-sub"></div>' if a.end_screen else ""
-        clips.append(f'      <div id="end" class="end clip{" screen" if a.end_screen else ""}" data-start="{length:.3f}" '
+        clips.append(f'      <div id="end" class="end clip" data-start="{length:.3f}" '
                      f'data-duration="{end}" data-track-index="5">{logo}<div class="cta">{html.escape(a.end_card)}</div>'
-                     f'<div class="disc">{html.escape(a.disclosure)}</div>{slots}</div>')
+                     f'<div class="disc">{html.escape(a.disclosure)}</div></div>')
         js.append(f'tl.fromTo("#end",{{opacity:0}},{{opacity:1,duration:0.4}},{length:.3f});')
 
     if a.full_video and not combined:
@@ -155,7 +179,7 @@ def main() -> None:
                      f'<div class="vt">{e(a.full_video)}</div><div class="handle">{handle}</div></div>')
         js.append(f'tl.fromTo("#full",{{opacity:0,scale:1.04}},{{opacity:1,scale:1,duration:0.35}},{card_at - full:.3f});'
                   f'tl.from("#full .vt",{{y:40,opacity:0,duration:0.4}},{card_at - full + 0.2:.3f});')
-    if a.calling_card:
+    if card:
         cc, base, e = read_json(a.calling_card), a.calling_card.parent, html.escape
         img = lambda k, c: f'<img class="{c}" src="{link_asset(base / cc[k], assets)}" alt="">' if cc.get(k) else ""
         pills = "".join(f'<div class="pill">{e(x)}</div>' for x in cc.get("lines", []))

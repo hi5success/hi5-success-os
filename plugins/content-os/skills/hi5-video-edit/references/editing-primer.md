@@ -30,7 +30,7 @@ Pick from the purpose and platform: teaching, area guides, market updates and an
 - **Hook (first 5 to 15 s): the busiest part.** Open on the payoff or the boldest true line, with movement on screen (a punch-in, a title, b-roll). No logo intro, no "hey guys".
 - **Middle: calmer.** Mostly the speaker, with slow zooms, and graphics only where they earn it.
 - **Re-engage beat, about halfway** (and every 2 to 3 minutes on long videos): one stronger moment (a full-screen graphic, a b-roll run, or a quote pop-out) to win back attention.
-- **Ending: busy again.** The motion-graphic close (the speaker in a framed panel beside area b-roll, the closing line, a brand accent and the logo), then one call to action and the end card.
+- **Ending: busy again.** The motion-graphic close (the speaker in a framed panel beside area b-roll, the closing line, a brand accent and the logo), then one call to action and the end card (YouTube long-form: the last 20 s are the end screen, the speaker still talking in a frame on the left).
 
 **Step 3: what earns a graphic or b-roll.**
 - **A place or thing they name** ("check out this restaurant", "the lake trail"): b-roll of it, from their library first, then stock, cut on the word. Generic stock is never labeled as the real place.

@@ -16,8 +16,8 @@ The shared preferences file `Content/Brand/Content Preferences - [brand].md` in 
 
 ## Hook and ending (ask once per brand, save in Video Preferences)
 - "How should your videos open?" (straight into the payoff, a bold claim you can back up, a question, a result first). Default: open on the payoff, not on a question.
-- "How should they end?" (call to action, a question for the comments, a next-video tease). Default: one call to action, then the end card (long-form: the 20 s YouTube end screen; shorts and reels: the calling card, plus the watch-the-full-video card when the short is a clip).
-- The close before the end card is a motion graphic, never plain text beside the speaker: the speaker shrinks into a framed panel on one side, area b-roll plays on the other, and the closing line, a brand accent and the logo animate in on the words.
+- "How should they end?" (call to action, a question for the comments, a next-video tease). Default: one call to action, then the end card (long-form: the last 20 s are the YouTube end screen, the member still talking in a frame on the left; shorts and reels: the calling card, plus the watch-the-full-video card when the short is a clip).
+- The close before the end card is a motion graphic, never plain text beside the speaker: the speaker shrinks into a framed panel on one side, area b-roll plays on the other, and the closing line, a brand accent and the logo animate in on the words. On a YouTube long-form the last 20 s carry straight on into the end screen: the speaker stays framed on the left and keeps talking.
 - An intro that promises a number the video gives later can tease it ("$XXX,XXX: watch to learn the value") instead of showing a real figure. Never show a made-up figure.
 
 ## Built-in defaults

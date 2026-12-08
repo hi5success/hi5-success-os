@@ -80,6 +80,12 @@ def main() -> None:
                        check=True, capture_output=True)
         one = (d / "c" / "index.html").read_text()
         assert 'data-duration="9.000"' in one and 'id="full"' not in one and 'class="watch"' in one, one[-800:]
+        (d / "plan30.json").write_text(json.dumps([{"file": str(d / "clip.mp4"), "in": 0, "out": 30, "at": 0}]))
+        subprocess.run([sys.executable, str(HERE / "make_project.py"), str(d / "plan30.json"), "--out", str(d / "w"),
+                        "--audio", str(d / "cut_audio.wav"), "--end-screen", "--calling-card", str(d / "card.json")],
+                       check=True, capture_output=True)
+        wide = (d / "w" / "index.html").read_text()  # end screen inside the last 20 s, nothing added after
+        assert 'data-duration="30.000"' in wide and 'id="end" class="endscreen clip" data-start="10.000"' in wide, wide[-900:]
         assert 'data-duration="12.500"' in page and 'id="full"' in page and "Demo &lt;Agent&gt;" in page, page[-800:]
     print("selftest ok")
 
