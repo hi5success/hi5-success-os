@@ -277,7 +277,7 @@ Jacob's question: can this run in the cloud, or does a computer have to be on? *
 
 # Open questions and flags
 
-1. **Bootcamp material to change back.** The member Content Management SOP (`bootcamp/content-management-sop.md`) says "Transcript tool: Whisper, ElevenLabs, or Descript" and "Editing: cloud edit only, or cloud edit plus CapCut polish". Both need local wording before it ships as a sample. Session 3 Lessons 5 to 7 were planned around cloud editing and need the same change.
+1. **Bootcamp material.** The member Content Management SOP and the Session 3 lesson plan in `bootcamp/` were updated to local editing on 2026-12-08. Part 2 bundles that local version.
 2. **Status mismatch.** The bootcamp SOP says copy in as **Draft**; sample detection looks for **Sample**. Recommend: the bundled file says Sample, and sample detection treats Draft with `[fill in` blanks the same way.
 3. **Which copy is the source.** The Notion template's sample rows and the plugin's `sop-samples/` will drift. Recommend the plugin file is the source and the Notion template row says "From Hi5 sample v1".
 4. **Mac.** Local editing depends on the CapCut bridge, which is proven on Windows only. GHL social and YouTube connectors are Windows only.
