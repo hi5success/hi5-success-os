@@ -5,7 +5,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
-import { allowedDest } from './move.js';
+import { destAllowed } from './move.js';
 
 const PY = process.env.CAPCUT_PYTHON || '';
 const MODELS = process.env.CAPCUT_MODELS || '';
@@ -36,7 +36,7 @@ English. Long videos take a while (no firm estimate yet; it depends on the compu
             const video = path.resolve(params.file);
             if (!fs.existsSync(video)) throw new Error(`File not found: ${video}`);
             const dir = path.resolve(params.output_folder || path.dirname(video));
-            if (!allowedDest(dir)) throw new Error(`Output folder not allowed (system folder, AppData or Library): ${dir}`);
+            if (!destAllowed(dir)) throw new Error(`Output folder not allowed (system folder, AppData or Library): ${dir}`);
             const base = path.join(dir, params.output_name || `${path.parse(video).name} - Transcript`);
             const txt = base + '.txt', srt = base + '.srt', statusFile = base + '.transcribing.json';
 
@@ -51,6 +51,8 @@ English. Long videos take a while (no firm estimate yet; it depends on the compu
             }
 
             fs.mkdirSync(dir, { recursive: true });
+            // Check again now the folder exists, so its real path (behind any link) is fully resolved.
+            if (!destAllowed(dir)) throw new Error(`Output folder not allowed (system folder, AppData or Library): ${dir}`);
             const child = spawn(PY, [SCRIPT, video, base, MODEL, MODELS], { detached: true, windowsHide: true, stdio: 'ignore' });
             child.unref();
             // Written now so a quick second call sees the job instead of starting another one.

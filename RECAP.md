@@ -15,12 +15,12 @@ Repo: github.com/hi5success/hi5-success-os. Members install by adding the Hi5 ma
 | Content OS | 2.3.0 | hi5-content-plan, hi5-social, hi5-blog, hi5-youtube, hi5-video-edit |
 | Marketing OS | 1.9.2 | hi5-email, hi5-newsletter, hi5-linkedin, hi5-landing, hi5-website, hi5-funnel, hi5-seo, hi5-site-audit, hi5-casestudy |
 | Real Estate OS | 1.9.4 | hi5-re-daily, hi5-re-crm, hi5-re-prospect, hi5-re-sphere, hi5-re-buyer, hi5-re-listing-appt, hi5-re-listing-launch, hi5-re-seller-updates, hi5-re-transaction, hi5-re-neighborhood, hi5-re-ads, hi5-re-rental, hi5-re-investor, hi5-re-commercial, hi5-re-land-newbuild, hi5-re-roleplay |
-| Connectors OS | 1.3.0 | hi5-connector (installs local connectors) |
+| Connectors OS | 1.3.1 | hi5-connector (installs local connectors) |
 
 The member path (what to run, in order) lives in `plugins/business-os/skills/hi5-next/references/path.md`. That file is the single source for it.
 
 ## Connectors OS (local connectors on the member's computer)
-- **CapCut bridge** (connector 1.2.0): Claude builds CapCut projects and makes transcripts on the computer. Works on **Windows**. **Mac is in testing**: proven on a real M5 Mac (macOS 26.5, CapCut 9.7.1) with the test kit, and the full Mac installer was released 2026-12-07 and still needs its install test (`plugins/connectors-os/mac-test/INSTALL-TEST.md`). The bridge never replaces a project it didn't make.
+- **CapCut bridge** (connector 1.2.1): Claude builds CapCut projects and makes transcripts on the computer. Works on **Windows**. **Mac is in testing**: proven on a real M5 Mac (macOS 26.5, CapCut 9.7.1) with the test kit, and the full Mac installer was released 2026-12-07 and still needs its install test (`plugins/connectors-os/mac-test/INSTALL-TEST.md`). The bridge never replaces a project it didn't make.
 - **GHL social posting**: schedules posts with media from the computer. The token is typed into a Windows box and saved encrypted. Windows only for now.
 - **YouTube uploader**: uploads, schedules and edits videos on the member's own Google project. Private, unlisted or scheduled by default. Windows only for now.
 - **Mac for GHL social and YouTube** is next after CapCut. It needs Keychain storage in place of Windows encryption.
