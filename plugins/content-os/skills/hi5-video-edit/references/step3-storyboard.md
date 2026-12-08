@@ -22,8 +22,14 @@ The still: `ffmpeg -ss 5 -i "Clips/part1.mp4" -frames:v 1 -vf scale=480:-1 "Edit
 
 Build long videos in batches of rows (subagents, when available), then join the JSON. Open the page and fix frames that overflow, cover the speaker, or have small text before showing it.
 
-## 4. Show it as a live artifact
-Publish with the Artifact tool (always: the member reviews on a live page, not files on their computer) and give the member the link. They click an option to pick it, comment on any frame, then press **Copy picks** and paste them in the chat. Read every comment after each round, change the frames, and publish again to the same link until every frame has a pick and they approve. Without an Artifact tool, have them open the file from their computer and give notes in the chat.
+## 4. Show it as a live artifact (no copy and paste)
+1. Publish the page with the Artifact tool, then declare its capabilities `{"db": {}, "comments": {}}` (declare first on a page that already exists, then publish). Give the member the link.
+2. The member clicks one option per frame and types notes. Every click saves to the page's database (`picks/latest`) by itself.
+3. They press **Send picks to Claude**. Where Claude can be reached from the page, that posts the picks as a comment to Claude. Either way they are saved, so the member only has to say "done" (or "my picks are in") in the chat.
+4. Read them with `db_get` (path `picks/latest`) and read any comments on frames with `read_comments`. Never ask the member to paste. **Copy picks** is only a fallback for when the database can't be reached.
+5. Change the frames, publish again to the same link, and repeat until every frame has a pick and they approve.
+
+Without an Artifact tool, have them open the file from their computer and give notes in the chat.
 
 ## 5. Save
 Save the picks as `Edit/storyboard/picks.json` and each picked option as `Edit/storyboard/approved-frames/<frame-id>.html` with the script line in a comment at the top. Step 4 builds from these, and step 6 adds them to the member's template bank.
