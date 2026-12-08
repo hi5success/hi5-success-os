@@ -1,0 +1,27 @@
+# Step 3 (Pro): the storyboard
+
+Goal: the whole video, frame by frame, next to the script, as a live artifact. The member picks one option per frame and comments. Their picks become the plan for step 4 and start their template bank. Nothing is animated in the video yet.
+
+## 1. Ask (one message)
+1. "How many options per frame? I suggest 3, with one creative one that is clearly different."
+2. "Should each frame play its animation when you hover over it? Takes a bit longer, but you see the motion first." Default yes.
+
+## 2. Plan the frames
+- Split the script into sentences or short paragraphs, one row each.
+- One finished frame for each idea where the picture actually changes, not one per second. A 10 minute video is often 40 to 80 frames.
+- Use a component from the look where one fits; otherwise design something new with the look's colors, type, and motion.
+- Keep the speaker's space free in every frame (from the look's layout). Few words on screen: the voice says the sentence, the screen shows the one idea.
+- If `Edit/cut/cut_words.json` exists, put the cut time next to each row.
+
+## 3. Build the page
+Copy `<skill>/assets/storyboard.html` to `Edit/storyboard/storyboard.html` and fill only the JSON in `<script id="data">`: `size` (1920x1080 or 1080x1920), `fonts` (stylesheet links), `camera` (the speaker's box as fractions of the frame), `face` (a still of the member as a data URI, so it shows in a published artifact), and `rows`, each with `frames`, each with `options` whose `html` is the full frame in inline HTML and CSS. Use CSS animations that end on the finished frame (`animation-fill-mode: both`); the page plays them on hover. Scripts inside a frame do not run.
+
+The still: `ffmpeg -ss 5 -i "Clips/part1.mp4" -frames:v 1 -vf scale=480:-1 "Edit/storyboard/face.jpg"`, then base64 it into `data:image/jpeg;base64,...`. Pick a moment where the member looks at the camera.
+
+Build long videos in batches of rows (subagents, when available), then join the JSON. Open the page and fix frames that overflow, cover the speaker, or have small text before showing it.
+
+## 4. Show it as a live artifact
+Publish with the Artifact tool and give the member the link. They click an option to pick it, comment on any frame, then press **Copy picks** and paste them in the chat. Read every comment after each round, change the frames, and publish again to the same link until every frame has a pick and they approve. Without an Artifact tool, have them open the file from their computer and give notes in the chat.
+
+## 5. Save
+Save the picks as `Edit/storyboard/picks.json` and each picked option as `Edit/storyboard/approved-frames/<frame-id>.html` with the script line in a comment at the top. Step 4 builds from these, and step 6 adds them to the member's template bank.

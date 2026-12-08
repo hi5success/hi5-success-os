@@ -1,0 +1,11 @@
+{
+  "status": "Just Listed",
+  "price": 389000,
+  "address": "123 Demo Street, Demo City",
+  "beds": 3,
+  "baths": 2,
+  "sqft": 1850,
+  "photo": "listings/demo.jpg",
+  "agent": "Demo Agent, Demo Realty",
+  "disclosure": "[DISCLOSURE LINE]"
+}

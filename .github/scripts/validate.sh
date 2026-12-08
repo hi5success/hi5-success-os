@@ -263,7 +263,7 @@ for old in hi5-yt-plan hi5-yt-research hi5-yt-script hi5-yt-setup hi5-studio hi5
   [ ! -d "plugins/content-os/skills/$old" ] || ERRORS+=("the old skill $old must be gone")
 done
 if grep -rnE '/hi5-(yt-|studio|repurpose)|hi5-context' plugins README.md marketplace.json .claude-plugin >/dev/null 2>&1; then ERRORS+=("old Content OS skill names are still referenced"); fi
-if grep -rnwE 'Studio' plugins README.md marketplace.json .claude-plugin | grep -v 'YouTube Studio' >/dev/null 2>&1; then ERRORS+=("the word Studio must not appear (except YouTube Studio)"); fi
+if grep -rnwE 'Studio' plugins README.md marketplace.json .claude-plugin | grep -vE 'YouTube Studio|Remotion Studio|HyperFrames Studio' >/dev/null 2>&1; then ERRORS+=("the word Studio must not appear (except YouTube, Remotion or HyperFrames Studio)"); fi
 grep -q 'Nothing is scheduled before Optimizing' plugins/content-os/skills/hi5-content-plan/references/pipeline.md || ERRORS+=("pipeline.md must keep the nothing scheduled before Optimizing rule")
 grep -q 'Never write captions' plugins/content-os/skills/hi5-content-plan/references/plan.md || ERRORS+=("plan.md must keep the never write captions rule")
 grep -q 'Edit Log' plugins/content-os/skills/hi5-content-plan/references/learning-edits.md || ERRORS+=("learning-edits.md must keep the Edit Log")
@@ -272,7 +272,7 @@ grep -q 'check passed' plugins/content-os/skills/hi5-content-plan/references/pip
 for f in plugins/content-os/skills/hi5-video-edit/SKILL.md plugins/content-os/skills/hi5-youtube/SKILL.md plugins/content-os/skills/hi5-social/references/queue.md plugins/content-os/skills/hi5-blog/SKILL.md plugins/content-os/skills/hi5-content-plan/references/plan.md; do
   grep -q 'pre-review check' "$f" || ERRORS+=("$f must run the pre-review check")
 done
-for t in capcut_save_draft youtube_upload_video youtube_list_channels create_post list_social_accounts; do
+for t in youtube_upload_video youtube_list_channels create_post list_social_accounts; do
   grep -q "$t" plugins/content-os/skills/hi5-content-plan/references/bridges.md || ERRORS+=("bridges.md must name the exact tool $t")
 done
 grep -q 'synced_folder_path' plugins/content-os/skills/hi5-content-plan/references/folders.md || ERRORS+=("folders.md must name the synced folder path")
@@ -477,19 +477,19 @@ if [ -d "$CO" ]; then
   done
 fi
 
-# 32. hi5-video-edit: references, the face rule, the transcript every time, client-folder scope, Remotion tabled
+# 32. hi5-video-edit: references, the face rule, the transcript every time, client-folder scope, no CapCut
 VE="plugins/content-os/skills/hi5-video-edit"
-for f in transcript.md graphics-and-motion.md video-defaults.md capcut-recipe.md; do
+for f in setup.md routing.md step1-cut.md step2-look.md step3-storyboard.md step4-build.md step5-ai-upgrades.md step6-learn.md remotion.md transcript.md graphics-and-motion.md video-defaults.md; do
   [ -f "$VE/references/$f" ] || ERRORS+=("hi5-video-edit is missing references/$f")
   grep -q "references/$f" "$VE/SKILL.md" || ERRORS+=("hi5-video-edit SKILL.md does not point to references/$f")
 done
 grep -q "over the speaker's face" "$VE/references/video-defaults.md" 2>/dev/null || ERRORS+=("video-defaults.md must keep the never-over-a-face rule")
 grep -q 'every time' "$VE/references/transcript.md" 2>/dev/null || ERRORS+=("transcript.md must save the transcript every time")
 grep -q 'never open, read, or write another client' plugins/content-os/skills/hi5-content-plan/references/folders.md || ERRORS+=("folders.md must keep team editors inside their client's folder")
-grep -q 'Remotion exists but is tabled' "$VE/references/graphics-and-motion.md" 2>/dev/null || ERRORS+=("graphics-and-motion.md must say Remotion is tabled")
-if grep -rniw 'Descript' plugins/content-os plugins/connectors-os/skills README.md >/dev/null; then ERRORS+=("CapCut is the only editor taught: remove Descript mentions"); fi
+if grep -rni 'capcut' plugins/content-os plugins/business-os >/dev/null; then ERRORS+=("CapCut was dropped: video editing is /hi5-video-edit (HyperFrames and Remotion)"); fi
+(cd "$VE/scripts" && python3 -I selftest.py >/dev/null 2>&1) || ERRORS+=("hi5-video-edit scripts/selftest.py failed")
+if grep -rniw 'Descript' plugins/content-os plugins/connectors-os/skills README.md >/dev/null; then ERRORS+=("Descript is not taught: remove Descript mentions"); fi
 grep -q 'most are no' plugins/content-os/skills/hi5-youtube/SKILL.md || ERRORS+=("hi5-youtube must ask 'Is this video made for kids? (most are no)' on every upload")
-if grep -n 'CapCut only' "$VE/SKILL.md" >/dev/null; then ERRORS+=("hi5-video-edit: CapCut is the editor, not CapCut only (graphics come from Claude Motion)"); fi
 
 # 33. YouTube connector: no default channel, explicit privacy, installer-only channels, no client files shipped
 YT="plugins/connectors-os/connectors/youtube"

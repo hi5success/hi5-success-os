@@ -1,23 +1,19 @@
 # Graphics and Motion
 
-CapCut is the editor. Graphics and motion are made outside CapCut and then placed in the CapCut project with the capcut tools.
+Graphics are built in the same HyperFrames project as the edit (references/step4-build.md), so they are timed to the words. Data videos are built in Remotion (references/remotion.md). Which one: references/routing.md.
 
-## Who does what
-- **Made by Claude:** anything that has to be designed because it does not exist yet: infographics, charts and number reveals, animated maps (a route, an area outline, "10 minutes from downtown"), title cards, animated lower thirds, explainer diagrams, logo stings.
-- **CapCut (through the bridge):** everything built from footage that already exists: cuts and trims, B-roll placement, captions and subtitles, simple text, transitions, music and sound, zooms and keyframes, and the final assembly, including placing the graphics Claude made.
+## What Claude makes
+Anything that has to be designed: lists, numbers, steps, pros and cons, map cards with drive times, title and chapter cards, lower thirds, end cards, and charts. Beginner videos use the Hi5 graphics set (look/components.md). Pro videos use the member's approved storyboard frames and templates (step 3 and step 6).
 
-## How Claude makes a graphic, in this order
-1. **Claude Motion**, if the member has it (a beta on some Claude plans, not every member yet). It exports an MP4. Ask once whether they have it, and remember the answer in Video Preferences.
-2. **Another way to make motion**, if Claude Motion is not available: an animated graphic Claude can build and render with what this computer already has. Do not install a program for it.
-3. **A still image** with a slow keyframe zoom (capcut_add_image plus capcut_add_keyframe). Always works.
-
-Images for a still or a background can also come from ChatGPT in the member's browser (it can save into the shared cloud folder). Higgsfield or Runway are optional paid extras: use them only if the member has them connected and asks. Remotion exists but is tabled for now: do not suggest or install it.
+## Other ways, when they fit
+- **Claude Motion**, if the member has it (a beta on some plans): it exports an MP4 that goes into the project as a muted video. Ask once and note it in Video Preferences.
+- **A still image** with a slow zoom (a GSAP scale from 1 to 1.06 over its time). Always works.
+- AI footage (Higgsfield or another connector the member has) only in step 5, price first.
 
 ## Placing it
-- Save each graphic into the project's `B-Roll` folder (or `B-Roll/Made by Claude` if the member uses that), named so it sorts: `G01 - market chart.mp4`, `G02 - area map.png`.
-- Match the canvas: 16:9 for a long-form, 9:16 for a short. Keep a graphic 3 to 8 seconds unless the Edit notes say otherwise.
-- Add it with capcut_add_video (or capcut_add_image) on its own overlay track at the time in the Edit notes, above the main footage and below captions.
-- Follow the default rules in video-defaults.md: never over a face, and never covering captions.
+- Save made graphics in the video's `B-Roll/` folder (`G01 - market chart.mp4`) when they are files; HTML graphics live in the project.
+- Match the canvas: 16:9 for a long-form, 9:16 for a short. Keep a graphic 3 to 8 seconds unless the speaker is still on that point.
+- Never over a face, never covering captions (video-defaults.md).
 
 ## Facts on graphics
 Every number, date, price, and map label comes from the script, the row, or the member, or it gets a [confirm: ...] placeholder. The pre-review check covers graphics and on-screen text too: compliance and disclosure, no income or results claims, and on real estate content Fair Housing (a map shows places and drive times, never who lives somewhere, and never rates schools or safety).

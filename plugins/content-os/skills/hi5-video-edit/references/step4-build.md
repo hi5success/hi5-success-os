@@ -1,0 +1,78 @@
+# Step 4: build, review, render
+
+Goal: the cut with the look on top (captions, lower third, graphics, end card), reviewed by the member in the preview, then rendered once. Read the installed `hyperframes` skill before writing graphics: it is the reference for how a project works.
+
+## 1. Edits by video type
+
+| Type | Edits that fit |
+|---|---|
+| **Talking head** | Tight cut, captions, a graphic on each list, number, or step, the lower third the first time on camera, a clean hook in the first 3 seconds |
+| **Property tour** | Order: outside, entry, main rooms, best feature first or last. Short room and feature labels from the listing facts only. Light music if the member has licensed music. No captions over the room |
+| **Community tour** | Place-name labels, a map card with drive times, music. Describe places, never people |
+| **Interview or podcast** | Lower thirds the first time each person speaks, captions, the strongest answers for clips |
+| **Screen share or slides** | `--fit contain`, trim the start and end, captions only if wanted, no color changes |
+| **Other** | Ask one question: "What should this feel like?" with A, B, C options |
+
+## 2. Build the project
+
+Start from the cut with the look's built-in pieces:
+
+```
+python "<skill>/scripts/make_project.py" "Edit/cut/cut_plan.json" --out "Edit/video" --audio "Edit/cut/cut_audio.clean.wav" --captions "Edit/cut/cut_words.json" --lower-third "Name" "Title" --end-card "Call to action" --disclosure "disclosure line exactly as saved" --logo "Content/Brand/logo.png"
+```
+
+- If the member has their own look (`Content/Brand/Video Look/look.css`), copy it over `Edit/video/look.css` after the script runs.
+- No disclosure line saved yet: use `[DISCLOSURE LINE]` and point it out.
+- Leave out captions, the lower third, or the end card when Video Preferences say so.
+
+Then add graphics in `Edit/video/index.html`:
+- **Beginner:** components from `references/look/components.md`, where the script calls for them.
+- **Pro:** one graphic per approved storyboard frame, built from `Edit/storyboard/approved-frames/`, keeping what the member approved and adding only the motion.
+- **Timing from the words:** find the words in `cut_words.json` where the idea is said. The graphic starts on the first of them; each bullet, number, or step appears on the word that says it. Never guess times.
+- **The speaker:** graphics never cover the face. Put the graphic on the free side, or go full screen for a moment.
+- Big videos: build graphics in parts (one per section), with subagents when available, then join them.
+
+## 3. Check before the member sees it
+
+Inside `Edit/video`:
+
+```
+npx --yes hyperframes@latest lint
+npx --yes hyperframes@latest check
+npx --yes hyperframes@latest snapshot --at 5,60,120
+```
+
+`lint` must show 0 errors; fix what `check` reports. Look at the snapshots (pick times with graphics): text readable, nothing over the face, nothing cut off, captions not covering a graphic. Run the pre-review check on every word on screen.
+
+## 4. Review in the preview (no render)
+
+```
+npx --yes hyperframes@latest preview --background --no-open
+```
+
+Give the member the address (open it in the built-in browser for them when you can). "Tell me what to change, with the time from the player, for example 2:14 the list comes in too late." Fix each note, run `lint`, and the page reloads. A general preference ("less text everywhere", "slower") is a rule: apply it everywhere and note it for step 6.
+
+## 5. Render (after the member approves)
+
+Ask once: "I'll render at 1080p. Want a faster smaller copy for review, or 4K?" Run `npx --yes hyperframes@latest render --help` first (flags change between versions). Inside `Edit/video`:
+
+```
+npx --yes hyperframes@latest render --quality delivery --output "../../Export/[Video Title] - Final.mp4"
+```
+
+- Review copy: `--quality draft`, named `[Video Title] - review.mp4`.
+- 4K: add `--resolution 4k` (vertical: `--resolution portrait-4k`). Footage only gains if the raw files are 4K.
+- A render takes a while (measured: a 24 second vertical draft in about 70 seconds on 4 cores). Run it in the background and say so.
+- Check the file: not empty, `ffprobe` shows the full length, a few frames look right. Then give the full path.
+
+## 6. Shorts
+
+For each clip from "Find the clips" (cut times START to END):
+
+```
+python "<skill>/scripts/make_project.py" "Edit/cut/cut_plan.json" --out "Edit/shorts/reel-1" --audio "Edit/cut/cut_audio.clean.wav" --captions "Edit/cut/cut_words.json" --size 1080x1920 --range START END --end-card "Call to action" --disclosure "..."
+```
+
+- `--fit cover` (default) fills the frame from the center, right for a talking head. For a screen share, use `--fit contain`, or ask the member which part of the screen to keep.
+- Captions sit higher on vertical, clear of the apps' buttons.
+- Lint, snapshot, preview the first one, get the OK, then render each to `Export/Shorts/Reel N - [hook] - [Video Title].mp4`.

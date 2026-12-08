@@ -1,15 +1,14 @@
 # Local Bridges
 
-The CapCut bridge, the YouTube uploader, and the GHL social bridge run on the member's computer as local MCP servers. This plugin does not install them. Setup only detects them (exact tool names below). For any missing one, say: "Run /hi5-connector and it will install it for you." (it is in Connectors OS, Windows only for now). Do not write Google Cloud, API key, or developer console steps here: /hi5-connector walks the member through them.
+The YouTube uploader and the GHL social bridge run on the member's computer as local MCP servers. Video editing needs no bridge: /hi5-video-edit uses free tools on the computer (Whisper, HyperFrames, Remotion) and sets them up itself ("set up my video tools"). This plugin does not install them. Setup only detects them (exact tool names below). For any missing one, say: "Run /hi5-connector and it will install it for you." (it is in Connectors OS, Windows only for now). Do not write Google Cloud, API key, or developer console steps here: /hi5-connector walks the member through them.
 
 ## Where the bridges are set up
-The CapCut bridge, GHL social, and the YouTube uploader are installed by /hi5-connector (Connectors OS) and work in Claude Code in the desktop app. Never hardcode the CapCut drafts folder: the bridge knows it. Never install, repair, or configure a bridge from this plugin.
+GHL social and the YouTube uploader are installed by /hi5-connector (Connectors OS) and work in Claude Code in the desktop app. Never install, repair, or configure a bridge from this plugin.
 
 ## Detect by exact tool names
-Match on the end of the tool name. A prefix may appear in front (for example mcp__capcut__capcut_save_draft is the tool capcut_save_draft). Do not match on words in a name, only on these tool names.
+Match on the end of the tool name. A prefix may appear in front (for example mcp__youtube__youtube_upload_video is the tool youtube_upload_video). Do not match on words in a name, only on these tool names.
 | Bridge (server) | Tools |
 |---|---|
-| capcut | capcut_create_draft, capcut_add_video, capcut_add_audio, capcut_add_text, capcut_add_subtitle, capcut_add_image, capcut_add_sticker, capcut_add_effect, capcut_add_keyframe, capcut_get_duration, capcut_save_draft, capcut_move_export (and capcut_transcribe from connector 1.1.0) |
 | youtube | youtube_upload_video, youtube_update_video, youtube_set_thumbnail, youtube_list_videos, youtube_get_video, youtube_list_channels, youtube_list_categories, youtube_analytics |
 | youtube-manager (older, being replaced) | upload_youtube_video, list_youtube_channels, list_youtube_videos, add_youtube_channel |
 | ghl-social | create_post, list_posts, list_social_accounts |
@@ -25,19 +24,18 @@ The tool confirms the account, never the member.
 If a call succeeds, move on. Do not ask the member to confirm it again.
 
 ## Transcript and export
-The synced folder is where files live (the folders reference). Footage and finished exports go in the project's folder. The CapCut project itself stays in CapCut's own folder on the computer and is never synced.
-- **Transcript:** the Video Editor saves it as files (.txt and .srt) in the Export folder, next to the video, every time. The paths, in order, are in ../../hi5-video-edit/references/transcript.md: the CapCut connector's capcut_transcribe (on the computer, free), a CapCut captions export by the member, or a paste. Log which path was used.
-- **Exporting a rendered video:** the bridge saves a project but does not render a video. Ask the member to export from CapCut into the row's Export folder. If the export landed in Videos, Downloads, or the Desktop instead, move it there with capcut_move_export (it checks the copy before deleting the original). The capcut tools above build and save a draft, they do not by themselves produce a rendered file.
+The synced folder is where files live (the folders reference). Footage, the video's Edit folder, and finished exports go in the project's folder.
+- **Transcript:** the Video Editor saves it as files (.txt and .srt) in the Export folder, next to the video, every time. The paths, in order, are in ../../hi5-video-edit/references/transcript.md: Whisper on the computer (free), a transcript connector the member has, or a paste. Log which path was used.
+- **Rendering:** /hi5-video-edit renders the finished video straight into the row's Export folder after the member approves the preview.
 
 ## What each bridge does
-- **capcut:** create a draft, add video, audio, text, subtitles, images, stickers, effects, and keyframes, get a duration, save the draft into CapCut under a project name, and move a finished export into the project's folder.
 - **youtube:** upload a video with title, description, tags, category, privacy, schedule, made-for-kids (ask every time: "Is this video made for kids? (most are no)"), and thumbnail; edit an existing video and its thumbnail; list the saved channels, videos, and categories; and read YouTube Analytics. Every call names the channel. The older youtube-manager has only upload, list, and add channel: use it the same way (name the channel every time) and suggest updating with /hi5-connector.
 - **ghl-social:** create a post (scheduled) on the connected accounts, list posts, and list the social accounts.
 Read each tool's description before calling it, and never guess an argument. If the ghl-social bridge is missing and the member's GoHighLevel connector is connected, its social planner create-post operation can schedule posts (describe the operation first).
 
 ## If a bridge is missing
 Say so in one line and give the manual step, then keep the pipeline moving.
-- **capcut missing:** "I can't reach the CapCut bridge, so I can't edit for you. Edit this one in CapCut yourself, drop the finals in the Export folder, tell me, and I'll continue with the transcript, captions, and cover." If there is no transcript, use the fallback above.
+- **video tools missing:** "Your video tools aren't set up on this computer yet. Say 'set up my video tools' and I'll install them (about 10 minutes)." Meanwhile keep the rest of the pipeline moving.
 - **youtube missing:** "I can't reach the YouTube manager. Here is the title, description, chapters, tags, and thumbnail to paste into YouTube Studio when you upload. Tell me when it is scheduled."
 - **ghl-social missing:** "I can't reach the scheduler. Here is each post with its time to paste into your scheduler. Tell me when they are scheduled."
 Mark the matching checklist item only after the member says it is done. Never claim a bridge did something it did not do.

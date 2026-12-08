@@ -1,0 +1,13 @@
+{
+  "area": "Demo City",
+  "month": "November 2026",
+  "source": "Demo MLS",
+  "agent": "Demo Agent, Demo Realty",
+  "disclosure": "[DISCLOSURE LINE]",
+  "stats": [
+    { "label": "Median sale price", "value": 412000, "format": "money", "change": 2.1 },
+    { "label": "Homes sold", "value": 184, "format": "number", "change": -6.5 },
+    { "label": "Median days on market", "value": 27, "format": "number", "change": 4 },
+    { "label": "Active listings", "value": 531, "format": "number", "change": 9.8 }
+  ]
+}

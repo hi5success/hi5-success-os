@@ -1,0 +1,168 @@
+"""Build a HyperFrames project from the cut: footage, cut sound, word-timed captions, lower third, end card.
+
+Usage:
+    python make_project.py WORK/cut/cut_plan.json --out WORK/video
+        [--audio WORK/cut/cut_audio.clean.wav] [--captions WORK/cut/cut_words.json]
+        [--lower-third "Name" "Title"] [--end-card "Call to action"] [--disclosure "..."] [--logo logo.png]
+        [--size 1920x1080] [--range START END] [--fit cover|contain]
+
+--range START END takes one part of the cut (seconds on the cut timeline): use it with --size 1080x1920
+for a short. --fit contain keeps the whole picture (screen shares); cover fills the frame (talking head).
+The raw files are hard-linked into assets/ when the disk allows, otherwise copied. Nothing is rendered.
+Then, in the project: npx --yes hyperframes@latest lint, then preview.
+"""
+from __future__ import annotations
+
+import argparse
+import html
+import os
+import shutil
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import read_json, write_json  # noqa: E402
+
+LOOK = Path(__file__).resolve().parent.parent / "references" / "look" / "look.css"
+END_SECONDS = 4.0
+
+
+def link_asset(src: Path, assets: Path) -> str:
+    assets.mkdir(parents=True, exist_ok=True)
+    dst = assets / src.name
+    if not dst.exists():
+        try:
+            os.link(src, dst)  # same drive: no extra space
+        except OSError:
+            shutil.copy2(src, dst)
+    return f"assets/{dst.name}"
+
+
+def caption_groups(words: list[dict], max_words: int = 5) -> list[list[dict]]:
+    groups, cur = [], []
+    for w in words:
+        if cur and (len(cur) >= max_words or w["start"] - cur[-1]["end"] > 0.5
+                    or cur[-1]["text"][-1:] in ".?!,"):
+            groups.append(cur)
+            cur = []
+        cur.append(w)
+    if cur:
+        groups.append(cur)
+    return groups
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("plan", type=Path)
+    ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--audio", type=Path)
+    ap.add_argument("--captions", type=Path)
+    ap.add_argument("--lower-third", nargs=2, metavar=("NAME", "TITLE"))
+    ap.add_argument("--end-card")
+    ap.add_argument("--disclosure", default="")
+    ap.add_argument("--logo", type=Path)
+    ap.add_argument("--size", default="1920x1080")
+    ap.add_argument("--range", nargs=2, type=float, metavar=("START", "END"))
+    ap.add_argument("--fit", choices=["cover", "contain"], default="cover")
+    a = ap.parse_args()
+
+    plan = read_json(a.plan)
+    w, h = (int(x) for x in a.size.lower().split("x"))
+    vertical = h > w
+    total = plan[-1]["at"] + plan[-1]["out"] - plan[-1]["in"]
+    r0, r1 = a.range if a.range else (0.0, total)
+    if not (0 <= r0 < r1 <= total + 0.01):
+        sys.exit(f"--range must be inside the cut (0 to {total:.2f}s).")
+    audio = a.audio or a.plan.with_name("cut_audio.wav")
+    if not audio.exists():
+        sys.exit(f"Not found: {audio}")
+
+    a.out.mkdir(parents=True, exist_ok=True)
+    assets = a.out / "assets"
+    shutil.copy2(LOOK, a.out / "look.css")
+    clips = []
+    for i, seg in enumerate(plan):
+        s, e = seg["at"], seg["at"] + seg["out"] - seg["in"]
+        if e <= r0 or s >= r1:
+            continue
+        cs, ce = max(s, r0), min(e, r1)
+        src = link_asset(Path(seg["file"]), assets)
+        clips.append(f'      <video id="v{i}" class="seg" src="{src}" muted data-start="{cs - r0:.3f}" '
+                     f'data-duration="{ce - cs:.3f}" data-media-start="{seg["in"] + cs - s:.3f}" '
+                     f'data-track-index="0"></video>')
+    length = r1 - r0
+    end = END_SECONDS if a.end_card else 0.0
+    dur = length + end
+    aud = link_asset(audio, assets)
+    clips.append(f'      <audio id="cut-audio" src="{aud}" data-start="0" data-duration="{length:.3f}" '
+                 f'data-media-start="{r0:.3f}" data-track-index="1" data-volume="1"></audio>')
+
+    js = []
+    if a.captions:
+        words = [dict(x, start=x["start"] - r0, end=x["end"] - r0) for x in read_json(a.captions)
+                 if x["start"] >= r0 and x["end"] <= r1]
+        groups = caption_groups(words)
+        for gi, g in enumerate(groups):
+            start = g[0]["start"]
+            nxt = groups[gi + 1][0]["start"] if gi + 1 < len(groups) else length
+            stop = min(g[-1]["end"] + 0.6, nxt)
+            spans = "".join(f'<span class="w"><span>{html.escape(x["text"])}</span>'
+                            f'<span class="h" id="c{gi}_{k}">{html.escape(x["text"])}</span></span>'
+                            for k, x in enumerate(g))
+            clips.append(f'      <div id="cap{gi}" class="cap clip" data-start="{start:.3f}" data-duration="{stop - start:.3f}" '
+                         f'data-track-index="3">{spans}</div>')
+            for k, x in enumerate(g):
+                off = g[k + 1]["start"] if k + 1 < len(g) else stop
+                js.append(f'tl.set("#c{gi}_{k}",{{opacity:1}},{x["start"]:.3f});'
+                          f'tl.set("#c{gi}_{k}",{{opacity:0}},{off:.3f});')
+    if a.lower_third and length > 7:
+        n, t = (html.escape(x) for x in a.lower_third)
+        clips.append(f'      <div id="lt" class="lt clip" data-start="1" data-duration="5.5" data-track-index="4">'
+                     f'<div class="name">{n}</div><div class="title">{t}</div></div>')
+        js.append('tl.fromTo("#lt",{opacity:0,x:-40},{opacity:1,x:0,duration:0.35},1);'
+                  'tl.to("#lt",{opacity:0,duration:0.25},6.2);')
+    if a.end_card:
+        logo = f'<img src="{link_asset(a.logo, assets)}" alt="">' if a.logo else ""
+        clips.append(f'      <div id="end" class="end clip" data-start="{length:.3f}" data-duration="{end}" '
+                     f'data-track-index="5">{logo}<div class="cta">{html.escape(a.end_card)}</div>'
+                     f'<div class="disc">{html.escape(a.disclosure)}</div></div>')
+        js.append(f'tl.fromTo("#end",{{opacity:0}},{{opacity:1,duration:0.4}},{length:.3f});')
+
+    scale = "" if not vertical else ":root{--cap-size:72px}"
+    page = f"""<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width={w}, height={h}" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="look.css" />
+    <style>
+      * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+      html, body {{ width: {w}px; height: {h}px; overflow: hidden; background: #000; }}
+      #root {{ position: relative; width: 100%; height: 100%; }}
+      .seg {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: {a.fit}; }}
+      {scale}
+    </style>
+  </head>
+  <body>
+    <div id="root" class="{'vertical' if vertical else 'wide'}" data-composition-id="main" data-start="0"
+         data-duration="{dur:.3f}" data-width="{w}" data-height="{h}">
+{chr(10).join(clips)}
+    </div>
+    <script>
+      const tl = gsap.timeline({{ paused: true }});
+      {''.join(js)}
+      window.__timelines = window.__timelines || {{}};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
+"""
+    (a.out / "index.html").write_text(page, encoding="utf-8")
+    write_json(a.out / "hyperframes.json", {"$schema": "https://hyperframes.heygen.com/schema/hyperframes.json",
+                                             "paths": {"assets": "assets"}, "media": {"autoProxy": True}})
+    print(f"HyperFrames project ({w}x{h}, {dur:.1f}s) -> {a.out}")
+
+
+if __name__ == "__main__":
+    main()

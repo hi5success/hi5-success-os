@@ -18,7 +18,7 @@ A page under the workspace root called "Hi5 Content" holds the content system pa
 - batch_record_day: the day the member batch records, if any (the default for next month)
 - examples: added, or skipped. examples_reminder: done once the member has been reminded after their first review
 - cover_image_option: default (Claude picks a photo or cutout from Content/Brand/ and builds the cover from the Cover Template), a still from the video, or a new image made in ChatGPT
-- bridges_detected: capcut, youtube-manager, ghl-social (matched by exact tool names), with the date they were last seen working
+- bridges_detected: youtube, youtube-manager, ghl-social (matched by exact tool names), with the date they were last seen working
 - youtube_channel: the connected YouTube channel, saved the first time list_youtube_channels confirms it (YouTube members only; older field, kept)
 - youtube_upload_channel, ghl_subaccount, social_account_ids: the first brand's posting fields (brands.md). Other brands keep their own on their "Channel – [brand]" page
 - social_accounts: the connected social accounts per platform, saved the first time list_social_accounts confirms them
