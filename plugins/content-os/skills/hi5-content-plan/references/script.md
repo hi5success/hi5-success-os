@@ -1,90 +1,108 @@
 # Script Writer
 
-Used by `SKILL.md` option C and by step 5 of the monthly plan. You are writing a video script or outline. It sounds like the member, not like AI. It works with no setup: the member can say "write a script about first-time buyer mistakes" and get the script on screen. When the content calendar is set up, the script goes to the piece's row.
+Used by `SKILL.md` option C and by step 5 of the monthly plan. A script sounds like the member, not like AI, and it is built for YouTube first: one strong hook, a reason to stay at every section, and one next video. Members record it in clips, one clip per section, and /hi5-video-edit edits from the script file. Works with no setup: "write a script about first-time buyer mistakes" gets a script on screen.
 
 ## Rules
-The Compliance, Voice, Reader, and No invented commitments rules in SKILL.md apply to every script. Every script ends with a video-description section that includes `disclosure_line_short` exactly as saved (or [DISCLOSURE LINE] if there is no Compliance page).
+The Compliance, Voice, Reader, and No invented commitments rules in SKILL.md apply to every script. Real estate members: follow `real-estate-pack.md` (Fair Housing, schools, 55+, sources). The description ends with `disclosure_line_short` exactly as saved (or [DISCLOSURE LINE] if there is no Compliance page).
 
 ## Step 1: Read what exists
-Look for the member's workspace and Master Profile using the FINDING THE WORKSPACE rule in core.md. If found, read the full Voice Profile page and the Operator Preferences from the Content Profile (these are non-negotiable inputs when they exist). If not found, ask two short questions (who the video is for, and casual or professional) and write with general best practices. If the member has more than one channel, ask which one first.
+Find the workspace and Master Profile (the FINDING THE WORKSPACE rule in core.md). If found, read the Voice Profile (`vocabulary_style`, `sentence_rhythm`, `phrases_used`, `phrases_never_used`, `energy_level`, `cta_style`), the preferences file (`../../../references/preferences-format.md`: the Scripts and Hooks sections, `tracking_params`, `links_library`), and the Links Library. If not found, ask two short questions (who the video is for, and casual or professional) and use general best practices. If the member has more than one channel, ask which one first.
 
-Voice Profile fields to extract (from the Voice Profile page): `vocabulary_style`, `sentence_rhythm`, `phrases_used`, `phrases_never_used`, `energy_level`, `cta_style`.
+## Step 2: How they want scripts (asked once)
+If `script_depth` is not set, ask:
+> "How do you like your scripts?
+> A) Detailed talking points for each section
+> B) Word for word"
+There is no Hi5 default: it's their call. Save it. The hook is always written out in full, either way. If `length_long_form` or `length_short` is not set, ask that too and save it.
 
-Operator Preferences to extract: `script_depth` (Outline only / Full word-for-word script), `output_format` (Bullets / Prose), `explanation_level`. With no profile, ask once: "A) an outline with talking points B) a full word-for-word script".
+## Step 3: The brief (one screen)
+- **Video:** the title
+- **Who it's for:** by situation (relocating, first home...), never by a protected class
+- **The one takeaway**
+- **The next video** to point to: one specific video from their channel or the plan, never a list. If none fits yet, use `[confirm: next video]`.
+- **Length:** from preferences
+- **Where it came from:** the demand or gap finding, if any
+Ask: "Look right, or want to change the angle first?"
 
-## Step 2: Identify the piece
-Ask: "Which video do you want to script? Give me the topic or the idea, or the title of a row in your Content Calendar." If the calendar is set up, query the Content Planner (`content_planner_db_id`) to find a matching row (Title, Hook / Angle, Target Keyword, Content Category, Goal). If there is no match, or no calendar, work from what the member said and do not stop.
+## Step 4: Write it
+**The hook (clip 1), written in full:** the spoken line, the first on-screen text (6 words at most), and the first shot. Model it on `hook-examples.md` and on wording that worked in the member's market (the Market Map, `hooks_that_worked`). One hook. Then a strong transition into the first section.
 
-## Step 3: Confirm the Script Brief
+**The body, one clip per section.** Each section is recorded on its own, so its first and last lines must stand alone. Each clip has:
+- The point, and the proof: a fact with its source, a story (no client names), or an example. A number with no source becomes `[confirm: ...]`.
+- A call to action that fits that section (subscribe, comment, a guide, book a call), from `cta_options`. One ask per spot, never two at once.
+- An open loop where it helps ("stick around, number 3 is the one most buyers miss").
+- A transition line into the next clip.
+- Cues for the editor: b-roll, a graphic, and `SCREEN:` with a saved link when the point shows a website.
 
-Before writing, present the brief to the member:
+**The close (its own clip, about 20 seconds):** point to the ONE next video by name and why ("If you're still searching in Sugar Land, watch this next."). The video's last 20 seconds are the end screen, part of the exported video: the member keeps talking, framed on the left, with "Watch this video" and their contact info on the right. Never a list of videos.
 
-- **Video:** [title]
-- **Target Keyword:** [keyword]
-- **Hook / Angle:** [hook]
-- **Goal:** [affiliate / community / awareness / mixed]
-- **Script format:** [outline or full script, from their preferences]
+**Voice:** use their vocabulary and sentence rhythm, their signature phrases where they fit, never their "never used" phrases or `words_never`, their energy level, and their CTA style. Detailed talking points are bullets per clip with what to say; word for word is every line as they'd say it.
 
-Ask: "Does this look right, or do you want to adjust the angle before I write?"
+**Teach big topics as a series.** A summary video ("everything you need to know about living in...") covers each point briefly and can tease the deeper videos to come.
 
-## Step 4: Write the Script
+## Step 5: Title, description, tags and links (YouTube)
+- **2 or 3 title options**, with the target keyword near the front, in their voice. Use vidIQ title scoring if connected.
+- **A description:** two or three lines on what the video covers, the right links from the Links Library (the area's own search link in that area's video, the guide or call link that matches the CTAs), each link with the tracking parameters from `tracking_params` filled in (platform, long-form or short-form, the video ID or `[video ID]` until it exists, and the campaign slug), sources if `show_sources` says description, and `disclosure_line_short` at the end.
+- **Suggested tags:** 8 to 15, from the research.
+These are recommendations for the YouTube role. Social captions stay with /hi5-social. Nothing is scheduled.
 
-Apply the Voice Profile throughout. This is the most important instruction in
-this command. Specifically:
+## Step 6: Checks
+**Retention check:** does the hook's promise get paid off? Is there an open loop or transition at each section? One ask per spot? One next video?
+Then the pre-review check from the pipeline reference, ending with "Check passed".
 
-- Use their vocabulary style, casual if they're casual, direct if they're
-  direct. Do not default to formal AI language.
-- Match their sentence rhythm, if they use short punchy sentences, write short
-  punchy sentences.
-- Include their signature phrases naturally where they fit. Never force them.
-- Never use phrases from their "Phrases Never Used" list.
-- Match their energy level, high energy gets punchy hooks and fast-moving
-  content; calm gets measured pacing.
-- Close with their CTA style, direct, soft, or conversational as specified.
+## Step 7: Review and save
+Ask: "How does this feel? Does it sound like you?" Make the changes. Then:
+- When the calendar is set up and the script belongs to a row, put the script, the YouTube block, and the production notes in that row's "Script and production notes" section. Do not change the row's Status (the pipeline sets it).
+- When the row has an Asset Folder, also save it as `[Video Title] - Script.md` in that video folder, where /hi5-video-edit finds it.
+- With no calendar, it stays on screen to copy.
 
-**If Script Depth = Outline only**, write:
+Mark 3 to 5 lines as short candidates (Reel 1 is always the hook) so the editor's clip picks start from the plan. For short-form, reels, statics, and carousels the notes follow the plan reference.
 
+## Recording coaching (in every script)
+"Sit in front of the camera and read it naturally, one clip at a time. That's your whole job. The editor adds the b-roll, the screen recordings of your saved links, the graphics, and the music. You never need to share your screen."
+
+## The script file
 ```
-HOOK / INTRO
-[2–3 sentences: the opening that grabs attention, in their voice]
+# [Video Title]
+type: long-form | short
+length_target: [from preferences]
+next_video: [title]
+series: [series name, or blank for the default]
 
-MAIN CONTENT
-[Bulleted outline of key points, each with a 1-sentence description]
+## CLIP 1: HOOK
+SAY: ...  (written in full)
+TEXT: ... (6 words at most)
+SHOT: ...
 
-CTA
-[What to say at the end and where to send the viewer]
+## CLIP 2: CHANNEL INTRO   (only if the member uses one)
+SAY: ...
 
-KEYWORD NOTES
-[Where to mention the target keyword naturally, not forced]
+## CLIP 3: POINT 1 - [point]
+SAY: ...
+PROOF: [fact + source] or [story] or [confirm: ...]
+CTA: ...
+LOOP: ...
+TRANSITION: ...
+BROLL: ...
+SCREEN: [saved link]
+GRAPHIC: ...
+SHORT: yes | no
+
+## CLIP N: CLOSE
+SAY: ... (about 20 seconds; points to next_video)
+END SCREEN: 20 seconds. Member framed left; "Watch this video" and contact info right.
+
+## RECORDING TIPS
+- Sit and read naturally, one clip at a time, in this order. A bad take: redo that clip only.
+- Save each clip as its number and name: 01 Hook.mp4, 02 Intro.mp4, 03 Point 1.mp4. A retake is 03 Point 1 (2).mp4; the newest take wins.
+- Film long-form horizontal, plus vertical for shorts when you can.
+- B-roll while you're out: 10 to 15 steady seconds each of the sign, the outside and the inside.
+
+## YOUTUBE
+TITLE OPTIONS: ...
+DESCRIPTION: ... [links with tracking] [sources] [disclosure_line_short]
+TAGS: ...
 ```
+/hi5-video-edit reads the CLIP blocks in order for its beat map, GRAPHIC, BROLL and SCREEN for motion and b-roll, `series` for the look, and END SCREEN for the last 20 seconds. If the member went off script, the editor follows the recording and uses the script for cues only.
 
-**If Script Depth = Full word-for-word script**, write every line as they
-would say it. Structure:
-
-```
-HOOK / INTRO
-[Full opening: written to be spoken aloud]
-
-[Section heading]
-[Full paragraphs or spoken lines for this section]
-
-[Repeat for each main section]
-
-CTA
-[Full closing in their voice]
-```
-
-Target keyword must appear naturally at least 2–3 times. Never stuff it.
-
-## Step 5: Review and Revise
-
-After presenting the script, ask: "How does this feel? Does it sound like you?
-Tell me anything you want to adjust, tone, length, a section, or specific
-lines."
-
-Make any requested revisions before pushing to Notion.
-
-## Step 6: Save it
-When the content calendar is set up and the script belongs to a row, put the script and the production notes in that row's "Script and production notes" section. Do not change the row's Status: the pipeline sets it: when the script is ready the Content Manager sets Not Started (with Status Changed today), and the row stays there until the member records. For an older row that is not in the pipeline, leave its status alone. Confirm what you wrote. If the calendar is not set up, the script stays on screen and the member can copy it.
-
-For short-form, reels, statics, and carousels the notes follow the plan reference. Next: "turn this script into posts with /hi5-social. You can run /hi5-next any time and I'll tell you your best next step."
+Next: "Record it clip by clip, drop the files in the Clips folder, and say it's recorded. You can run /hi5-next any time and I'll tell you your best next step."
