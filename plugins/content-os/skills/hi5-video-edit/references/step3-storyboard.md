@@ -1,8 +1,16 @@
-# Step 3: the storyboard (every long-form)
+# Job 2: the beat map and storyboard (every long-form; the key stop)
 
-Goal: the whole video, frame by frame, next to the script, as a live artifact. The member picks one option per frame and comments. Their picks become the plan for step 4 and start their template bank. Nothing renders until they have picked.
+Goal: the whole video, frame by frame, next to the script, as a live artifact. The member picks one option per frame and comments. Their picks become the plan for motion (job 4) and start their template bank. Nothing renders until they have picked.
 
 Cover every moment the picture changes: the hook, the name tag (small, bottom left, about a third of the frame wide), each topic (with its b-roll shot and graphic), each data graphic, the call to action, and the end card. Show the b-roll planned for each moment (a still or a drawn stand-in labelled "B-ROLL: ..." with its source). Data graphics show blanks (`$___`) until the numbers come from a dated public source or the member; never invent a number.
+
+## The beat map (before any frame is drawn)
+Split the cut into beats (a sentence or short thought each, from `cut_words.json`). For each beat, choose what the viewer sees: **the speaker**, **a small graphic beside the speaker**, **a full-screen graphic**, or **b-roll**.
+- A beat gets a graphic only when the speaker says a number, a list, a step, or something the viewer can picture. Everything else stays on the speaker or b-roll.
+- Aim for graphics on about a quarter of the video. Count it and write the share on the page ("graphics: 24% of the time").
+- Every number spoken matches the number on screen, word for word.
+- Clip by clip (the first few videos): one beat map and storyboard per clip.
+Then check the stills before publishing: nothing over a face, no text off the edge or under the apps' buttons, and every word readable at phone size.
 
 ## 1. Ask (one message)
 1. "How many options per frame? I suggest 3, with one creative one that is clearly different."

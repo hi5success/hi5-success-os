@@ -15,4 +15,19 @@ Beginner videos use only these, built from `look.css` (or the member's copy in `
 | 9 | Chapter card | starts a new section of a long-form | 2 to 5 words |
 | 10 | End card | the video ends | Call to action, logo, disclosure line |
 
+## Real estate pack
+Ready-made pieces in the member's look, for real estate members. All of them show places, never who lives there; no school or safety ratings; numbers only with a dated source, or a teaser.
+
+| Piece | Use it for | Content rules |
+|---|---|---|
+| Listing intro | the first seconds of a listing video | Address or area, price only if the member gives it, 3 features from the listing |
+| Home value teaser | an intro that promises a number later | `$XXX,XXX`, spinning digits, "Watch to learn today's median home value" |
+| Market stat count-up | a market number | Counts up, then compares; source and month on screen |
+| Neighborhood topic board | the topics of a community video | Tiles flip in on the word that names each topic (a departures board) |
+| Map card | places and drive times | Drive times from a map, never "safe" or "good schools" |
+| Open house card | an open house | Day, time, address, the member's name and brokerage |
+| Just sold card | a sold listing | "Just sold" and the area; price only with the client's OK |
+| Moving b-roll close | the call to action | Boxes or a truck, the CTA line beside it |
+| Area end card | the end of the video | The speaker in a framed panel beside area b-roll, closing line, logo, phone, brokerage line |
+
 Shared rules: one entrance (slide 40 px and fade, 0.35 s) and one exit (fade, 0.25 s); the speaker's face stays clear (put the graphic on the free side, or go full screen for a moment); captions move up or skip a line rather than cover a graphic; 3 to 8 seconds on screen unless the speaker is still talking about it.

@@ -1,6 +1,6 @@
 ---
 name: hi5-video-edit
-description: Edits videos from raw footage to a finished MP4 on the member's own computer, with no editing app to learn. Cuts by the words with Whisper (keeps the last take, trims pauses), plans every video on a live storyboard, adds the member's look, b-roll, motion graphics, punch-ins, music and an end card, captions on shorts, cleans the sound, previews in HyperFrames, then renders the long-form and shorts. Makes market report and listing videos in Remotion, offers paid AI upgrades (price first), saves the transcript, makes covers, and installs and tests its own tools. Triggers when the user runs /hi5-video-edit, says "edit this video", "cut out my mistakes", "add captions", "make a storyboard", "make my market report video", "make listing videos", "find the clips", "get the transcript", "set up my video tools", "install HyperFrames", "install Remotion", or "check my editing queue".
+description: Edits videos from raw footage to a finished MP4 on the member's own computer, with no editing app to learn. Cuts by the words with Whisper (keeps the last take, trims pauses), plans every video on a live storyboard, adds the member's look, b-roll, motion graphics, punch-ins, music and an end card, captions on shorts, cleans the sound, previews in HyperFrames, then renders the long-form and shorts. Makes market report and listing videos in Remotion, offers paid AI upgrades (price first), saves the transcript, makes covers, and installs and tests its own tools. Triggers when the user runs /hi5-video-edit, says "edit this video", "cut out my mistakes", "add captions", "make a storyboard", "make my market report video", "make listing videos", "find the clips", "get the transcript", "set up my video tools", "make my video", "log my b-roll", "install HyperFrames", or "check my editing queue".
 ---
 
 # /hi5-video-edit: The Video Editor
@@ -16,6 +16,7 @@ Turn raw footage into a finished, on-brand video and its short clips on the memb
 > E) Make a cover or thumbnail
 > F) Check my queue
 > G) Set up my video tools (first time, or after a new computer)
+> H) Log my b-roll (file the clips and photos I filmed this week)
 If the member already said what they want, start it without the menu.
 
 ## Works on its own
@@ -107,29 +108,40 @@ Next to the video's `Clips/` folder, make `Edit/` and keep everything there, so 
 
 Scripts live in this skill's `scripts/` folder. Never delete or overwrite the raw footage; re-renders replace only the files in `Export/`. Run them with `python` (Mac: `python3`), put every path in quotes, and run from the video's folder.
 
-## The steps
-| # | Step | What the member does | Detail |
+## The six jobs
+An edit is six small jobs, never one big one. Each works on its own ("just cut this"), and **"make my video"** runs them in order.
+
+| # | Job | Stop for the member? | Detail |
 |---|---|---|---|
-| 0 | Setup (first time only) | Says yes to one install question | references/setup.md |
-| 1 | Cut by the words | Reads the plain cut list, then checks the cut in the preview | references/step1-cut.md |
-| 2 | The video look | Nothing, or adds logo, colors, headshot. Pro: builds their own | references/step2-look.md |
-| 3 | Storyboard (every long-form) | Opens the live page, picks one option per moment | references/step3-storyboard.md |
-| 4 | Build, review, render | Watches the preview, says what to change, OKs the render | references/step4-build.md |
-| 5 | AI upgrades (optional, paid) | Says yes to each one after seeing the price | references/step5-ai-upgrades.md |
-| 6 | Learn | OKs saving templates and rules | references/step6-learn.md |
+| 0 | Setup (first time only): tools, computer profile, first-run design check | One install question | references/setup.md, references/editing-primer.md |
+| 1 | **The cut**: transcript, mistakes, retakes (last clean take wins), pauses, sync, line swaps | No. "Put that word back" restores any cut word | references/step1-cut.md |
+| 2 | **Beat map and storyboard**: what the viewer sees on each beat, shown as a live page | **Yes, the key stop** | references/step3-storyboard.md |
+| 3 | **The look**: brand colors, fonts, logo, style screenshots, 3 test stills | First video only | references/step2-look.md |
+| 4 | **Motion**: the graphics from the picked frames, library first | No | references/step4-build.md |
+| 5 | **B-roll, effects, sound**: the library, stock, then AI (price first); effects pack; clean voice, soft sound on graphics, music ducked, loudness | No (AI clips need a yes on the price) | references/broll.md, references/step5-ai-upgrades.md |
+| 6 | **The check**: two passes frame by frame, the six gates, fix only the bad seconds, save each fix as a rule; then the preview and render | **Yes: the preview, then the render** | references/step4-build.md, references/step6-learn.md |
 
-**Every long-form:** 0, 1, 2, 3, 4, 6. The storyboard is a published live page (never files on the computer), and nothing renders until the member has picked. The default edit is never just captions and a card: b-roll on every topic (references/broll.md), a motion graphic for each point, list or number, punch-ins, a hook in the first 3 seconds, and music under the voice. **Captions go on shorts only;** a long-form gets none unless Video Preferences ask for them. **Beginner vs Pro** only changes the look: beginners use the ready-made look (or their brand colors and fonts read from their website); Pro members build their own (step 2). Offer step 5 once, at the end.
+**Stops:** the storyboard, the look on the first video, and the final preview. Nothing else waits for the member.
 
-When separate threads or sessions are available, run step 1 and step 2 at the same time in their own threads, with the edit folder as the handover (each thread reads PROGRESS.md and writes only its own line). Otherwise run the steps one after another here.
+**Record in clips, edit clip by clip at first.** Members record each part as its own file (`01 Hook.mp4`, `02 Intro.mp4`, `03 Point 1.mp4`, ...; a retake is `03 Point 1 (2).mp4` and the newest wins). Until the look is locked (`edit_mode: clip-by-clip` in the preferences), run jobs 1 to 6 on one clip at a time, with a storyboard per clip, and append each finished clip to the running video. After that (`edit_mode: whole-video`), storyboard the whole video at once.
 
-## Edit a video
+**Every long-form** gets the full edit: b-roll on every picturable line, a graphic on about a quarter of the beats (numbers, lists, things you can picture), punch-ins, a hook in the first 3 seconds, a motion-graphic close, and music under the voice. **Captions go on shorts only** unless the preferences ask for them. **Beginner vs Pro** only changes the look. Offer AI upgrades once, at the end.
+
+**Computer profile** (setup prints it): `light` (8 GB) runs one edit at a time and never transcribes and renders together, and offers the free Groq key; `standard` (16 GB) allows 2 edits at once; `full` has no limit. Follow it before starting a second edit.
+
+**Style library (coming):** when the member asks for a named style ("use the Hi5 Bold style"), look for its recipe in `Content/Brand/Video Look/styles/[name].md` (or the Hi5 library when it ships) and apply it in the member's colors and fonts. If there is no recipe, say so in one line and use their look.
+
+When separate threads or sessions are available, run job 1 (the cut) and job 3 (the look) at the same time in their own threads, with the edit folder as the handover (each thread reads PROGRESS.md and writes only its own line). Otherwise run the jobs one after another here.
+
+## Edit a video ("make my video")
 1. **Find the video and the script.** Confirm the raw files and their order. Look for a script in the video folder (or the row's Script field). Without one, say in one line why it helps (Claude then knows which lines to keep) and carry on.
 2. **Classify the video** (talking head, property tour, community tour, interview or podcast, screen share, other) and say it in one line. The type sets the edits (references/step4-build.md).
 3. **Setup check** (references/setup.md). One question for every install. Install nothing before the yes.
-4. **Step 1, the cut.** Transcript first and saved every time (references/transcript.md), then the cut list in plain words, then the preview.
-5. **Step 2, the look**, then **step 4, build and review.** Set the row In Progress and add a Log line.
-6. **Render** after the member approves the preview: long-form to `Export/`, then the clips (Find the clips).
-7. **Cover** (Make a cover), **hand off** (Hand off), and offer step 5 and step 6 once.
+4. **Media permission.** If the member added photos or video they did not film in this recording, ask once for the batch (references/broll.md, "Media permission").
+5. **Job 1, the cut.** Transcript first and saved to `Transcripts/` every time (references/transcript.md), then a one-line summary of what was cut. No stop.
+6. **Job 2, the storyboard** (stop), **job 3, the look** (first video only), then **jobs 4 to 6.** Set the row In Progress and add a Log line.
+7. **Render** after the member approves the preview: long-form to `Export/`, then the clips (Find the clips).
+8. **Cover** (Make a cover), **hand off** (Hand off), and offer AI upgrades once.
 
 ## Make a data video
 Market reports, listing batches, and any video built from a sheet go to Remotion (references/routing.md, references/remotion.md). Every number comes from the member's own data (an MLS export, their CRM, a sheet they give). Missing numbers get [confirm: ...]. Show the source and dates on screen, no predictions.
@@ -139,6 +151,9 @@ For a long-form, find the planned number of clips (the clip rows on the calendar
 
 ## Set up my video tools
 Follow references/setup.md: check, one question, install, test. On Windows, if security blocks a tool, follow its "Blocked by Windows" section. The member turns Smart App Control off and on themselves; Claude never changes it.
+
+## Log my b-roll
+Follow references/broll.md, "The b-roll library": scan the folder they name, ask in one message what each group of clips shows (place and type), ask the media permission question once, file them into `Content/B-roll/`, and say how many were filed. Remind them now and then to film horizontal as well as vertical.
 
 ## Save the transcript
 Follow references/transcript.md. Tick Transcript saved.

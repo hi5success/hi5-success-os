@@ -1,4 +1,4 @@
-# Step 4: build, review, render
+# Jobs 4 and 6: motion, the check, review, render
 
 Goal: the cut built from the approved storyboard (b-roll, motion graphics, name tag, punch-ins, music, end card; captions on shorts only), reviewed by the member in the preview, then rendered once. Read the installed `hyperframes` skill before writing graphics: it is the reference for how a project works.
 
@@ -27,12 +27,14 @@ python "<skill>/scripts/make_project.py" "Edit/cut/cut_plan.json" --out "Edit/vi
 - Leave out the lower third or the end card when Video Preferences say so.
 
 Then add graphics in `Edit/video/index.html`:
+- **Library first:** reuse a template from `Content/Brand/Video Look/templates/` (or the Hi5 real estate pack, look/components.md) before building anything new.
 - One graphic per approved storyboard frame (components from `references/look/components.md` are the starting point), built from `Edit/storyboard/approved-frames/`, keeping what the member approved and adding only the motion.
 - **Timing from the words:** find the words in `cut_words.json` where the idea is said. The graphic starts on the first of them; each bullet, number, or step appears on the word that says it. Never guess times.
 - **The speaker:** graphics never cover the face. Put the graphic on the free side, or go full screen for a moment.
 - Big videos: build graphics in parts (one per section), with subagents when available, then join them.
 
-## 3. Check before the member sees it
+## 3. The check (job 6), before the member sees it
+**Two passes, frame by frame** (snapshots every 0.5 s around each graphic, or `--at` a list of times): pass 1 looks only at graphics and motion (timing on the word, text fits, nothing cut off, nothing over a face); pass 2 looks only at the person and the sound (lips in sync, no jump that looks broken, no clipped word). Fix only the bad seconds, never rebuild the whole thing. Each fix that came from a mistake becomes a line in `## Rules learned` (step6-learn.md) so it does not happen again.
 
 Inside `Edit/video`:
 
@@ -62,6 +64,8 @@ npx --yes hyperframes@latest preview --background --no-open
 Give the member the address (open it in the built-in browser for them when you can). "Tell me what to change, with the time from the player, for example 2:14 the list comes in too late." Fix each note, run `lint`, and the page reloads. A general preference ("less text everywhere", "slower") is a rule: apply it everywhere and note it for step 6.
 
 ## 5. Render (after the member approves)
+
+On the `light` computer profile, never render while a transcription runs, and add the render's worker flag set to 1 (check `render --help` for its name).
 
 Ask once: "I'll render at 1080p. Want a faster smaller copy for review, or 4K?" Run `npx --yes hyperframes@latest render --help` first (flags change between versions). Inside `Edit/video`:
 

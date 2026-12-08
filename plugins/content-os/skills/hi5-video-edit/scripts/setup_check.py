@@ -151,6 +151,36 @@ def smoke_test() -> int:
     return bad
 
 
+def ram_gb() -> float:
+    """Total memory in GB (0 if unknown). Standard library only."""
+    try:
+        if platform.system() == "Windows":
+            import ctypes
+
+            class M(ctypes.Structure):
+                _fields_ = [("l", ctypes.c_ulong), ("load", ctypes.c_ulong), ("total", ctypes.c_ulonglong),
+                            ("avail", ctypes.c_ulonglong), ("pt", ctypes.c_ulonglong), ("pa", ctypes.c_ulonglong),
+                            ("vt", ctypes.c_ulonglong), ("va", ctypes.c_ulonglong), ("ve", ctypes.c_ulonglong)]
+            m = M(); m.l = ctypes.sizeof(M)
+            ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
+            return m.total / 2**30
+        if platform.system() == "Darwin":
+            return int(subprocess.run(["sysctl", "-n", "hw.memsize"], capture_output=True, text=True).stdout) / 2**30
+        return int(Path("/proc/meminfo").read_text().split()[1]) / 2**20
+    except Exception:
+        return 0.0
+
+
+def profile(gb: float) -> tuple[str, str]:
+    """The computer's editing profile: name and what it means (saved as video.computer_profile)."""
+    if 0 < gb <= 10:
+        return "light", ("one edit at a time; transcribe, then render (never both at once); offer the free Groq key "
+                         "for faster transcription; draft previews; render with 1 worker")
+    if gb <= 20:
+        return "standard", "Whisper on this computer; up to 2 edits at once"
+    return "full", "Whisper on this computer; several edits at once"
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--install", action="store_true")
@@ -195,6 +225,10 @@ def main() -> None:
             missing += 1
             print(f"        install: {fix}")
     print("All set." if not missing else f"{missing} missing.")
+    import os
+    gb = ram_gb()
+    name, rule = profile(gb)
+    print(f"Computer: {gb:.0f} GB memory, {os.cpu_count()} cores. Profile: {name} ({rule}).")
 
 
 if __name__ == "__main__":

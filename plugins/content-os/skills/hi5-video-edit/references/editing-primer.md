@@ -3,7 +3,7 @@
 The taste rules behind every Hi5 edit. The steps say what to do; this says what good looks like. The member's Video Preferences win where they differ.
 
 ## 1. Plan before you touch the timeline
-- **Look first, then frames, then motion.** Lock the colors, fonts and logo (step 2), then pick the frames on the storyboard (step 3), and only then animate. Never animate a frame the member has not seen.
+- **Look first, then frames, then motion.** Lock the colors, fonts and logo (the look), then pick the frames on the storyboard, and only then animate. Never animate a frame the member has not seen.
 - **Every moment earns its place.** For each beat ask: what does the viewer see, and why now? If the answer is "the speaker again," add b-roll, a graphic or a punch-in.
 - **Time everything to the words.** A graphic lands on the word that says it, and each bullet lands on its own word. Never guess a time.
 

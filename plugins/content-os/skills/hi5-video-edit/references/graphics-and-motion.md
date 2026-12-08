@@ -3,12 +3,12 @@
 Graphics are built in the same HyperFrames project as the edit (references/step4-build.md), so they are timed to the words. Data videos are built in Remotion (references/remotion.md). Which one: references/routing.md.
 
 ## What Claude makes
-Anything that has to be designed: lists, numbers, steps, pros and cons, map cards with drive times, title and chapter cards, lower thirds, end cards, and charts. Beginner videos use the Hi5 graphics set (look/components.md). Pro videos use the member's approved storyboard frames and templates (step 3 and step 6).
+Anything that has to be designed: lists, numbers, steps, pros and cons, map cards with drive times, title and chapter cards, lower thirds, end cards, and charts. Beginner videos use the Hi5 graphics set (look/components.md). Pro videos use the member's approved storyboard frames and templates (the storyboard and step6-learn.md).
 
 ## Other ways, when they fit
 - **Claude Motion**, if the member has it (a beta on some plans): it exports an MP4 that goes into the project as a muted video. Ask once and note it in Video Preferences.
 - **A still image** with a slow zoom (a GSAP scale from 1 to 1.06 over its time). Always works.
-- AI footage (Higgsfield or another connector the member has) only in step 5, price first.
+- AI footage (Higgsfield or another connector the member has) only as an AI upgrade (step5-ai-upgrades.md), price first.
 
 ## Placing it
 - Save made graphics in the video's `B-Roll/` folder (`G01 - market chart.mp4`) when they are files; HTML graphics live in the project.

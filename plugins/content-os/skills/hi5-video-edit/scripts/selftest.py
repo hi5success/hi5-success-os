@@ -11,6 +11,7 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
 
 
 def words_from(text_times):
@@ -43,6 +44,26 @@ def main() -> None:
         assert words[keep[1][1]]["text"] == "comps.", keep
         report = (Path(d) / "cut_report.md").read_text()
         assert "Removed speech (1 parts" in report, report
+    # groq: parts stay under the free size limit, and word times are shifted by each part's start
+    import groq_transcribe as g
+    assert g.parts(50 * 60) == [(0.0, 1200), (1200.0, 1200), (2400.0, 600.0)], g.parts(50 * 60)
+    assert g.words_from_response({"words": [{"word": " Hi", "start": 0.5, "end": 0.9}, {"word": " ", "start": 1, "end": 1}]}, 1200) == [(1200.5, 1200.9, "Hi")]
+    # computer profile
+    import setup_check as sc
+    assert [sc.profile(x)[0] for x in (7.8, 15.7, 31.4)] == ["light", "standard", "full"]
+    # b-roll library: a photo is filed by type and place, indexed, found, and permission is logged
+    import csv
+    with tempfile.TemporaryDirectory() as d:
+        inbox, lib = Path(d) / "in", Path(d) / "lib"
+        inbox.mkdir()
+        (inbox / "IMG_1.jpg").write_bytes(b"x")
+        run = lambda *a: subprocess.run([sys.executable, str(HERE / "broll_log.py"), *a], check=True, capture_output=True, text=True).stdout
+        run("file", str(inbox / "IMG_1.jpg"), "--library", str(lib), "--type", "Parks", "--place", "Cinco Ranch: Lake/Trail")
+        assert (lib / "Parks" / "Cinco Ranch- Lake-Trail" / "IMG_1.jpg").exists()
+        assert '"place": "Cinco Ranch: Lake/Trail"' in run("find", "--library", str(lib), "parks", "lake")
+        run("permission", "--log", str(lib / "media-permissions.csv"), "--member", "Demo Agent", "--answer", "yes", "a.mp4", "b.jpg")
+        row = next(csv.DictReader((lib / "media-permissions.csv").open()))
+        assert row["files"] == "a.mp4; b.jpg" and row["answer"] == "yes" and "ip" not in row, row
     print("selftest ok")
 
 

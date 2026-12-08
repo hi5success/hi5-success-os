@@ -7,6 +7,7 @@ Use the first path that is available, in this order.
 | # | Path | What it needs | Notes |
 |---|---|---|---|
 | 1 | **Whisper on the computer** (`scripts/transcribe.py`) | Setup done (references/setup.md). Free, nothing uploaded. | A time on every word, which the cut and captions need. Write the .txt and .srt from `Edit/cut/words.json` (below). |
+| 1b | **Groq, fast and free** (`scripts/groq_transcribe.py`, same arguments) | A saved key (setup.md, 3b) | Same files and word times in seconds. Sends a small audio file only. Use it on the `light` profile, with several edits queued, or when the member asks |
 | 2 | **A transcript connector** the member already has (ElevenLabs, vidIQ) | That connector | Uses their credits. Ask before using it. Word times may be rougher. |
 | 3 | **The member pastes it** | Nothing | Save it as the .txt. No word times, so the cut is done by hand. |
 

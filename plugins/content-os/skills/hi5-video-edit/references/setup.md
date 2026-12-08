@@ -40,6 +40,17 @@ It also downloads the model (about 1.6 GB) to `~/.hi5/video/models/` with a prog
 
 Windows PowerShell shows normal progress from Python, Node and the downloads in red as "NativeCommandError". Tell the member that red text alone is not a failure; read the last lines for OK or FAIL.
 
+## 3b. The computer profile and fast transcription
+The report ends with a line like "Computer: 16 GB memory, 8 cores. Profile: standard (...)". Save it as `computer_profile` in the preferences file and follow it:
+- **light** (about 8 GB): one edit at a time; transcribe, then render, never both at once; draft previews; render with 1 worker. Offer the fast option below during setup.
+- **standard** (about 16 GB): Whisper on the computer, up to 2 edits at once.
+- **full** (more): several at once.
+
+**Fast transcription (optional, free):** Groq runs the same Whisper model online in seconds. The free plan needs no card (about 2 hours of audio an hour, 8 hours a day); only a small audio file is sent, and Groq says it does not keep it. Offer it on `light`, or later if the member says the computer feels slow:
+1. "Go to console.groq.com, sign in with Google, open API Keys, click Create API Key, and copy it."
+2. Run `python "<skill>/scripts/groq_transcribe.py" --save-key`. A small box opens: they paste the key there, never in the chat. It is saved for their computer user only.
+3. `groq_transcribe.py --check` says "saved". If they skip it, everything still works on the computer.
+
 ## 4. HyperFrames skills for Claude
 
 These teach Claude how to write HyperFrames videos. Install them once, from this chat (no questions asked):
@@ -48,7 +59,7 @@ These teach Claude how to write HyperFrames videos. Install them once, from this
 npx --yes hyperframes@latest skills update
 ```
 
-Check with `npx --yes hyperframes@latest skills check`. A new chat picks them up. Read the one named `hyperframes` before writing graphics in step 4.
+Check with `npx --yes hyperframes@latest skills check`. A new chat picks them up. Read the one named `hyperframes` before writing graphics (job 4).
 
 ## 5. Remotion skills for Claude (only when a data video is first asked for)
 

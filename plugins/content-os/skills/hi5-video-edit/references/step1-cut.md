@@ -1,4 +1,4 @@
-# Step 1: cut by the words
+# Job 1: the cut
 
 Goal: a tight cut matched to the script, checked by the member in the preview. Nothing is rendered in this step.
 
@@ -13,7 +13,8 @@ python "<skill>/scripts/transcribe.py" "Clips/part1.mp4" "Clips/part2.mp4" --out
 ```
 
 - List the raw files in the order of the video. Set `--language` when you know it.
-- Long footage: run it in the background and tell the member about how long (a quarter to a half of the video's length on a normal laptop).
+- Long footage: run it in the background and tell the member about how long (a quarter to a half of the video's length on a normal laptop; 1 to 3 times on an older one).
+- **Fast option:** when a Groq key is saved (`groq_transcribe.py --check`), the same command with `groq_transcribe.py` gives the same files in seconds. Use it on the `light` profile, when several edits are queued, or when the member asks. See references/transcript.md.
 - Writes `words.json` (each word with its file, start, end) and `transcript.txt` (lines with word numbers like `#120-137` and `...pause 1.4s` marks).
 - Save the transcript to `Transcripts/` right away (references/transcript.md).
 
@@ -35,7 +36,11 @@ No script: the same command without `--script` keeps every word. Read `transcrip
 
 ## 3. Show the cut list (plain words)
 
-Before building, tell the member in a few lines what goes, for example: "Cutting 14 spots, 2 min 10 s in all. The biggest: 0:42 to 1:05, you restarted the intro. Keeping the last take of each line." Wait for OK or changes ("keep the part about taxes").
+Before building, tell the member in one or two lines what goes (no stop; they can say "put that word back" at any time, and the word's range goes back into `keep.json` and the cut is rebuilt), for example: "Cutting 14 spots, 2 min 10 s in all. The biggest: 0:42 to 1:05, you restarted the intro. Keeping the last take of each line." Then carry on.
+
+**Line swap:** when the member re-records one line ("the price changed"), transcribe the new take as an extra file, put its range in `keep.json` in place of the old line's range, and rebuild.
+
+**Sync check:** after the build, compare the cut's length with the sum of the kept ranges (`ffprobe`); if they differ by more than a frame, or lips look late in the preview, rebuild that segment.
 
 ## 4. Build the cut
 
