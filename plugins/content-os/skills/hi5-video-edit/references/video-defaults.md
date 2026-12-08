@@ -17,6 +17,8 @@ A plain file at `Content/Brand/Video Preferences.md` in the member's root (for a
 ## Hook and ending (ask once per brand, save in Video Preferences)
 - "How should your videos open?" (straight into the payoff, a bold claim you can back up, a question, a result first). Default: open on the payoff, not on a question.
 - "How should they end?" (call to action, a question for the comments, a next-video tease). Default: one call to action, then the end card.
+- The close before the end card is a motion graphic, never plain text beside the speaker: the speaker shrinks into a framed panel on one side, area b-roll plays on the other, and the closing line, a brand accent and the logo animate in on the words.
+- An intro that promises a number the video gives later can tease it ("$XXX,XXX: watch to learn the value") instead of showing a real figure. Never show a made-up figure.
 
 ## Built-in defaults
 - **Never put graphics, text, captions, stickers, or a logo over the speaker's face or anyone else's face.** Move it, shrink it, or cut to a full-screen graphic instead.
