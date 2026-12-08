@@ -40,4 +40,6 @@ Build long videos in batches of rows (subagents, when available), then join the 
 Without an Artifact tool, have them open the file from their computer and give notes in the chat.
 
 ## 5. Save
-Save the picks as `Edit/storyboard/picks.json` and each picked option as `Edit/storyboard/approved-frames/<frame-id>.html` with the script line in a comment at the top. Step 4 builds from these, and step 6 adds them to the member's template bank.
+Save the picks as `Edit/storyboard/picks.json` and each picked option as `Edit/storyboard/approved-frames/<frame-id>.html` with the script line in a comment at the top. Motion (job 4) builds from these. Then learn from the picks right away (step6-learn.md, "Learn from every pick"): the picked option, the ones passed over, and every note update the series design and the design log.
+
+In a series, start every frame's options from the series' templates, so the videos match.

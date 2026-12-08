@@ -67,7 +67,7 @@ Run the six quality gates (step4-build.md). Then watch it as a stranger: would t
 
 ## First-run design check (once per brand, saved in Video Preferences)
 Ask these in one message, with the defaults filled in so the member can just say "yes":
-1. Your website or Brand folder, so Claude can read your colors, fonts and logo.
+1. Your website or Brand folder, so Claude can read your colors, fonts and logo, **and 2 to 4 screenshots or links of videos whose look you love** (this matters most: taste comes from examples, not words). No examples? Claude shows 3 style options in your colors to pick from.
 2. Your name tag: name, title and company (and the brokerage line if your compliance needs it).
 3. How videos open and end (default: open on the payoff; end on one call to action and the end card).
 4. Music under the voice? (default: yes, calm, from a free library)

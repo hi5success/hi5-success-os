@@ -129,6 +129,8 @@ An edit is six small jobs, never one big one. Each works on its own ("just cut t
 
 **Computer profile** (setup prints it): `light` (8 GB) runs one edit at a time, never transcribes and renders together, renders in low-memory mode, and offers the free Groq key; `standard` (16 GB) renders with 1 worker, one render at a time; `full` uses the defaults. Follow it before starting a second edit.
 
+**Series and learning:** videos in a series share one design (its look and template library), and every storyboard pick, pass and note updates it automatically, with a dated design log the member can view and undo (references/step6-learn.md).
+
 **Style library (coming):** when the member asks for a named style ("use the Hi5 Bold style"), look for its recipe in `Content/Brand/Video Look/styles/[name].md` (or the Hi5 library when it ships) and apply it in the member's colors and fonts. If there is no recipe, say so in one line and use their look.
 
 When separate threads or sessions are available, run job 1 (the cut) and job 3 (the look) at the same time in their own threads, with the edit folder as the handover (each thread reads PROGRESS.md and writes only its own line). Otherwise run the jobs one after another here.
