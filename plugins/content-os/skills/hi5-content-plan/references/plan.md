@@ -48,7 +48,7 @@ Before the member sees any script or notes, run the pre-review check from the pi
 
 ## 6. Create the rows, folders, and starting statuses
 For each approved piece:
-- A row in the Content Planner with Deliverable Type, Platforms (Distribution), Record Date, Publish Date and time, Edit Due Date, and the Asset Folder URL. Role is Content Manager, Status is Brainstorming, and Status Changed is today. A topic that came from an idea row updates that row instead of making a second one. When the script is written and the row is ready to record, set Not Started (and Status Changed).
+- A row in the Content Planner with Deliverable Type, Platforms (Distribution), Record Date, Publish Date and time, Edit Due Date, and the Asset Folder URL. Role is Content Manager, Status is Brainstorming, and Status Changed is today. A topic that came from an idea row updates that row instead of making a second one. When the script is written and the row is ready to record, set Recording (and Status Changed). A static or carousel skips Recording: set Ready to Edit with Role Social Media.
 - The project folder in the member's synced folder (the folders reference, "Content/[Channel]/[Video Title]" with Clips, B-Roll, and Export), only for the roles in use, with the link saved in Asset Folder URL. Set Channel on the row.
 - The notes in the page sections from the pipeline reference, with an empty Handoff checklist and Log.
 For each long-form, create the clip rows right away when video editing and social are in use: the count from the SOP (default 5, `clips_per_long_form` in Content Settings), adjustable per video. Reel 1 is always the intro hook, and Reels 2 to 5 are the best moments. Title them "Reel 1 - Intro Hook - [Video Title]", "Reel 2 - [Video Title]", and so on. Each clip row has Deliverable Type Short Form, Content Type Repurpose, Role Video Editor, Status Not Started, Clip Number, the Parent long-form relation set to the video, the same Channel, and the parent's platforms. Leave the clip's publish date to the formula (it keeps the long-form's time of day), then read the dates it shows and say them in one line so the member can change them. A blog, newsletter, or carousel made from the video is a child row with no Clip Number.
@@ -61,7 +61,7 @@ Tell the member what to record and when, and that after recording they drop the 
 The Content Manager's own rows, oldest first: Brainstorming rows that still need a script or production notes. Show them, then work them with the steps above. Add one line on what else waits on the member.
 
 ## Never
-Never write captions. Never change a status past Not Started. Never schedule or post.
+Never write captions. Never move a status past Recording (Ready to Edit for a static or carousel). Never schedule or post.
 
 ## How the Content Manager plans (the order)
 1. **Research.** The month's goal and audience, last month's results, local competitors, and the Keyword Tracker.

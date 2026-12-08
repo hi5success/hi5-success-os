@@ -27,10 +27,13 @@ Used by `SKILL.md` option D, only when the member wants the calendar and pipelin
 2. Content Settings, from the answers above.
 3. The SOPs: if the workspace has the SOPs database, the five Sample rows are already there, so offer "Want to set up your content SOPs now?" and run `sop.md` for the roles in use (skip roles marked nobody). If there is no SOPs database, write the Content SOP page from the pipeline reference (Skill vs SOP), edited to match answer 8, and offer the SOPs database through the workspace check. The SOP holds the process, so the skills read it and follow it.
 4. The Content Calendar changes (append only), following the notion structure reference. This includes the Parent long-form relation, the Parent publish date rollup, and the Clip Publish Date formula if the Content Planner does not have them.
-5. A Style Guide (with the examples from question 9) and an Edit Log for each brand.
-6. The Cover Template page, plus a cover example the member likes if they have one.
-7. The top-level folders inside the synced folder (the folders reference), only for the roles in use. Ask the member to drop approved photos and cutouts into Content/Brand/.
-8. Save the page IDs in the Master Profile Page IDs.
+5. The dropdowns from the member's industry: the Content Category options from `content_categories`, and Area for real estate (the notion structure reference, "Dropdowns set from the member's industry").
+6. The Links Library, if the workspace does not have it (`links-library.md`). Then offer: "Want to add the links you use in your content now? Your home searches, home value page, booking page, and guides. About 3 minutes." If yes, follow "Filling it". If no, they can say "add my links" any time.
+7. A Style Guide (with the examples from question 9) and an Edit Log for each brand.
+8. The Cover Template page, plus a cover example the member likes if they have one.
+9. The top-level folders inside the synced folder (the folders reference), only for the roles in use. Ask the member to drop approved photos and cutouts into Content/Brand/.
+10. The Brand and Preferences page under the workspace root, with links only (the notion structure reference).
+11. Save the page IDs in the Master Profile Page IDs.
 
 ## Compliance page
 Check that the member's Compliance page exists. If it does not, skip the disclosure and brokerage line in the pre-review check and tell the member once: "I could not find your Compliance page, so the pre-review check will skip the disclosure and brokerage lines until it exists." Never hardcode a brokerage or a disclosure.

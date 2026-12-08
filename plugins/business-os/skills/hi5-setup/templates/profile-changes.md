@@ -2,7 +2,7 @@
 
 The Master Profile has a `profile_version` in Setup Status. /hi5-setup compares it with the current version below. When a profile is behind, setup offers to fill in only the new fields (see PROFILE UPDATE in `SKILL.md`).
 
-Current profile_version: 4
+Current profile_version: 5
 
 Rules for adding a version:
 - Only add new fields and sections. Never rename or delete existing ones.
@@ -48,6 +48,15 @@ Ask only for the ones that are missing. The new databases and the Brain Index ar
 | template_version 3 | Setup Status | Automatic |
 
 Removed from the template, never created: the Skill Guide and the Reference Hub (skills and the setup order are in the Hi5 Vault, vault.hi5success.com), and the `skill_guide_page_id` field stays in old profiles but is no longer used.
+
+## Version 5 (template version 4, Dec 2026)
+All automatic. The workspace check (item 7, "update my workspace") creates the pieces with the member's OK and writes the IDs.
+
+| Field | Section | Filled by |
+|---|---|---|
+| links_library_db_id | Page IDs | The workspace build or the workspace check. Automatic |
+| brand_preferences_page_id | Page IDs | The workspace build or the workspace check. Automatic |
+| template_version 4 | Setup Status | Automatic, once the Content Planner has the status-type Status and the two items above exist |
 
 ## Added without a version change
 These fields are collected inside the skill that uses them, not by setup, so `profile_version` stays at 2. Each is asked once, saved to Business Numbers, and never renamed or deleted.

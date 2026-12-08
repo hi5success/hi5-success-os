@@ -20,7 +20,7 @@ The Master Profile is one Notion page called "Master Profile" inside the root pa
 
 ### Setup Status
 - storage: notion
-- profile_version: the layout version this profile was built with. The current version is 4. A profile with no value was built before versioning, so treat it as version 1
+- profile_version: the layout version this profile was built with. The current version is 5. A profile with no value was built before versioning, so treat it as version 1
 - industry: the member's own words (for example "real estate agent", "business coach")
 - industry_flow: `real-estate` or `generic`. Skills use this to load the right `industries/` file
 - stage_1_core_profile: `not started`, `in progress: <what is done>`, or `complete <date>`
@@ -29,7 +29,7 @@ The Master Profile is one Notion page called "Master Profile" inside the root pa
 - stage_4_objection_bank: same values (real estate only; leave out for other industries)
 - stage_5_neighborhoods: same values (real estate only; leave out for other industries). The template skeleton also lists `stage_4_objections`: read it as the same field as `stage_4_objection_bank`, and never create both
 - workspace_source: `template` (copied the official Hi5 template) or `built` (created by setup). Set automatically, never asked
-- template_version: the version of the template layout (`3` for the current template, `2` for the previous one, `none` for a workspace the Hi5 template was not used for). A built workspace has the same layout as the current template. Set automatically, never asked
+- template_version: the version of the template layout (`4` for the current template with status groups, the Links Library and the Brand and Preferences page, `3` for the Nov 4, 2026 template, `2` for the one before, `none` for a workspace the Hi5 template was not used for). A built workspace has the same layout as the current template. Set automatically, never asked
 - self_test: `passed <date>` or `needs work <date>: <gaps>` (written by the setup self-test)
 - hi5_first_shown: the date setup showed the Hi5 first line (the one line the member pastes into Claude's personal preferences). It is written once and never asked again. Not a setup question
 - projects_offered: the date /hi5-next offered the Claude Projects tip. It is set once, and it is the only thing /hi5-next ever writes. Not a setup question
@@ -51,6 +51,8 @@ Written by Phase 4 of /hi5-setup and by later stages. Skills read these instead 
 - client_meetings_db_id, internal_meetings_db_id (the two meeting notes databases, written by /hi5-meetings)
 - crm_map_page_id (added by /hi5-re-crm)
 - keyword_tracker_db_id (added by /hi5-content-plan)
+- links_library_db_id (the Links Library database, from the template, the workspace build, or the setup workspace check)
+- brand_preferences_page_id (the Brand and Preferences page, from the template, the workspace build, or the setup workspace check)
 - channel_pages (added by /hi5-content-plan, only with more than one brand): `Brand = page id` pairs, comma separated. Each "Channel – [brand]" page holds that brand's fields, including youtube_upload_channel, ghl_subaccount, and social_account_ids, which are never inherited from another brand
 - compliance_page_id (added by Stage 2)
 - voice_profile_page_id (added by Stage 3, or by /hi5-content-plan if the member has not done Stage 3)
