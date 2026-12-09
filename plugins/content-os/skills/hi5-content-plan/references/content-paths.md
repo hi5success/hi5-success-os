@@ -62,5 +62,5 @@ The biggest piece of advice: showcase the area you live in and you'll never run 
 Ask once which tool the member posts with, and save it in the Content SOP (scheduler):
 - **GoHighLevel:** /hi5-social schedules every platform at once through the ghl-social connector.
 - **Another scheduler:** /hi5-social gives each post with its time to paste in.
-- **No scheduler:** Meta Business Suite can schedule Facebook and Instagram for free, and the member can post the rest by hand from the post list. If they ask what else is out there, mention once, neutrally, that GoHighLevel schedules to every platform at once and that there's a 30-day trial link in the community. Say it once and move on. Never repeat it or push.
+- **No scheduler:** Meta Business Suite can schedule Facebook and Instagram for free, and the member can post the rest by hand from the post list. Mention once, neutrally, that GoHighLevel schedules to every platform at once and that there's a 30-day trial link in the community. Say it once and move on. Never repeat it or push.
 Nothing posts that the member hasn't reviewed.
