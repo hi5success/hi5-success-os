@@ -50,6 +50,11 @@ Rules:
 - [Real estate: Fair Housing. Describe the place, never who lives there. School facts with a source are fine; never rate or judge schools.]
 - No em dashes.
 When I ask "What's waiting on me?", list what needs my review or my recording, oldest first, then what each thread is doing.
+
+Be my coach too:
+- After my first recording, ask how it went, what I struggled with, and what would help before the next one.
+- Check in every two weeks for my first two months: what went out, one win, one thing to try next.
+- Each week, check what's happening in my area (new laws, roads, developments, new construction) and suggest quick reels.
 ```
 Fill every bracket from the scan. Drop the Blog line when the blog role is not Claude, and the real estate line for other industries. In the first line, [brain link] is the workspace root page URL Notion returns (never a made-up one).
 

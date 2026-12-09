@@ -36,9 +36,17 @@ content_path: [youtube-first | shorts-first | no-video | youtube-plus]
 posting_goal: [5 a week | daily | 3 to 5 a day]
 
 ## Research
+goal: [leads | known in my area | recruit | other]
+direction: [areas, situations, what they want to be known for]
+posting_now: [regularly | now and then | not yet]
+publish_days: [e.g. Tue; Fri 9:00 AM]
+competitors_admired: [channel links the member admires]
+own_audit: [link, date]
 competitors_local: [channel links]
 competitors_comparable: [channel links, comparable markets only]
 market_map: [link, date]
+trend_check: [weekly | daily | off]
+coach_checkins: [biweekly | monthly | off]
 area_focus: [one area deep | rotate areas]
 
 ## Hooks

@@ -13,6 +13,12 @@ Each task prompt: "Read the Content Settings, the SOP for the role (the SOPs dat
 ## One daily task: the Published check
 "Read the Content Calendar. For each Scheduled row whose publish time has passed, call list_posts (ghl-social) or youtube_list_videos (youtube, naming the channel the row was scheduled on) and check whether it posted. If it confirms, set the row to Published and log it. If it cannot confirm, leave the row Scheduled, add the Log line 'past due, not confirmed', and put it in the report. Never mark a row Published on a guess."
 
+## Optional: the trending check (weekly, or daily for a busy market)
+"Run 'What's happening locally' (research.md, step 6b) for the member's service areas. Add each new item worth a quick reel as a Content Planner row (Status Brainstorming, Deliverable Type Short Form, Content Type Trending, with the source and date in the notes). Report one line: what was added. Never post."
+
+## Optional: the coaching check-in (every two weeks for the first two months, then monthly)
+"Run the coaching check-in in discovery.md, section 5: what went out, what waits on the member, one win from the live numbers, one thing to try next. Report it to the member. Never invent a result."
+
 ## Rules
 - Only roles set to Claude get a task. A role set to a person or to nobody gets none.
 - Tasks run only inside the member's working hours.

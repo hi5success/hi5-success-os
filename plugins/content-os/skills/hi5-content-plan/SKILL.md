@@ -20,6 +20,7 @@ One place to plan everything the member publishes. A monthly planning session, r
 > I) My preferences: how I like my content made
 > J) Plan my Instagram: profile, pillars, weekly reels, and hooks
 > K) Set up my content team: one Content project, with threads for planning, editing, YouTube, and social
+> L) Audit my channel, or a creator I admire
 If the member already said what they want ("research topics on first-time buyers", "write a script for this idea", "what's working in Katy", "plan my Instagram"), start it without the menu.
 
 ## Works on its own
@@ -79,8 +80,11 @@ Follow the FINDING THE WORKSPACE rule in references/core.md. For setup, planning
 ## Step 1: Scan
 Read the Master Profile and Content Profile (`channels`, `distribution`, `primary_platform`, `posting_frequency`, `weekly_rhythm`, `recording_schedule`), the Voice Profile, and the content pages if they exist. Say in one line what you found.
 
+## L) Audit my channel, or a creator
+Follow `references/discovery.md`: the member's own channel and socials (most watched, least watched, most recent; transcripts, hooks, CTAs, clarity, engagement), or a creator they admire (what they do well, where they could improve, the member's edge). Honest and kind. Works with no setup.
+
 ## A) Plan my month
-Follow `references/plan.md`. The first time, it starts with `references/content-paths.md`: the anchor channel (YouTube first is the pick; short videos first, no video yet, or more ideas for YouTube pros), how often to post, capture tips, and personal posts. "Change my plan" runs it again. If the content calendar is not set up, offer the choice first: A) set it up, then plan, or B) just plan it here on screen.
+Follow `references/plan.md`. The first time, it starts with discovery and the audits (`references/discovery.md`: goal, direction, current posting, their channel and socials, who they admire), then `references/content-paths.md`: the anchor channel (YouTube first is the pick; short videos first, no video yet, or more ideas for YouTube pros), how often to post, capture tips, and personal posts. "Change my plan" runs it again. If the content calendar is not set up, offer the choice first: A) set it up, then plan, or B) just plan it here on screen.
 
 ## B) Find what works in my market
 Follow `references/research.md`: search demand first, then long-tail gaps, then similar local creators' best videos. Real estate members also use `references/real-estate-pack.md`. Works with no setup.
@@ -119,7 +123,7 @@ Offered in setup, one task per role set to Claude, plus the daily Published chec
 Follow `references/learning-edits.md` on every revision.
 
 ## References
-`core.md` (finding the workspace, the Master Profile fields), `brands.md` (brands, posting fields, the project brand), `setup.md`, `setup-calendar.md`, `plan.md`, `research.md`, `script.md`, `pipeline.md`, `sop.md`, `notion-structure.md`, `folders.md`, `bridges.md`, `covers.md`, `tasks.md`, `learning-edits.md`, `links-library.md`, `real-estate-pack.md`, `hook-examples.md`, `instagram.md`, `content-paths.md`, `content-team.md`, `catch-up.md`, and the shared `../../references/preferences-format.md`.
+`core.md` (finding the workspace, the Master Profile fields), `brands.md` (brands, posting fields, the project brand), `setup.md`, `setup-calendar.md`, `plan.md`, `research.md`, `script.md`, `pipeline.md`, `sop.md`, `notion-structure.md`, `folders.md`, `bridges.md`, `covers.md`, `tasks.md`, `learning-edits.md`, `links-library.md`, `real-estate-pack.md`, `hook-examples.md`, `instagram.md`, `content-paths.md`, `content-team.md`, `catch-up.md`, `discovery.md`, and the shared `../../references/preferences-format.md`.
 
 ## NEXT STEP
 After setup, suggest the first monthly plan (option A), then the content team (option K). After a plan, say what to record and when. After a queue pass, say what is waiting on the member. You can run /hi5-next any time and I'll tell you your best next step.
