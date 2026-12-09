@@ -7,6 +7,9 @@ If the content calendar is not set up, do not plan blind. Offer: "Plan my month 
 ## Before the session
 Read Content Settings, the Content Management SOP (`sop.md`, with the sample check), each brand's Style Guide and Edit Log, the Content Profile, and the Content Calendar (what is already planned, and every row with Status Brainstorming that has no script). Say in one line what you found. Plan only for the roles in use (Content Settings): no video editing means no long-form, clip, or reel rows, and so on.
 
+## 0. The member's path
+If `content_path` is not in the preferences file, run `content-paths.md` first: the anchor channel (YouTube first is the pick), how often to post, and the plan for that path. Then plan the month for that path, including the capture tips and personal posts it calls for.
+
 ## 1. The month's goal and what is coming up
 Ask short questions, with A, B, C options where they fit:
 - "What is the goal this month?" A) More leads or clients B) More awareness C) Promote a specific offer or event D) Something else.

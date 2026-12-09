@@ -89,6 +89,7 @@ Generate a complete blog post:
 - Conclusion with CTA
 - Suggested internal links (placeholder)
 - Suggested tags/categories
+- Schema markup (JSON-LD) ready to paste: BlogPosting, plus FAQPage when the post answers questions, and a VideoObject when a video is embedded. If the member's site doesn't let them add schema, say so once and suggest a blog on a subdomain of their own domain (see ../hi5-content-plan/references/content-paths.md).
 
 ### Length: 800-1200 words for standard post, 1500+ for pillar content
 
