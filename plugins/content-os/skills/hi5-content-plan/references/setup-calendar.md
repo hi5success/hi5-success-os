@@ -42,7 +42,7 @@ Check that the member's Compliance page exists. If it does not, skip the disclos
 Setup only detects them by exact tool names (the bridges reference), and only for roles set to Claude. If GHL social is missing, point to /hi5-connector (Connectors OS), which installs it. If video editing is set to Claude, say once that /hi5-video-edit sets up its own free tools on the first edit. The YouTube uploader is installed by /hi5-connector too. When the YouTube uploader or GHL social is installed, ask the first brand's YouTube channel and social accounts as in "Add a brand" (brands.md) and save `youtube_upload_channel`, `ghl_subaccount`, and `social_account_ids` in Content Settings. Do not install anything from here and do not write Node, Google Cloud, or API key steps. Say once: "The bridges run in the Claude desktop app, which has to be open for them to work."
 
 ## Scheduled tasks
-Offer them (the tasks reference): one task per role set to Claude, plus the daily Published check. Only with the member's OK.
+Offer them (the tasks reference): one task per role set to Claude, plus the daily content check (went out, went live, statuses, stuck rows). Only with the member's OK.
 
 ## Finish
 Tell the member in a few lines what was created, which bridge is missing (if any), who they need to share the Content Planner with (if a person does a role), and the next step: the first monthly plan (option A in /hi5-content-plan).

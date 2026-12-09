@@ -24,7 +24,8 @@ Only roles set to Claude in Content Settings (`role_video_editing`, `role_social
    - "Start a Planner thread: give me 10 video ideas for [area or topic]."
    - "Start a thread on my computer: list the videos in my Content folder and check my video tools."
    It works when both report back in the chat. Ask the member to tell you when it does.
-6. **Save** one Decisions Log row ("Set up the content team in Claude Projects", the threads chosen) after the member says it works.
+6. **Daily check.** From the main chat, offer to set the Content Manager's daily content check (tasks.md): show the time and what it does, and create it with the member's OK using the scheduling feature available there. Members never update Notion themselves; this check and the chat keep it true.
+7. **Save** one Decisions Log row ("Set up the content team in Claude Projects", the threads chosen) after the member says it works.
 
 ## The project instructions block
 ```
@@ -43,6 +44,10 @@ Handoffs:
 - When I approve an edit, start its YouTube and Social threads. Social writes the captions now and schedules the clips as soon as the YouTube video is scheduled (intro clip first), without waiting for it to go live.
 - When a video is published, start its Blog thread.
 - Each brief says the video's title, its Content Planner row, its folder, and what to hand back.
+
+Notion:
+- I don't update Notion myself. You keep my Content Planner up to date from what I tell you and what the threads report: "I recorded it" sets Ready to Edit, my approval moves it on, and each thread sets its own row's status as it works.
+- Set yourself a daily check (with my OK, once): confirm today's shorts and social posts went out, confirm each long-form went live on its publish date, set those rows to Published with their links, link the shorts to the main video once it's live, and tell me anything stuck or missed.
 
 Rules:
 - Follow my Content Management SOP in Notion and my preferences file at [Content/Brand/Content Preferences - brand.md]. Put lasting rules there, not in chat memory: threads on my computer don't read project memory.
@@ -64,6 +69,7 @@ Fill every bracket from the scan. Drop the Blog line when the blog role is not C
 - "Approved." The Content Manager starts the YouTube and Social threads.
 - "What's waiting on me?" Reviews and recordings due, oldest first, then each thread's state.
 - "Start my week." This week's recordings, reviews, and posts from the Content Calendar.
+- "Did everything go out?" Runs the daily content check now.
 
 ## Rules of thumb
 - The member talks only to the main chat. Threads report back there.
