@@ -104,6 +104,11 @@ blog_length: [800 to 1,200 words]
 blog_mid_cta: [the Links Library row for the mid-article offer]
 blog_end_cta: [the Links Library row for the closing call to action]
 blog_frontmatter: [Astro only: the site's front matter field names]
+site_gsc: [yes | no | skipped: Google Search Console verified]
+site_sitemap: [the sitemap URL, submitted yes or no]
+site_bing: [yes | no | skipped: Bing Webmaster Tools]
+site_ga: [yes | no | skipped: the GA4 Measurement ID]
+site_gbp: [yes | no | n/a: website linked on the Google Business Profile]
 
 ## Catch-up
 checked_version: [the content-os version whose catch-up the member finished, e.g. 2.9.0]

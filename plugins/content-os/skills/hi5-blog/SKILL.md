@@ -1,6 +1,6 @@
 ---
 name: hi5-blog
-description: Writes a full SEO-optimized blog post from a video transcript, a script, or a topic, with the video embedded after the intro, a mid-article lead magnet, internal links, FAQ, schema and a closing call to action, saved as a file shaped for the member's site (WordPress, Lofty, GoHighLevel, Astro). Works from a pasted transcript or topic on its own, or from the Notion content calendar when a long-form is Published, as a draft only. Used by the Blog Writer AI employee. Triggers when the user runs /hi5-blog, says "write a blog post", "turn this into a blog", "blog from my video", "blog from this transcript", or "write an article".
+description: Writes a full SEO-optimized blog post from a video transcript, a script, or a topic, with the video embedded after the intro, a mid-article lead magnet, internal links, a specific local FAQ from real questions, full SEO, AEO and GEO (title, meta, slug, schema), a closing call to action and a one-time Search Console, Bing and Analytics check, saved as a file shaped for the member's site (WordPress, Lofty, GoHighLevel, Astro). Works from a pasted transcript or topic on its own, or from the Notion content calendar when a long-form is Published, as a draft only. Used by the Blog Writer AI employee. Triggers when the user runs /hi5-blog, says "write a blog post", "turn this into a blog", "blog from my video", "blog from this transcript", or "write an article".
 ---
 
 # /hi5-blog: The Blog Writer
@@ -81,17 +81,22 @@ If fresh topic, ask:
 
 Read the preferences file's Blog section first (`../../references/preferences-format.md`). If `blog_platform` is not set, ask once: "Where does your blog live? A) WordPress B) Lofty C) GoHighLevel website D) Astro website E) Other". Save the answer.
 
+Then run the site setup check once (references/get-found.md, part 4) if `site_gsc`, `site_bing`, `site_ga` or `site_sitemap` is not set: Search Console, sitemap, Bing Webmaster Tools, Google Analytics. Walk through any "no" step by step, or let the member skip it and remind them once in the post's notes.
+
+Every post follows references/get-found.md: the FAQ, the on-page checklist and the schema there are not optional.
+
 ### The shape of every post (in this order)
-1. **SEO title:** the search term near the front, the place named.
+1. **SEO title, meta description, slug and H1:** the search term near the front, the place named (lengths in references/get-found.md).
 2. **Intro hook:** 2 to 4 sentences. The payoff first, and what the reader will know by the end.
 3. **The video** (when the post comes from a video): the line "Rather watch than read? Here's the video." and the YouTube embed right after the intro, before the first heading. Use `https://www.youtube.com/embed/[video id]` from the row's Live URL. No video yet: leave a `[confirm: video link]` placeholder only if the video is scheduled, otherwise leave the block out.
-4. **The article:** 3 to 6 H2 sections written for reading, not a pasted transcript. Facts with their source.
+4. **The article:** 3 to 6 H2 sections phrased the way people ask, each opening with a 1 to 2 sentence direct answer, written for reading, not a pasted transcript. Facts with their source, linked. Images with descriptive alt text.
 5. **Mid-article call to action:** about halfway, one short block for the member's lead magnet or guide (Links Library, Link Type Lead magnet guide, or `blog_mid_cta`).
 6. **Internal links:** 2 to 4 links to the member's other posts and site pages (area pages, home search, guides), in the sentence where they help. Take them from `Content/Blog/Published/` (each file's Live URL), the Links Library (Website page, Property search), and the live site's sitemap when `blog_url` is set. Never invent a page.
-7. **FAQ:** 3 to 5 questions people search, with short answers.
+7. **FAQ:** 4 to 6 questions about this topic in this place that people really ask Google and AI ("People also ask", AI follow-ups, video comments). Never generic. Each answer starts with the direct answer and names the place (references/get-found.md, part 1).
 8. **Closing call to action:** one next step from the Links Library (`blog_end_cta`, or book a call, home search or home value).
 9. **Disclosure:** `disclosure_line_full`.
-10. **Schema** (JSON-LD) ready to paste: BlogPosting, FAQPage when there is an FAQ, and VideoObject when a video is embedded. If the member's site doesn't let them add schema, say so once and suggest a blog on a subdomain of their own domain (see ../hi5-content-plan/references/content-paths.md).
+10. **Author line:** the member's name and one line on their market.
+11. **Schema** (JSON-LD) ready to paste: BlogPosting, FAQPage, VideoObject when a video is embedded, and RealEstateAgent or LocalBusiness (references/get-found.md, part 3). If the member's site doesn't let them add schema, say so once and suggest a blog on a subdomain of their own domain (see ../hi5-content-plan/references/content-paths.md).
 
 Every link a content role uses gets the member's tracking parameters (../hi5-content-plan/references/links-library.md). Internal links to the member's own site get none.
 
@@ -117,7 +122,7 @@ The schema goes at the end of the file in a fenced block. When the member asks, 
 - **Astro:** the file is the post. The first time, read one existing post in their site's blog folder (or ask for one) and match its front matter field names; save them as `blog_frontmatter` in the preferences file.
 - **WordPress, GoHighLevel website, Lofty, Other:** a paste-ready HTML version of the article for the platform's blog editor (the embed as an iframe), plus the SEO title, slug and meta description to paste into its SEO fields. Never say what fields a platform has unless the member shows you; say "paste these into the SEO fields if your editor has them".
 
-When a post is live, put the link in `live_url` and in the Blog row's Live URL, and move the file to `Content/Blog/Published/` (moving a file is fine; never rename it). Then suggest 1 to 3 older posts that should link to the new one.
+When a post is live, put the link in `live_url` and in the Blog row's Live URL, and move the file to `Content/Blog/Published/` (moving a file is fine; never rename it). Then suggest 1 to 3 older posts that should link to the new one, and "Request indexing" for the new URL in Search Console and Bing.
 
 ---
 

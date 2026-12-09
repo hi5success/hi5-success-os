@@ -29,7 +29,7 @@ Hi5 updates add things the content skills now use (the Links Library, tracking, 
 4. **Tracking.** `tracking_params` set (the Hi5 starter set, or the member's own names).
 5. **Brand look.** Colors, fonts, logo file and 2 to 4 style examples (the Video section). If a brand site or Brand folder has them, read them and only confirm. Members with no video still need colors and logo for covers and graphics.
 6. **End screen and contact card.** `end_card_text` (name, phone, email or website, and for real estate the brokerage line from the Compliance page), `name_tag`, and the end screen line. Needed for every video's last 20 seconds.
-7. **Blog.** When the plan has blogs: `blog_platform`, `blog_url`, and the mid-article and closing calls to action from the Links Library.
+7. **Blog.** When the plan has blogs: `blog_platform`, `blog_url`, and the mid-article and closing calls to action from the Links Library. Then the site setup check: Google Search Console, a submitted sitemap, Bing Webmaster Tools and Google Analytics (`site_` keys; ../../hi5-blog/references/get-found.md, part 4). Any "no" gets walked through step by step.
 8. **SOPs.** Any of the five content SOPs still Sample: say which in one line and offer "set up my content SOPs". Don't run it unless the member says yes.
 9. **Content team.** If the member has no Content project yet, offer option K once. Never required.
 
