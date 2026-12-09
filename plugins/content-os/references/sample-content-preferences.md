@@ -60,6 +60,10 @@ media_permission_log: Content/Brand/media-permission-log.md
 caption_length: short
 emoji: a few
 hashtags: 3 to 5, local
+ig_positioning: Helping people relocate to Sample City
+ig_pillars: Teach 40; Show 30; Relate 30
+ig_trial_reels: yes
+ig_keywords: Sample City real estate; moving to Sample City
 
 ## Rules learned
 - Max 6 words on screen: hard to read on a phone.  (from: Living in Sample City, 2026-12-01)

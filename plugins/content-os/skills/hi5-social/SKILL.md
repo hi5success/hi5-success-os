@@ -75,11 +75,16 @@ Ask if they want all platforms or specific ones.
 ## OUTPUT BY PLATFORM
 
 ### Instagram
-- Hook in first line (stops the scroll)
-- 150-300 words
-- Conversational and personal
-- 5-10 relevant hashtags
-- CTA: comment, save, DM, or link in bio
+Read the Social lines in the preferences file first (`caption_length`, `emoji`, `hashtags`, `ig_keywords`, `ig_pillars`). Captions that build authority and get found:
+- **First line is the hook**, and it matches the reel's spoken hook. It must work before "more" cuts it off.
+- **Keywords first.** Instagram search reads captions, so the first sentence says the topic and the place in plain words people search ("Moving to Katy? Here's what $400K buys"). No keyword lists, no stuffing.
+- **Teach one thing.** One clear point, step or number, with its source when it is a fact. Authority comes from being useful and specific, never from bragging or a results claim.
+- **Proof only when real**, approved by the member, with no client names without permission.
+- **One ask that fits the reel's job:** a specific comment question for connection, "save this for when you start looking" for a checklist, "send this to whoever you're moving with" for a share reel, or a keyword to DM for the Links Library link. One ask, not four.
+- **Length** from `caption_length` (default 50 to 150 words for a reel, longer for a carousel).
+- **Hashtags: 3 to 5**, never more (Instagram allows at most 5). Mix the area and the topic (#katytx #katyrealestate #movingtokaty). Never a hashtag about who lives somewhere.
+- Ask once which words people search for the member's area and topics, and save them as `ig_keywords`.
+- Write alt text for statics and carousels (what the image shows, with the place name).
 
 ### Facebook
 - Longer form: 200-400 words
