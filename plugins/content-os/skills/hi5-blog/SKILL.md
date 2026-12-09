@@ -1,6 +1,6 @@
 ---
 name: hi5-blog
-description: Writes a full SEO-optimized blog post from a video transcript, a script, or a topic. Expands the content into a long-form article for organic search, with an SEO title, meta description, headers, and a call to action. Works from a pasted transcript or topic on its own, or from the Notion content calendar when a long-form is Published, as a draft only. Used by the Blog Writer AI employee. Triggers when the user runs /hi5-blog, says "write a blog post", "turn this into a blog", "blog from my video", "blog from this transcript", or "write an article".
+description: Writes a full SEO-optimized blog post from a video transcript, a script, or a topic, with the video embedded after the intro, a mid-article lead magnet, internal links, FAQ, schema and a closing call to action, saved as a file shaped for the member's site (WordPress, Lofty, GoHighLevel, Astro). Works from a pasted transcript or topic on its own, or from the Notion content calendar when a long-form is Published, as a draft only. Used by the Blog Writer AI employee. Triggers when the user runs /hi5-blog, says "write a blog post", "turn this into a blog", "blog from my video", "blog from this transcript", or "write an article".
 ---
 
 # /hi5-blog: The Blog Writer
@@ -79,29 +79,53 @@ If fresh topic, ask:
 
 ## OUTPUT
 
-Generate a complete blog post:
+Read the preferences file's Blog section first (`../../references/preferences-format.md`). If `blog_platform` is not set, ask once: "Where does your blog live? A) WordPress B) Lofty C) GoHighLevel website D) Astro website E) Other". Save the answer.
 
-### Structure:
-- SEO title (with primary keyword)
-- Meta description (150-160 characters)
-- Introduction (hook + what they will learn)
-- 3-5 main sections with H2 headers
-- Conclusion with CTA
-- Suggested internal links (placeholder)
-- Suggested tags/categories
-- Schema markup (JSON-LD) ready to paste: BlogPosting, plus FAQPage when the post answers questions, and a VideoObject when a video is embedded. If the member's site doesn't let them add schema, say so once and suggest a blog on a subdomain of their own domain (see ../hi5-content-plan/references/content-paths.md).
+### The shape of every post (in this order)
+1. **SEO title:** the search term near the front, the place named.
+2. **Intro hook:** 2 to 4 sentences. The payoff first, and what the reader will know by the end.
+3. **The video** (when the post comes from a video): the line "Rather watch than read? Here's the video." and the YouTube embed right after the intro, before the first heading. Use `https://www.youtube.com/embed/[video id]` from the row's Live URL. No video yet: leave a `[confirm: video link]` placeholder only if the video is scheduled, otherwise leave the block out.
+4. **The article:** 3 to 6 H2 sections written for reading, not a pasted transcript. Facts with their source.
+5. **Mid-article call to action:** about halfway, one short block for the member's lead magnet or guide (Links Library, Link Type Lead magnet guide, or `blog_mid_cta`).
+6. **Internal links:** 2 to 4 links to the member's other posts and site pages (area pages, home search, guides), in the sentence where they help. Take them from `Content/Blog/Published/` (each file's Live URL), the Links Library (Website page, Property search), and the live site's sitemap when `blog_url` is set. Never invent a page.
+7. **FAQ:** 3 to 5 questions people search, with short answers.
+8. **Closing call to action:** one next step from the Links Library (`blog_end_cta`, or book a call, home search or home value).
+9. **Disclosure:** `disclosure_line_full`.
+10. **Schema** (JSON-LD) ready to paste: BlogPosting, FAQPage when there is an FAQ, and VideoObject when a video is embedded. If the member's site doesn't let them add schema, say so once and suggest a blog on a subdomain of their own domain (see ../hi5-content-plan/references/content-paths.md).
 
-### Length: 800-1200 words for standard post, 1500+ for pillar content
+Every link a content role uses gets the member's tracking parameters (../hi5-content-plan/references/links-library.md). Internal links to the member's own site get none.
 
-### Tone: Match their behavioral style and brand voice from Master Profile
+**Length:** `blog_length`, default 800 to 1,200 words; 1,500+ for a pillar area guide. **Tone:** the member's voice (Compliance, Voice).
+
+### The file
+One Markdown file per post, named by its slug (`living-in-katy-tx-pros-and-cons.md`), saved in `Content/Blog/Ready/` in the member's synced folder. It starts with front matter, then the article:
+
+```
+---
+title: "..."
+slug: living-in-katy-tx-pros-and-cons
+description: "..."        # meta description, 150 to 160 characters
+keyword: "..."
+video: https://www.youtube.com/watch?v=...
+date: YYYY-MM-DD
+status: ready
+live_url:
+---
+```
+
+The schema goes at the end of the file in a fenced block. When the member asks, or the platform needs it, also give the version for their platform:
+- **Astro:** the file is the post. The first time, read one existing post in their site's blog folder (or ask for one) and match its front matter field names; save them as `blog_frontmatter` in the preferences file.
+- **WordPress, GoHighLevel website, Lofty, Other:** a paste-ready HTML version of the article for the platform's blog editor (the embed as an iframe), plus the SEO title, slug and meta description to paste into its SEO fields. Never say what fields a platform has unless the member shows you; say "paste these into the SEO fields if your editor has them".
+
+When a post is live, put the link in `live_url` and in the Blog row's Live URL, and move the file to `Content/Blog/Published/` (moving a file is fine; never rename it). Then suggest 1 to 3 older posts that should link to the new one.
 
 ---
 
 ## Check my queue
-Works only the blog rows, oldest first. Read Content Settings first. If `role_blog` is a person, say "Blog is set to <name>, so I leave those rows for them" and stop. If it is none, say there are no blog rows and stop. If it is Claude: look in the Content Calendar for long-form rows with Status Published and no blog row yet. For each one, read its saved transcript (the file in the row's folder, next to the video) and write the post from it using the OUTPUT section below. Embed the video (the YouTube link, or the link where it was published), create a Blog row (Deliverable Type Blog, Parent long-form set to the long-form, Role Blog Writer, Status Reviewing) with the post in its page, and stop. Run the pre-review check from the pipeline reference (../hi5-content-plan/references/pipeline.md) on the post before saving it, and log "check passed". A blog post is saved as a draft only, never published or scheduled. Log the action.
+Works only the blog rows, oldest first. Read Content Settings first. If `role_blog` is a person, say "Blog is set to <name>, so I leave those rows for them" and stop. If it is none, say there are no blog rows and stop. If it is Claude: look in the Content Calendar for long-form rows with Status Published and no blog row yet. For each one, read its saved transcript (the file in the row's folder, next to the video) and write the post from it using the OUTPUT section below. Embed the video right after the intro (the row's Live URL), save the file to `Content/Blog/Ready/`, create a Blog row (Deliverable Type Blog, Parent long-form set to the long-form, Role Blog Writer, Status Reviewing) with the post in its page, and stop. Run the pre-review check from the pipeline reference (../hi5-content-plan/references/pipeline.md) on the post before saving it, and log "check passed". A blog post is saved as a draft only, never published or scheduled. Log the action.
 
 ## STORAGE
 
-When the content system is set up, save to the Notion Content Planner with status: Draft. Otherwise the post stays on screen.
+Save the file to `Content/Blog/Ready/` when the member has a synced folder (otherwise show it on screen). When the content system is set up, also put the post in its Blog row in the Content Planner (Status Reviewing). A post is never published or scheduled by Claude.
 
 > "Your blog post is saved to your Content Planner. Want me to also pull 3 social captions from this post? Run /hi5-social to do that. You can run /hi5-next any time and I'll tell you your best next step."

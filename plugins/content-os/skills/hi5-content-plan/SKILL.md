@@ -54,6 +54,9 @@ Before any work on the calendar, read the Content Management SOP (the SOPs datab
 
 - **Brain rules.** Before you save anything to the member's workspace, read `../../references/brain-rules.md`: where a new thing goes, never a second copy, no passwords, and one Decisions Log or AI Memory row for a lasting change or correction.
 
+## Catch-up first
+Before planning, research for the month, the queue, or setting up the content team, run the catch-up in `references/catch-up.md` when the preferences file's `checked_version` is older than the catch-up version (or missing). It shows what Hi5 added since the member last planned (links with their IDX search settings, tracking, the brand look, the end screen and contact card, the blog setup), fills the gaps one at a time, and then goes on. Never for a one-off.
+
 ## Compliance
 
 Before writing anything public, open the member's Compliance Guardrails page (`compliance_page_id` on the Master Profile; find the workspace using the FINDING THE WORKSPACE rule in ../hi5-content-plan/references/core.md) and follow every rule on it.
@@ -116,7 +119,7 @@ Offered in setup, one task per role set to Claude, plus the daily Published chec
 Follow `references/learning-edits.md` on every revision.
 
 ## References
-`core.md` (finding the workspace, the Master Profile fields), `brands.md` (brands, posting fields, the project brand), `setup.md`, `setup-calendar.md`, `plan.md`, `research.md`, `script.md`, `pipeline.md`, `sop.md`, `notion-structure.md`, `folders.md`, `bridges.md`, `covers.md`, `tasks.md`, `learning-edits.md`, `links-library.md`, `real-estate-pack.md`, `hook-examples.md`, `instagram.md`, `content-paths.md`, `content-team.md`, and the shared `../../references/preferences-format.md`.
+`core.md` (finding the workspace, the Master Profile fields), `brands.md` (brands, posting fields, the project brand), `setup.md`, `setup-calendar.md`, `plan.md`, `research.md`, `script.md`, `pipeline.md`, `sop.md`, `notion-structure.md`, `folders.md`, `bridges.md`, `covers.md`, `tasks.md`, `learning-edits.md`, `links-library.md`, `real-estate-pack.md`, `hook-examples.md`, `instagram.md`, `content-paths.md`, `content-team.md`, `catch-up.md`, and the shared `../../references/preferences-format.md`.
 
 ## NEXT STEP
 After setup, suggest the first monthly plan (option A), then the content team (option K). After a plan, say what to record and when. After a queue pass, say what is waiting on the member. You can run /hi5-next any time and I'll tell you your best next step.

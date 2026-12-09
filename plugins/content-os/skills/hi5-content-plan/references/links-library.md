@@ -17,6 +17,7 @@ One database, one row per link the member uses in content and calls to action: t
 
 ## Filling it
 - When the member says "add my links" (or setup reaches links): ask one link at a time with its type, area, and what it is for. Save each row only after the member says it looks right. Never invent a URL and never guess one from the member's website.
+- **IDX and saved-search links keep their settings.** Ask the member to copy the search from their IDX site after setting it up the way they want it (the area, price range, home type, and sort by newest listings), and save that whole URL exactly. Those settings are in the link itself, so the link always shows today's listings. Never shorten it, strip its parameters, or rebuild it. When tracking is added, keep every existing parameter and add ours after them with `&` (only use `?` when the link has none).
 - Real estate setup asks for the common ones: an IDX search for each area, the home value page, the book-a-consultation page, and any guides (buyer, seller, relocation, military). Skip what they don't have.
 - Other industries get the same database with their own links (booking page, lead magnet, offer pages).
 - A link that stops working, or that the member replaces, is set to Retired. Never delete a row.
