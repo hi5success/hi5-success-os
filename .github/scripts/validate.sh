@@ -351,7 +351,7 @@ for id in tasks_db_id sops_db_id software_stack_db_id offers_db_id proof_db_id d
   grep -q "$id" "$SD/templates/workspace-build.md" || ERRORS+=("workspace-build.md must save $id")
   grep -q "$id" "$SD/templates/master-profile.md" || ERRORS+=("master-profile.md must list $id")
 done
-grep -q 'Not Started, Brainstorming, Ready to Edit, In Progress, Reviewing, Revising, Finalizing, Optimizing, Scheduled, Published' "$SD/templates/workspace-build.md" || ERRORS+=("workspace-build.md must carry the exact Content Planner status list")
+grep -q 'To-do: Not Started, Brainstorming, Recording, Ready to Edit. In progress: Editing, Reviewing, Revising, Finalizing, Optimizing, Scheduled. Complete: Published' "$SD/templates/workspace-build.md" || ERRORS+=("workspace-build.md must carry the exact Content Planner status list")
 for p in content-os marketing-os real-estate-os; do
   cmp -s plugins/business-os/references/brain-rules.md "plugins/$p/references/brain-rules.md" || ERRORS+=("brain-rules.md in $p must match the business-os copy")
 done

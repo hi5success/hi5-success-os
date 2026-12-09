@@ -1,6 +1,6 @@
 ---
 name: hi5-content-plan
-description: Plans and runs all of a member's content. Sets up the Notion content calendar, builds the monthly plan for long-form videos, one-off reels, statics, carousels, and blogs, researches topics and YouTube keywords, writes scripts and production notes, sets recording days, and creates the rows and folders. Research and scripts also work on their own with no setup. Used by the Content Manager AI employee. Triggers when the user runs /hi5-content-plan, says "plan my month", "plan my content", "content calendar", "what should I post", "research topics", "write a script", "set up my content calendar", "check my queue", "add a brand", or "set this project's brand".
+description: Plans and runs all of a member's content. Sets up the Notion content calendar, builds the monthly plan for long-form videos, one-off reels, statics, carousels, and blogs, researches topics and YouTube keywords, writes scripts and production notes, sets recording days, and creates the rows and folders. Research and scripts also work on their own with no setup. Used by the Content Manager AI employee. Triggers when the user runs /hi5-content-plan, says "plan my month", "plan my content", "content calendar", "what should I post", "research topics", "write a script", "set up my content calendar", "add my links", "check my queue", "add a brand", or "set this project's brand".
 ---
 
 # /hi5-content-plan: The Content Manager
@@ -16,6 +16,7 @@ One place to plan everything the member publishes. A monthly planning session, r
 > E) Check my queue
 > F) Change a setting or my Content SOP
 > G) Add a brand, or set this project's brand
+> H) My links: the home searches, pages, and guides I use in content
 If the member already said what they want ("research topics on first-time buyers", "write a script for this idea"), start it without the menu.
 
 ## Works on its own
@@ -92,6 +93,9 @@ Edit Content Settings, a role's owner, a brand, or the Content SOP, showing the 
 ## G) Add a brand, or set this project's brand
 Follow `references/brands.md`: "Add a brand" asks the brand name, its YouTube channel, its GHL sub-account and social accounts, creates its brand page, and offers to set this project's brand. "Set this project's brand" adds the line `Hi5 brand: [brand]` to this project's instructions. Adding a brand is only ever this step, never an option in "What brand is this for?".
 
+## H) My links
+Follow `references/links-library.md`: add, change, or retire the links used in content and calls to action (home searches, landing pages, guides, home value, booking page). Needs the Links Library database; if it is missing, offer it through /hi5-setup ("update my workspace").
+
 ## Scheduled tasks
 Offered in setup, one task per role set to Claude, plus the daily Published check (`references/tasks.md`). Create them only with the member's OK.
 
@@ -99,7 +103,7 @@ Offered in setup, one task per role set to Claude, plus the daily Published chec
 Follow `references/learning-edits.md` on every revision.
 
 ## References
-`core.md` (finding the workspace, the Master Profile fields), `brands.md` (brands, posting fields, the project brand), `setup.md`, `setup-calendar.md`, `plan.md`, `research.md`, `script.md`, `pipeline.md`, `sop.md`, `notion-structure.md`, `folders.md`, `bridges.md`, `covers.md`, `tasks.md`, `learning-edits.md`.
+`core.md` (finding the workspace, the Master Profile fields), `brands.md` (brands, posting fields, the project brand), `setup.md`, `setup-calendar.md`, `plan.md`, `research.md`, `script.md`, `pipeline.md`, `sop.md`, `notion-structure.md`, `folders.md`, `bridges.md`, `covers.md`, `tasks.md`, `learning-edits.md`, `links-library.md`.
 
 ## NEXT STEP
 After setup, suggest the first monthly plan (option A). After a plan, say what to record and when. After a queue pass, say what is waiting on the member. You can run /hi5-next any time and I'll tell you your best next step.

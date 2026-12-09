@@ -1,0 +1,28 @@
+# Links Library
+
+One database, one row per link the member uses in content and calls to action: their website pages, landing pages, guides, home searches, home value page, booking page, and social profiles. Any industry. Saved as `links_library_db_id` in the Master Profile Page IDs. The template ships it. Setup and the workspace check create it for older workspaces with the member's OK, using this layout.
+
+## Layout
+| Property | Type | Options or example |
+|---|---|---|
+| Name | title | Search homes for sale in Katy, TX |
+| URL | url | The page, saved search, or booking link |
+| Link Type | select | Property search (IDX), Landing page, Lead magnet guide, Book a call, Home value, Website page, Social profile, Other |
+| Area | select | Katy (real estate; options from the member's areas) |
+| Offer or Guide | select | Buyer guide, Seller guide, Relocation guide, Military guide (created as used) |
+| Use For | multi-select | YouTube description, Captions, End screen, Pinned comment, Email |
+| Channel | select | The brand the link belongs to (empty means every brand) |
+| Status | select | Active, Retired |
+| Notes | text | Anything a role should know ("only for buyers relocating from out of state") |
+
+## Filling it
+- When the member says "add my links" (or setup reaches links): ask one link at a time with its type, area, and what it is for. Save each row only after the member says it looks right. Never invent a URL and never guess one from the member's website.
+- Real estate setup asks for the common ones: an IDX search for each area, the home value page, the book-a-consultation page, and any guides (buyer, seller, relocation, military). Skip what they don't have.
+- Other industries get the same database with their own links (booking page, lead magnet, offer pages).
+- A link that stops working, or that the member replaces, is set to Retired. Never delete a row.
+
+## Using it
+- Pick the Active link whose Link Type, Area, and Offer or Guide fit the piece, for the right Channel. Use For says where it goes.
+- One ask per spot: the description can list a few links, a caption gets one, the end screen gets the book-a-call or home search link.
+- If no row fits, write the need in Needs from member ("a Katy home search link for this video's description") and leave the spot for the member. Never put a placeholder URL in anything that will be posted.
+- Link tracking (UTM) is not added yet.
