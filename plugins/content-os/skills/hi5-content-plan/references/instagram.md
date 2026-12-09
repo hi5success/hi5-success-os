@@ -17,7 +17,7 @@ Offer 2 or 3 bio versions. Save the chosen one as `ig_positioning`.
 
 ## Step 2: Content pillars
 Three or four pillars, each with a job. Suggest them from the Market Map and the areas from setup, then ask the member to pick or change them.
-- **Teach** (builds trust and saves): the process, costs, mistakes to avoid, how a step works.
+- **Teach** (builds trust and saves): teach the subject your viewers care about. For real estate that means the AREA, never how to do real estate: what people love about living there (the parks, food, trails, events, the drive), why people move there, what's new and what's coming, and what things cost. Process topics like closing costs are fine now and then, but they never dominate the plan. Other niches teach their own subject.
 - **Show** (entertains and gets shared): home tours, the area's places, events, the drive, the view.
 - **Relate** (builds connection): behind the scenes, a day showing homes, a lesson learned, a funny moment. No client names or faces without permission.
 - **Prove** (optional): a sold story the member approves, a client review they have permission to share.
@@ -36,15 +36,16 @@ Show a table: day, pillar, idea, hook, main job, source (clip from which long-fo
 One hook per reel. The spoken line, the text on screen and the first visual all say the same thing. Start mid-action (walking into the kitchen, pointing at the sign), never with "Hi guys" or a logo. Text on screen is 6 words or fewer and sits clear of the buttons. Model the wording on `hook-examples.md` and on what already worked (`hooks_that_worked`). Give 2 options per reel and let the member pick.
 
 ## Step 5: Reel ideas
-Each idea either solves a problem or entertains. Real estate starters (add the area name):
-- 3 things nobody tells you before buying in [area].
-- What [price] buys in [area] right now (MLS numbers, dated).
-- The question to ask the builder before you sign.
-- A 30-second drive from [area] to [job center] at rush hour.
+Each idea either solves a problem or entertains. Real estate sells the area first (see "Sell the area" in `real-estate-pack.md`). Starters (add the area name):
+- 3 things people love about living in [area].
+- What's new or coming to [area] (a restaurant, a park, a road, an event).
 - Hidden spots in [area] locals love (parks, food, trails).
-- Myth or fact: a common buying or selling belief, with a source.
-- Rent vs buy in [area] with real numbers from the member.
-- Behind the scenes: what really happens on a showing day.
+- A 30-second drive from [area] to [job center] at rush hour.
+- What [price] buys in [area] right now (MLS numbers, dated).
+- 3 things to know before moving to [area].
+- This weekend in [area]: events worth going to.
+- Behind the scenes: a day showing homes around [area].
+Use a process reel (closing costs, rent vs buy, a builder question) now and then, never as most of the month.
 Other niches: the mistake warning, the real cost, before you start, the comparison, and the day in the life.
 
 ## Fair Housing (real estate)

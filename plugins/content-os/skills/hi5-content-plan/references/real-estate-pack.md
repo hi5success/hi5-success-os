@@ -5,6 +5,9 @@ Read by research.md, plan.md and script.md when the member's industry is real es
 ## How real estate viewers behave
 Most viewers aren't fans of the channel. They come back because they're still looking: still choosing an area, still learning. So evergreen area videos keep working, and the same topic can come back.
 
+## Sell the area
+The core of real estate content is the area, not real estate. Teach viewers about the place: what people love about living there, why people move there, what's going on, and what it costs. Never teach how to be an agent. Anyone watching will need to rent, buy or sell at some point, and the agent who made them love the area is the one they call. Process topics (closing costs, the buying steps, rent vs buy) are fine now and then, but they never dominate the plan. Describe the place, never the people (Fair Housing below).
+
 ## Starter video types
 For a new channel, or one that needs search traffic first:
 - Everything you need to know about living in [area]
