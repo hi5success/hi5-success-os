@@ -25,7 +25,7 @@ Never a niche by a protected class or a stand-in for one (real-estate-pack.md). 
 Is anyone asking? Gather, with the source and date for each:
 - YouTube search results and autocomplete for the area and topic.
 - Google Trends interest for the main topics (direction over 90 days: rising, stable, or declining).
-- "People also ask" questions and the questions people ask AI about the area ("cost of living in [city]", "pros and cons of [suburb]", "moving to [city]").
+- **What the public asks.** Search Google the way a buyer would ("Katy Texas real estate", "moving to Katy", "living in Katy"), and collect the "People also ask" questions (open a few: Google adds more as they open), the autocomplete suggestions, and the related searches at the bottom. Do the same for each service area. These are the questions people ask AI too, and AI answers from videos and pages that answer them plainly, so each good question becomes a video, a short, or a blog post (and the blog's FAQ). Use the built-in browser or web search; save the question, where it came from, and the date.
 - vidIQ keyword volume and competition if connected.
 Score each keyword with the scoring below.
 
@@ -33,9 +33,11 @@ Score each keyword with the scoring below.
 Find specific searches and questions with few or weak videos in the member's market: one subdivision, one builder, one commute, "what $500K buys in [suburb]", one question nobody answers well. Small numbers are fine, and some won't even register in vidIQ: the goal is a small niche the member can own. Area guide videos ("everything you need to know about living in [area]") answer exactly what people ask AI, so they lead here.
 
 ## Step 5: Study the competition
-Up to 10 creators similar to the member, in the same market: for real estate, local agents (YouTube searches like "living in [city]", "[city] realtor", "moving to [city]", plus any handles the member names). Outside the area only for **comparable markets**, similar in size and type (a Houston suburb with a Dallas or Austin suburb, never a small Texas town with New York City). Show the list and let the member remove any. We study them to see the competition, never to copy.
+Start with the creators the member admires (`competitors_admired`, from discovery.md). Then up to 10 creators similar to the member, in the same market: for real estate, local agents (YouTube searches like "living in [city]", "[city] realtor", "moving to [city]", plus any handles the member names). Outside the area only for **comparable markets**, similar in size and type (a Houston suburb with a Dallas or Austin suburb, never a small Texas town with New York City). Show the list and let the member remove any. We study them to see the competition, never to copy.
 
-## Step 6: Read their best videos
+## Step 6: Read their best videos (and audit the ones that matter)
+For the admired creators and the 3 to 5 closest local ones, also run the competitor audit in `discovery.md` (most watched, least watched, most recent; transcripts, hooks, CTAs, clarity, engagement; what they do well, where they could improve, and the member's edge).
+
 For each creator, find the videos that did far better than their usual: more than 3 times their typical views (the median of their last 20 videos). This number is fixed; never ask the member to set it. For each standout, note:
 - Views, likes and comments compared with that creator's usual.
 - The topic, the exact title wording, and the hook (the first line and the first on-screen text).
@@ -45,6 +47,10 @@ Watch time and retention are private to each channel owner. Say once that we can
 Sources, in order: vidIQ (outliers, channel videos) if connected, the YouTube Data API key, the built-in browser on public pages. Never log in to someone else's account. Every number carries the date it was pulled and its source; anything not checked says "not checked".
 
 **Using what we find.** The same video idea is fine, and staying close to what works is good. It must not look like a carbon copy: never the same title, never the same thumbnail, never their script word for word. Never download their videos. A standout that breaks Fair Housing is marked "not a model: Fair Housing issue" and never suggested.
+
+## Step 6b: What's happening locally (trending)
+Search the news for each service area in the last 30 days: new laws or rules that affect buying, selling or owning a home (state and local, such as Florida's Amendment 3), road projects and closures, new developments and new construction, new businesses and openings, school district facts (no ratings), and local events. Each item worth sharing becomes a quick reel or story idea for this week (marked "trending", with its source and date), and the bigger ones become a full video. Never report a rumor: only items with a named source, said as fact only when the source says it.
+- **The weekly check:** offer once to run this every week (or daily for a busy market) as a scheduled task (tasks.md), adding trending reel ideas to the Content Planner as Brainstorming rows for the member to pick.
 
 ## Step 7: Save the Market Map and offer ideas
 Show the Market Map on screen first:

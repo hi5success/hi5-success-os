@@ -19,7 +19,10 @@ Content/
         Shorts/                  <- only for reels cut from a long-form
           Reel 1 - Intro Hook - [Video Title].mp4
           Reel 1 - Intro Hook - [Video Title] - Cover.png
-  Brand/                         <- cutouts, reference photos, cover examples, Video Preferences.md
+  Brand/                         <- cutouts, reference photos, cover examples, Content Preferences - [brand].md
+  Blog/
+    Ready/                       <- blog posts written, waiting for the member's OK and to go up
+    Published/                   <- live posts (moved here once posted, with live_url filled in)
 ```
 
 A short-form-only video (no long-form) has no Shorts folder: its final and cover go straight into its own Export folder, and its transcript into its Transcripts folder.

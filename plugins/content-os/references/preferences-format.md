@@ -36,9 +36,17 @@ content_path: [youtube-first | shorts-first | no-video | youtube-plus]
 posting_goal: [5 a week | daily | 3 to 5 a day]
 
 ## Research
+goal: [leads | known in my area | recruit | other]
+direction: [areas, situations, what they want to be known for]
+posting_now: [regularly | now and then | not yet]
+publish_days: [e.g. Tue; Fri 9:00 AM]
+competitors_admired: [channel links the member admires]
+own_audit: [link, date]
 competitors_local: [channel links]
 competitors_comparable: [channel links, comparable markets only]
 market_map: [link, date]
+trend_check: [weekly | daily | off]
+coach_checkins: [biweekly | monthly | off]
 area_focus: [one area deep | rotate areas]
 
 ## Hooks
@@ -89,6 +97,22 @@ ig_pillars: [pillar and share, e.g. Teach 40; Show 30; Relate 30]
 ig_trial_reels: [yes | no]
 ig_keywords: [search words for the area and topics]
 
+## Blog
+blog_platform: [wordpress | lofty | ghl | astro | other]
+blog_url: [the blog's address, e.g. mysite.com/blog]
+blog_length: [800 to 1,200 words]
+blog_mid_cta: [the Links Library row for the mid-article offer]
+blog_end_cta: [the Links Library row for the closing call to action]
+blog_frontmatter: [Astro only: the site's front matter field names]
+site_gsc: [yes | no | skipped: Google Search Console verified]
+site_sitemap: [the sitemap URL, submitted yes or no]
+site_bing: [yes | no | skipped: Bing Webmaster Tools]
+site_ga: [yes | no | skipped: the GA4 Measurement ID]
+site_gbp: [yes | no | n/a: website linked on the Google Business Profile]
+
+## Catch-up
+checked_version: [the content-os version whose catch-up the member finished, e.g. 2.9.0]
+
 ## Rules learned
 - [rule]: [reason]  (from: [piece], [date])
 ```
@@ -97,6 +121,8 @@ ig_keywords: [search words for the area and topics]
 - /hi5-content-plan: About, Research, Hooks, Scripts, and `ig_positioning`, `ig_pillars` and `ig_trial_reels` in Social. It creates the file.
 - /hi5-video-edit: Video (it sets `video_tools` and `edit_mode` itself).
 - /hi5-social: the rest of Social.
+- /hi5-blog: Blog.
+- /hi5-content-plan: Catch-up (after the first-run catch-up, `catch-up.md`).
 - Any skill: Rules learned, for a lasting correction (see ../skills/hi5-content-plan/references/learning-edits.md).
 
 ## Another AI

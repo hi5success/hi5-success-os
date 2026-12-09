@@ -94,7 +94,7 @@ END SCREEN: 20 seconds. Member framed left; "Watch this video" and contact info 
 
 ## RECORDING TIPS
 - Sit and read naturally, one clip at a time, in this order. A bad take: redo that clip only.
-- Save each clip as its number and name: 01 Hook.mp4, 02 Intro.mp4, 03 Point 1.mp4. A retake is 03 Point 1 (2).mp4; the newest take wins.
+- Name each clip at the start with its order: Clip 01 - Hook.mp4, Clip 02 - Intro.mp4, Clip 03 - Point 1.mp4, and so on to the close. The number keeps the order; the label after it is optional and helps find a clip later. A retake is Clip 03 - Point 1 (2).mp4; the newest take wins. Forgot to name them? Say so, and Claude offers to rename them in recording order.
 - Film long-form horizontal, plus vertical for shorts when you can.
 - B-roll while you're out: 10 to 15 steady seconds each of the sign, the outside and the inside.
 

@@ -1,6 +1,6 @@
 ---
 name: hi5-content-plan
-description: Plans and runs all of a member's content. Sets up the Notion content calendar, builds the monthly plan for long-form videos, one-off reels, statics, carousels, and blogs, finds what works in the member's market (search demand, long-tail gaps, local competitors' best videos), writes YouTube-first scripts in clips with hooks, calls to action and recommended titles, descriptions, tags and links, sets recording days, and creates the rows and folders. Research and scripts also work on their own with no setup. Used by the Content Manager AI employee. Triggers when the user runs /hi5-content-plan, says "plan my month", "plan my content", "content calendar", "what should I post", "research topics", "find what works in my market", "plan my Instagram", "write a script", "write my hook", "set up my content calendar", "add my links", "check my queue", "add a brand", or "set this project's brand".
+description: Plans and runs all of a member's content. Sets up the Notion content calendar, builds the monthly plan for long-form videos, one-off reels, statics, carousels, and blogs, finds what works in the member's market (search demand, long-tail gaps, local competitors' best videos), writes YouTube-first scripts in clips with hooks, calls to action and recommended titles, descriptions, tags and links, sets recording days, and creates the rows and folders. Research and scripts work with no setup. Used by the Content Manager AI employee. Triggers when the user runs /hi5-content-plan, says "plan my month", "plan my content", "content calendar", "what should I post", "research topics", "find what works in my market", "plan my Instagram", "set up my content team", "write a script", "set up my content calendar", "add my links", "check my queue", "add a brand", or "set this project's brand".
 ---
 
 # /hi5-content-plan: The Content Manager
@@ -19,6 +19,8 @@ One place to plan everything the member publishes. A monthly planning session, r
 > H) My links: the home searches, pages, and guides I use in content
 > I) My preferences: how I like my content made
 > J) Plan my Instagram: profile, pillars, weekly reels, and hooks
+> K) Set up my content team: one Content project, with threads for planning, editing, YouTube, and social
+> L) Audit my channel, or a creator I admire
 If the member already said what they want ("research topics on first-time buyers", "write a script for this idea", "what's working in Katy", "plan my Instagram"), start it without the menu.
 
 ## Works on its own
@@ -53,6 +55,9 @@ Before any work on the calendar, read the Content Management SOP (the SOPs datab
 
 - **Brain rules.** Before you save anything to the member's workspace, read `../../references/brain-rules.md`: where a new thing goes, never a second copy, no passwords, and one Decisions Log or AI Memory row for a lasting change or correction.
 
+## Catch-up first
+Before planning, research for the month, the queue, or setting up the content team, run the catch-up in `references/catch-up.md` when the preferences file's `checked_version` is older than the catch-up version (or missing). It shows what Hi5 added since the member last planned (links with their IDX search settings, tracking, the brand look, the end screen and contact card, the blog setup), fills the gaps one at a time, and then goes on. Never for a one-off.
+
 ## Compliance
 
 Before writing anything public, open the member's Compliance Guardrails page (`compliance_page_id` on the Master Profile; find the workspace using the FINDING THE WORKSPACE rule in ../hi5-content-plan/references/core.md) and follow every rule on it.
@@ -75,8 +80,11 @@ Follow the FINDING THE WORKSPACE rule in references/core.md. For setup, planning
 ## Step 1: Scan
 Read the Master Profile and Content Profile (`channels`, `distribution`, `primary_platform`, `posting_frequency`, `weekly_rhythm`, `recording_schedule`), the Voice Profile, and the content pages if they exist. Say in one line what you found.
 
+## L) Audit my channel, or a creator
+Follow `references/discovery.md`: the member's own channel and socials (most watched, least watched, most recent; transcripts, hooks, CTAs, clarity, engagement), or a creator they admire (what they do well, where they could improve, the member's edge). Honest and kind. Works with no setup.
+
 ## A) Plan my month
-Follow `references/plan.md`. The first time, it starts with `references/content-paths.md`: the anchor channel (YouTube first is the pick; short videos first, no video yet, or more ideas for YouTube pros), how often to post, capture tips, and personal posts. "Change my plan" runs it again. If the content calendar is not set up, offer the choice first: A) set it up, then plan, or B) just plan it here on screen.
+Follow `references/plan.md`. The first time, it starts with discovery and the audits (`references/discovery.md`: goal, direction, current posting, their channel and socials, who they admire), then `references/content-paths.md`: the anchor channel (YouTube first is the pick; short videos first, no video yet, or more ideas for YouTube pros), how often to post, capture tips, and personal posts. "Change my plan" runs it again. If the content calendar is not set up, offer the choice first: A) set it up, then plan, or B) just plan it here on screen.
 
 ## B) Find what works in my market
 Follow `references/research.md`: search demand first, then long-tail gaps, then similar local creators' best videos. Real estate members also use `references/real-estate-pack.md`. Works with no setup.
@@ -105,6 +113,9 @@ The shared preferences file, `Content/Brand/Content Preferences - [brand].md` in
 ## J) Plan my Instagram
 Follow `references/instagram.md`: the profile check, three or four content pillars, the week of reels (each with one job: watch time, saves, or shares), and the hooks for the first seconds. Most reels come from the long-form clips. Captions, hashtags and search keywords go to /hi5-social. Works with no setup.
 
+## K) Set up my content team
+Follow `references/content-team.md`: one Content project in Claude whose main chat is the Content Manager, starting threads for the Planner, Video Editor, YouTube Producer, Social Media Manager, and Blog Writer (only the roles set to Claude). It fills in the project instructions block, gives the setup steps and a two-thread test, and lists the everyday prompts ("I recorded [video]", "Approved", "What's waiting on me?").
+
 ## Scheduled tasks
 Offered in setup, one task per role set to Claude, plus the daily Published check (`references/tasks.md`). Create them only with the member's OK.
 
@@ -112,7 +123,7 @@ Offered in setup, one task per role set to Claude, plus the daily Published chec
 Follow `references/learning-edits.md` on every revision.
 
 ## References
-`core.md` (finding the workspace, the Master Profile fields), `brands.md` (brands, posting fields, the project brand), `setup.md`, `setup-calendar.md`, `plan.md`, `research.md`, `script.md`, `pipeline.md`, `sop.md`, `notion-structure.md`, `folders.md`, `bridges.md`, `covers.md`, `tasks.md`, `learning-edits.md`, `links-library.md`, `real-estate-pack.md`, `hook-examples.md`, `instagram.md`, `content-paths.md`, and the shared `../../references/preferences-format.md`.
+`core.md` (finding the workspace, the Master Profile fields), `brands.md` (brands, posting fields, the project brand), `setup.md`, `setup-calendar.md`, `plan.md`, `research.md`, `script.md`, `pipeline.md`, `sop.md`, `notion-structure.md`, `folders.md`, `bridges.md`, `covers.md`, `tasks.md`, `learning-edits.md`, `links-library.md`, `real-estate-pack.md`, `hook-examples.md`, `instagram.md`, `content-paths.md`, `content-team.md`, `catch-up.md`, `discovery.md`, and the shared `../../references/preferences-format.md`.
 
 ## NEXT STEP
-After setup, suggest the first monthly plan (option A). After a plan, say what to record and when. After a queue pass, say what is waiting on the member. You can run /hi5-next any time and I'll tell you your best next step.
+After setup, suggest the first monthly plan (option A), then the content team (option K). After a plan, say what to record and when. After a queue pass, say what is waiting on the member. You can run /hi5-next any time and I'll tell you your best next step.

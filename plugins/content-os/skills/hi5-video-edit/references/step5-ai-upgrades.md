@@ -4,7 +4,9 @@ Better-looking footage where it matters most: new light, a new background, b-rol
 
 ## The tool
 
-**Higgsfield**, through its Claude connector (`https://mcp.higgsfield.ai/mcp`). The member connects it once in Claude's Settings, Connectors, and signs in with their own Higgsfield account. Credits come from their Higgsfield plan.
+**Higgsfield**, recommended, never required. Best for a different camera angle, fixing the lighting, or removing or changing the background. The member connects it once with their own Higgsfield account: the Claude connector (`https://mcp.higgsfield.ai/mcp`, in Claude's Settings, Connectors) or their own API key. Credits come from their Higgsfield account; they add credits there when they want to use it.
+
+**Keep AI to a minimum.** Try the free options first (broll.md: their own footage, free stock video and images, Canva). Use AI only where nothing free does the job, on the shortest part that needs it, with the cheapest model that gives a good result.
 
 If the member already has other AI video connectors (vidIQ, ElevenLabs), they can be used for the same jobs; say which one and its price. ElevenLabs also cleans voices better than step 1 when there is echo.
 

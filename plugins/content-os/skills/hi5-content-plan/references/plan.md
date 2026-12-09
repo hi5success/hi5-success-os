@@ -7,8 +7,12 @@ If the content calendar is not set up, do not plan blind. Offer: "Plan my month 
 ## Before the session
 Read Content Settings, the Content Management SOP (`sop.md`, with the sample check), each brand's Style Guide and Edit Log, the Content Profile, and the Content Calendar (what is already planned, and every row with Status Brainstorming that has no script). Say in one line what you found. Plan only for the roles in use (Content Settings): no video editing means no long-form, clip, or reel rows, and so on.
 
-## 0. The member's path
-If `content_path` is not in the preferences file, run `content-paths.md` first: the anchor channel (YouTube first is the pick), how often to post, and the plan for that path. Then plan the month for that path, including the capture tips and personal posts it calls for.
+## 0. Discovery, the audit, and the member's path (the first time)
+1. Run `discovery.md`: the member's goal and direction, whether and how often they post, their channel and socials, and who they admire. If they have a channel, audit it; audit the competition. This comes before any topic ideas.
+2. If `content_path` is not in the preferences file, run `content-paths.md`: the anchor channel (YouTube first is the pick), how often to post, and the plan for that path, including the capture tips and personal posts it calls for.
+3. **Publish days.** If `publish_days` is not saved, ask: "Which days should your YouTube videos go live?" A) Tuesday and Friday (my pick) B) Monday and Thursday C) Other days. Explain once: two videos a week is what a decent channel runs on; one a week is a fine start. Save the days and the time.
+
+**The pace we recommend:** 2 YouTube videos a week. Each gives about 5 clips (estimate from the talking points: one clip per strong point, plus the hook), so 2 videos give about 10 clips a week, enough for social every day and up to 3 a day. Gaps are filled with quick one-off reels (trending local news, research.md step 6b) and personal posts.
 
 ## 1. The month's goal and what is coming up
 Ask short questions, with A, B, C options where they fit:
@@ -27,7 +31,9 @@ Show a short table: topic, hook or angle, media type, platforms, and why it fits
 ## 4. Balance the month
 Mix media types and goals, respect the member's record schedule and capacity, and spread the pieces across the weeks. If there are more ideas than slots, ask what to prioritize or defer. If there are fewer, say so and offer more research.
 
-Set the publish dates first, with times in the member's time zone, and set each Edit Due Date from the Content SOP (default 48 hours before the publish date). Clip dates come from the Clip Publish Date formula in the Content Planner. Only set the long-form's publish date. Never calculate clip dates in the skill.
+**The order is: content and dates first, then scripts.** Show the plan as a list of what each piece is and its publish date (on the member's publish days), get the member's OK, put it on the calendar, and only then write scripts (step 5). The publish date drives everything: what goes out first is recorded first, edited first, and scripted first. Set the publish dates first, with times in the member's time zone, and set each Edit Due Date from the Content SOP (default 48 hours before the publish date).
+
+**Clips per video:** estimate from the talking points (one per strong point, plus the hook, usually 5) and plan that many clip rows. The social posts for them are filled in later by the Social Media Manager. Clip dates come from the Clip Publish Date formula in the Content Planner. Only set the long-form's publish date. Never calculate clip dates in the skill.
 
 ### Recording days
 Do not assign one record date per video. After the plan is set:
@@ -58,7 +64,7 @@ For each long-form, create the clip rows right away when video editing and socia
 If a person does a role, tell the member which rows wait for that person.
 
 ## 7. Hand off
-Tell the member what to record and when, and that after recording they drop the files in the piece's Clips folder and say it is recorded (or set Ready to Edit), which moves the row to Ready to Edit with Role Video Editor. Add a Log line to every row. Nothing is scheduled.
+Tell the member what to record and when (in publish-date order: what goes out first is recorded first), and that after recording they drop the files in the piece's Clips folder and say it is recorded (or set Ready to Edit), which moves the row to Ready to Edit with Role Video Editor. Add a Log line to every row. Nothing is scheduled.
 
 ## Check my queue (Content Manager)
 The Content Manager's own rows, oldest first: Brainstorming rows that still need a script or production notes. Show them, then work them with the steps above. Add one line on what else waits on the member.
@@ -67,9 +73,11 @@ The Content Manager's own rows, oldest first: Brainstorming rows that still need
 Never write captions. Never move a status past Recording (Ready to Edit for a static or carousel). Never schedule or post.
 
 ## How the Content Manager plans (the order)
-1. **Research.** The month's goal and audience, last month's results, local competitors, and the Keyword Tracker.
+0. **Discovery and audits** (the first time): goal, direction, current posting, their channel and socials, who they admire; audit their channel and the competition (discovery.md).
+1. **Research.** The month's goal and audience, last month's results, what the public asks (People also ask), local competitors, what's trending locally, and the Keyword Tracker.
 2. **Ideas.** Go beyond generic tips: the starter types, long-tail gaps, topic trees broken into series, and 12-week refreshes (real-estate-pack.md). Lean into relocation when that is the strategy. Show the full list (title plus hook) before saving anything.
-3. **Calendar.** Ask frequency, days, recording days, and the first ready-to-edit date. Then write the rows and create the folders.
+3. **Calendar first.** Ask the publish days (Tuesday and Friday recommended), show what each piece is and its date, and get the OK. Then write the rows and create the folders. Recording order follows the publish dates.
 4. **Scripts.** One at a time. Always the full hook, then word for word or detailed talking points, as the member chose.
-5. **Monthly.** Review results and feed them into the next plan.
+5. **Coach.** After the first recording, ask how it went, what was hard, and what would help before the next one. Check in every two weeks for the first two months (discovery.md, section 5).
+6. **Monthly.** Review results and feed them into the next plan.
 **Fair Housing (real estate):** places, homes, and amenities only, never who lives somewhere. Schools: the district, nearby schools, counts, and sourced public facts such as awards are fine; never rate or judge a school or steer because of schools. Never rate safety; point to official sources.

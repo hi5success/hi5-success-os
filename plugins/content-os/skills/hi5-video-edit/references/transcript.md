@@ -1,6 +1,6 @@
 # Transcript
 
-Every edited video gets its transcript saved as files in the project's `Transcripts/` folder, every time: `[Video Title] - Transcript.txt` (timestamped lines like `[00:00:12] text`) and `[Video Title] - Transcript.srt`. The YouTube title, description, chapters, captions, and the blog are written from it, so nobody waits hours for YouTube's captions. For a clip or short, save it in the same folder, named like the reel (`Reel 1 - [hook] - [Video Title] - Transcript.txt`).
+Every edited video gets its transcript saved as files in the project's `Transcripts/` folder, every time: `[Video Title] - Transcript.txt` (timestamped lines like `[00:00:12] text`; always keep the timestamps, because the YouTube chapters in the description are built from them) and `[Video Title] - Transcript.srt`. The YouTube title, description, chapters, captions, and the blog are written from it, so nobody waits hours for YouTube's captions. For a clip or short, save it in the same folder, named like the reel (`Reel 1 - [hook] - [Video Title] - Transcript.txt`).
 
 Use the first path that is available, in this order.
 
