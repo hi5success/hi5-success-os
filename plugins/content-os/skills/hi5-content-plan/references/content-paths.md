@@ -33,7 +33,7 @@ Platforms: Instagram Reels, YouTube Shorts, TikTok and Facebook Reels, one piece
 
 ### C) No video yet
 - **Statics and carousels** with the member's photo in them, laid out on their brand (the Style Guide and the Cover Template). Ask the member for a set of photos of themselves in the area. Mix single images and carousels. Plan them in the Content Planner like any piece; /hi5-social builds them.
-- **Heavy blogging.** Area posts are written by /hi5-blog with schema (the blog skill adds it). If the member's site gives them no control over schema or blog layout (a brokerage or IDX template site), suggest a blog on a subdomain of their own domain, such as blog.theirsite.com, and point to /hi5-website for the copy. Ask before planning more than they can post.
+- **Heavy blogging.** Suggest 3 blog posts a week, written by /hi5-blog with schema (the blog skill adds it). Area posts first. If the member's site gives them no control over schema or blog layout (a brokerage or IDX template site), suggest a blog on a subdomain of their own domain, such as blog.theirsite.com, and point to /hi5-website for the copy. If 3 a week is more than they can review and post, plan fewer and keep it steady.
 - **Google Business Profile posts** every week from the same topics (/hi5-seo, Google Business Profile).
 - Offer a first easy video when they're ready: a short reel of a place they love in the area.
 
