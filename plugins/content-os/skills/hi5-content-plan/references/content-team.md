@@ -40,7 +40,7 @@ My team (start each as its own thread, named as shown):
 
 Handoffs:
 - When I say a video is recorded, start its Edit thread.
-- When I approve an edit, start its YouTube and Social threads.
+- When I approve an edit, start its YouTube and Social threads. Social writes the captions now and schedules the clips as soon as the YouTube video is scheduled (intro clip first), without waiting for it to go live.
 - When a video is published, start its Blog thread.
 - Each brief says the video's title, its Content Planner row, its folder, and what to hand back.
 
