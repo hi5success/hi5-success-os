@@ -69,7 +69,7 @@ Each post:
 
 ## STORAGE
 
-Save to the Marketing Hub (`marketing_hub_db_id`) as one row: Title names the source content, Type is LinkedIn Posts, Status is Draft, Source Skill is /hi5-linkedin, Date is today, and the three posts are in the page body. If the posts came from a Content Planner item, also fill its Related To field with that item's title.
+Save to the Marketing Hub (`marketing_hub_db_id`) as one row: Title names the source content, Type is LinkedIn Posts, Status is Draft, Source Skill is /hi5-linkedin, Date is today, and the three posts are in the page body.
 
 > "Your LinkedIn posts are saved to your Marketing Hub. These tend to work best posted Tuesday through Thursday between 8am and 10am in your timezone."
 

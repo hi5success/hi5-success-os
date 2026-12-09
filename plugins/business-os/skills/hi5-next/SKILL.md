@@ -30,7 +30,7 @@ No marked page: the member has not set up yet. Say: "I don't see your Hi5 worksp
 
 Read only what you need, from these places:
 - **Master Profile:** the Setup Status section (stage lines, `industry_flow`, `self_test`, `projects_offered`), the Self Profile section, the Business Numbers section (`last_plan_date`, `current_quarter`, `last_check_in`), the Content Profile section, and the Presence section (`youtube_url`, `newsletter_frequency`, `last_site_audit`). Do not read the Quarterly Goals page itself. The Business Numbers fields are enough.
-- **Content Planner** (`content_planner_db_id`): query the rows with their Status, Deliverable Type, Repurpose Status, and Publish Date.
+- **Content Planner** (`content_planner_db_id`): query the rows with their Status, Deliverable Type, Parent long-form, and Publish Date.
 - **Marketing Hub** (`marketing_hub_db_id`): query the rows with their Type and Date.
 
 ## Step 2: Work out what is done

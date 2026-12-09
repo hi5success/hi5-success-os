@@ -27,7 +27,7 @@ Every role reads its SOP first (`sop.md`) and falls back to the defaults here on
 - Set **Status Changed** to today every time you move a Status. This is how the dashboard finds stuck rows. A row is stuck when Status Changed is older than the SOP's threshold (default 3 days in the same status), excluding Scheduled and Published.
 - Set **Role** to the role that owns the next step (Content Manager, Video Editor, Social Media, YouTube Producer, Blog Writer).
 - Feedback can come to the Content Manager or the editor, and it lands in **Review Notes** either way.
-- Write **Published Links** (one live link per platform) only when the scheduler or bridge confirms a post, at Published.
+- Write **Live URL** (one live link per platform; Published Links in older copies) only when the scheduler or bridge confirms a post, at Published.
 - Add a Log line for the move.
 - Use the status names exactly, in this order: Not Started, Brainstorming, Recording, Ready to Edit, Editing, Reviewing, Revising, Finalizing, Optimizing, Scheduled, Published. In Notion's groups: To-do is Not Started, Brainstorming, Recording, and Ready to Edit (the project has not really started). In progress is Editing through Scheduled. Complete is Published.
 - The template's Status is Notion's status type. Older copies have a select with the same names, and every skill treats the two the same. Older copies may also still have Idea, Planned, Scripted, Draft, or In Progress: treat Idea and Planned as Brainstorming, Scripted as Recording, and Draft and In Progress as Editing. Never rename or remove a member's option yourself. /hi5-setup's workspace check offers the switch to the current list ("update my workspace").
@@ -45,7 +45,7 @@ Every role reads its SOP first (`sop.md`) and falls back to the defaults here on
 | Finalizing | The member (approved) | Editor, Social, YouTube | Approved. Final exports go to the row's Export folder. For a long-form, the editor cuts the clips now. |
 | Optimizing | The role when finals are in the folder | Social or YouTube Producer | A long-form is Optimizing when it and all its clips are approved. The YouTube Producer prepares the title, description, chapters, and thumbnail. Social writes the clip captions and gets approval. Nothing is scheduled before this status. |
 | Scheduled | The publishing role | Daily check | In the scheduler on every platform in the row, or copy and paste if the member has no scheduler. |
-| Published | Daily check | Blog | Marked only when the scheduler or bridge confirms it posted. Published Links are saved. |
+| Published | Daily check | Blog | Marked only when the scheduler or bridge confirms it posted. Live URL is saved. |
 
 ## Rows by type (Deliverable Type)
 - **Long Form:** Deliverable Type Long Form, Role Content Manager, Status Brainstorming. Then Recording, Ready to Edit, Editing, Reviewing, Revising, Finalizing, Optimizing, Scheduled, Published. Skip the publishing steps if YouTube is not used.

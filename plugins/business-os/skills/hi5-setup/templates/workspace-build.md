@@ -64,34 +64,24 @@ Every video, blog, and piece of content is one row. Properties:
 | Role | select | Content Manager, Video Editor, Social Media, YouTube Producer, Blog Writer |
 | Channel | select | (created as used) |
 | Review Notes | text | Feedback on a draft, from the member to the role that owns the row |
-| Published Links | text | Live post links, one per platform, filled when the scheduler or bridge confirms |
+| Live URL | text | Where the finished piece lives (the YouTube video, the blog article, the post), one link per platform, filled when the scheduler or bridge confirms |
 | Publish Date | date | |
 | Record Date | date | |
 | Edit Due Date | date | 48 hours before Publish Date (set in the Content SOP) |
 | Content Category | select | (created as used) |
 | Content Type | select | (created as used) |
-| Deliverable Type | select | Long Form, Short Form, Blog, Email Newsletter, Carousel Post, Static Post, Podcast, Workflow, Social Post |
+| Deliverable Type | select | Long Form, Short Form, Blog, Email Newsletter, Carousel Post, Static Post, Podcast, Social Post |
 | Production Style | select | (created as used) |
-| Goal | select | Affiliate, Community, Awareness, Mixed |
+| Goal | select | Awareness, Trust, Leads, Community (setup may change them for the member's industry) |
 | Distribution | multi-select | (created as used) |
 | Target Keyword | text | |
 | Hook / Angle | text | |
 | Source | select | YouTube Research, Competitor Pull, Manual |
 | Trend Score | select | Low, Medium, High |
 | Assigned To | person | |
-| Related To | text | Title of the piece this was made from (for blog, captions, and repurposed content) |
 | Asset Folder URL | url | |
 | Export / Deliverables URL | url | |
-| YouTube URL | url | |
 | Thumbnail URL | url | |
-| Views Total | number | |
-| Views Last 7 Days | number | |
-| Click-Through Rate % | number | |
-| Watch Time Avg % | number | |
-| Top Traffic Source | text | |
-| Performance Tier | select | (created as used) |
-| Repurpose Status | select | Not Started, Clips Created, Captions Written, Posted |
-| Last Analytics Pull | date | |
 | Clip Number | number | The order of a clip within its long-form (content calendar) |
 | Needs from member | text | What a role is waiting for from the member, for example a photo (content calendar) |
 | Parent long-form | relation | The long-form a clip belongs to, to this same database, with the reverse relation Clips (content calendar) |
@@ -101,7 +91,7 @@ Every video, blog, and piece of content is one row. Properties:
 
 The main video is the parent row. Every piece made from it (clips, blog, newsletter, carousel, posts) is a sub-item through Parent long-form, and each row has its own post date (Publish Date, or Clip Publish Date for clips). Sub-items are a Notion setting Claude cannot switch on: when building or updating the workspace, tell the member once to open the Content Planner, click ••• then Sub-items, and pick Parent long-form.
 
-Deliverable Type: the template has Carousel Post (skills treat it as a carousel) and no Clip option, because clips are Short Form rows with a parent. Clip rows use Content Type Repurpose. Needs from member (text) is not in the template: add it with the member's OK (the workspace check offers it), and until then write the need as the first line of the row's page. Status is Notion's **status** type with the three groups above (create it with `STATUS('Not Started':gray:to_do, 'Brainstorming':brown:to_do, 'Recording':orange:to_do, 'Ready to Edit':orange:to_do, 'Editing':yellow:in_progress, 'Reviewing':purple:in_progress, 'Revising':red:in_progress, 'Finalizing':pink:in_progress, 'Optimizing':blue:in_progress, 'Scheduled':default:in_progress, 'Published':green:complete)`). Copies made before template version 4 have a select with In Progress in place of Editing and no Recording; the workspace check offers the switch. The Content Calendar view has no filter, so every Deliverable Type shows, short-form included. In an older copy, Planned and Idea mean Brainstorming, Scripted means Recording, and Draft and In Progress mean Editing. Never rename or delete the member's own options or properties (Primary Platform stays if they have it). Skills use only the names above.
+Deliverable Type: the template has Carousel Post (skills treat it as a carousel) and no Clip option, because clips are Short Form rows with a parent. Clip rows use Content Type Repurpose. Needs from member (text) is not in the template: add it with the member's OK (the workspace check offers it), and until then write the need as the first line of the row's page. Status is Notion's **status** type with the three groups above (create it with `STATUS('Not Started':gray:to_do, 'Brainstorming':brown:to_do, 'Recording':orange:to_do, 'Ready to Edit':orange:to_do, 'Editing':yellow:in_progress, 'Reviewing':purple:in_progress, 'Revising':red:in_progress, 'Finalizing':pink:in_progress, 'Optimizing':blue:in_progress, 'Scheduled':default:in_progress, 'Published':green:complete)`). Copies made before template version 4 have a select with In Progress in place of Editing and no Recording; the workspace check offers the switch. The Content Calendar view has no filter, so every Deliverable Type shows, short-form included. In an older copy, Planned and Idea mean Brainstorming, Scripted means Recording, and Draft and In Progress mean Editing. The template keeps only content management fields. Views, clicks and leads are not stored here: Claude reads them live from YouTube, the social accounts or the CRM, using Live URL to find the post. Never rename or delete the member's own options or properties without their OK (Primary Platform stays if they have it). Skills use only the names above.
 
 ### 📧 Marketing Hub
 Every email sequence, newsletter issue, website page, landing page, SEO plan or audit, and case study is one row, with the full text in the row's page body. The official Hi5 Success OS Workspace Template already includes this database with these properties. Properties:

@@ -315,9 +315,10 @@ If they say no, or the update fails, skip it and do not ask again in this sessio
 > - A Links Library for the links you use in content (home searches, landing pages, guides, home value, booking page)
 > - A Brand and Preferences page that points to where your look and preferences live
 > - [real estate] An Area dropdown on your content calendar
-> - Content categories for your industry [only if Content Category still has only the starter options]
+> - Content categories and goals for your industry [only if Content Category still has only the starter options]
+> - A cleaner content calendar: Published Links becomes Live URL, and the old view-tracking and repurpose fields go away (only the empty ones; I keep any with your data) [only if those fields exist]
 > Want me to add them? I'll ask before each one that changes something you have."
-If yes: run item 6, create the Links Library (item 1), create the Brand and Preferences page (title, icon and lines from `templates/workspace-build.md`, with the Content Preferences file path filled in from `file_storage` if it is set), add Area for real estate, and offer the content categories from the member's industry (Content OS `setup.md` question 11), each the way the notion structure reference in Content OS says. Save the new IDs in Page IDs and set `template_version: 4`. Then say what changed in one short list and offer to add their links now ("add my links").
+If yes: run item 6, create the Links Library (item 1), create the Brand and Preferences page (title, icon and lines from `templates/workspace-build.md`, with the Content Preferences file path filled in from `file_storage` if it is set), add Area for real estate, rename Published Links to Live URL, drop Views Total, Views Last 7 Days, Click-Through Rate %, Watch Time Avg %, Top Traffic Source, Last Analytics Pull, Performance Tier, Repurpose Status, Related To, and YouTube URL where no row has a value (copy any YouTube URL into Live URL first), and offer the content categories from the member's industry (Content OS `setup.md` question 11), each the way the notion structure reference in Content OS says. Save the new IDs in Page IDs and set `template_version: 4`. Then say what changed in one short list and offer to add their links now ("add my links").
 If no: skip it and offer again next time. Never touch rows except for item 6's status moves.
 
 ## PROFILE UPDATE
