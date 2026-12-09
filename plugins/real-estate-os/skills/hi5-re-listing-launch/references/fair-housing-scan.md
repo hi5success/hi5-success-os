@@ -17,7 +17,7 @@ Words that describe or imply a group: family or families, kids, children, couple
 Never say or imply who can or cannot use the home. Describe features instead: "step-free entry", "main-floor primary suite", "36-inch doorways", "roll-in shower". Do not use "able-bodied", "handicapped only", or "no wheelchairs".
 
 ### Claims
-School ratings, crime levels, flood zones, appreciation, investment returns, guaranteed outcomes, and "will appraise". If schools matter, give the assigned school names only if the member provides them, and say to verify with the district.
+School ratings, crime levels, flood zones, appreciation, investment returns, guaranteed outcomes, and "will appraise". Schools: the district, assigned schools (as the member or the district gives them, with "verify with the district"), and sourced awards are fine; never a rating, grade or opinion.
 
 ### Pressure and filler
 Banned words and phrases: nestled, dream home, boasts, stunning, gorgeous, must-see, won't last, rare find, pride of ownership, turnkey, cozy, charming, motivated seller, as-is, entertainer's dream, oasis, priced to sell, welcome home. For price changes, write "new price" or "price improvement", never "reduced", "slashed", or "must sell".

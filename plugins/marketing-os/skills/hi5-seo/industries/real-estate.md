@@ -22,5 +22,5 @@ Real estate SEO is hyper local and neighborhood specific. Build the set for each
 - Neighborhood guides about parks, trails, dining, commute routes, and the homes
 - Market reports for the member's area (mark every number [VERIFY + DATE])
 - Guides for each client type: buyers, sellers, renters, landlords, investors, commercial, and land
-- School districts: how to find the district for an address, how to look up the district's official boundary tool, and how enrollment works, with links to the district. Never rate schools or describe the quality of a school
+- School districts: how to find the district for an address, how to look up the district's official boundary tool, and how enrollment works, with links to the district, plus which schools are nearby and sourced awards. Never rate schools or describe the quality of a school
 - Relocation guides about the area, the commute, and the costs of moving there, using official sources

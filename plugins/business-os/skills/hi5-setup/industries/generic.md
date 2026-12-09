@@ -172,17 +172,6 @@ Store: brand_color
 > "Do you have a primary font? If not just say so."
 Store: brand_font
 
-**Q22: Branding Help**
-First ask: "Do you already have a designer or agency who handles your brand, or do you run your own marketing agency?" If yes, skip the offer below, store `branding_interest: no`, and move on. Never make this offer more than once: if `branding_help_asked` is already yes, skip it. Update ID: S1-BRANDING-ASKED
-> "If you ever need help with brand identity, logo, colors, fonts, full brand guide, our team at Hi5 Biz Solutions handles this across multiple industries. Head to the Hi5 Success community and drop a message in the services channel for details on packages and pricing.
->
-> Want me to note this in your profile?"
->
-> A) Yes please
-> B) No thanks
-
-Store: branding_interest, and branding_help_asked: yes (set it whether they said yes or no)
-
 → **Checkpoint D:** write the answers above to Brand. Stage 1 is complete.
 
 ---

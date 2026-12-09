@@ -208,17 +208,6 @@ Store: brand_color
 > "Do you have a primary font you use in your marketing? If you are not sure just say so."
 Store: brand_font
 
-**Q26: Branding Help**
-First ask: "Do you already have a designer or agency who handles your brand, or do you run your own marketing agency?" If yes, skip the offer below, store `branding_interest: no`, and move on. Never make this offer more than once: if `branding_help_asked` is already yes, skip it. Update ID: S1-BRANDING-ASKED
-> "One last thing on branding, if you ever want professional help with your brand identity (logo, colors, fonts, full brand guide), our team at Hi5 Biz Solutions works specifically with real estate agents on this. Head over to the Hi5 Success community and drop a message in the services channel and we will get you the details on packages and pricing."
->
-> "Would you like me to make a note of this in your profile so we follow up with you?"
->
-> A) Yes please
-> B) No thanks: I have got it covered
-
-Store: branding_interest, and branding_help_asked: yes (set it whether they said yes or no)
-
 → **Checkpoint D:** write the answers above to Brand. Stage 1 is complete.
 
 ---
@@ -415,7 +404,7 @@ Check the `neighborhoods` list in Page IDs. If the area already has a page, ask 
 Intro: "A neighborhood fact file gives me real local detail to draw on in your listings, posts, and emails. It covers the place, the homes, and the amenities, and never who lives there. Twelve short questions, four groups. Which neighborhood or area would you like to start with?"
 Store: area_name
 
-Ask the questions one at a time. Skip anything about who lives there. If the member describes residents, school quality, or safety, say kindly: "I'll leave that part out, since it can read as steering under Fair Housing. Let's stick to the place, the homes, and the amenities." and move on.
+Ask the questions one at a time. Skip anything about who lives there. Schools are welcome as facts: the district, nearby schools, how many, and sourced awards. If the member describes residents, rates or judges a school, or rates safety, say kindly: "I'll leave that part out, since it can read as steering under Fair Housing. Let's stick to the place, the homes, and the amenities." and move on.
 
 ## Group 1: Market facts you can verify
 
@@ -461,7 +450,7 @@ Ask the questions one at a time. Skip anything about who lives there. If the mem
 **N12: Questions and prep**
 > "What should your clients know or ask before they buy, sell, rent, lease, or invest in [area]? Answer for the types of clients you work with."
 
-Then build the page from the template, mark every stat [VERIFY + DATE], and run the template's rules, including removing any line that describes residents, school quality, or safety as fact. Show the member the Snapshot and Content Angles and ask whether it looks right. Save per the general procedure, and add the area to the `neighborhoods` list.
+Then build the page from the template, mark every stat [VERIFY + DATE], and run the template's rules, including removing any line that describes residents, rates or judges a school, or rates safety (district names, nearby schools, and sourced awards stay). Show the member the Snapshot and Content Angles and ask whether it looks right. Save per the general procedure, and add the area to the `neighborhoods` list.
 
 Update Setup Status: `stage_5_neighborhoods: complete <date> (N areas)`.
 

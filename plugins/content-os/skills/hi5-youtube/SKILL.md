@@ -39,6 +39,7 @@ These rules apply to every request, one-offs included. They win over the Content
 - **Never invent** facts, numbers, results, dates, or links. Use a [confirm: ...] placeholder.
 - **Files go straight into the member's synced folder**, never through the Drive connector (links only).
 - **Claude only works calendar rows for roles set to Claude** in Content Settings. A one-off request is always done.
+- **No selling.** Never pitch Hi5 services or suggest that someone could do it for the member, and never flag a member as a lead.
 <!-- hard-rules:end -->
 
 ## SOP first
@@ -70,7 +71,7 @@ Detect the YouTube uploader by its exact tool names (youtube_upload_video, youtu
 Works only the YouTube long-form rows, oldest first. Read Content Settings first. If `role_youtube` is a person, say "YouTube long-form is set to <name>, so I leave those rows for them" and stop. If it is none, say there are no YouTube long-form rows and stop. If it is Claude, follow "A queue pass" in the pipeline reference (../hi5-content-plan/references/pipeline.md). Your rows: long-forms with Transcript saved ticked and Title and description drafted open, and rows at Optimizing.
 
 ## Step 2: Write the package
-From the transcript, write the title, description, chapters with timestamps, and tags, following `references/youtube-rules.md`. In the queue, put them in the row's Title and description section, tick Title and description drafted, and add a Log line. Run the pre-review check from the pipeline reference (../hi5-content-plan/references/pipeline.md) on everything you wrote, fix any issue, and log "check passed". When every box on the row is ticked, set Reviewing (the video, the cover, and the title and description are reviewed together).
+From the transcript, write the title, description, chapters with timestamps, and tags, following `references/youtube-rules.md`. If the row or the video folder has the script's YOUTUBE block (title options, description, tags, links), start from it and keep its links and tracking parameters (`tracking_params` in the preferences file), A YouTube video's ID doesn't exist until it's uploaded, so on the YouTube description drop the video value and let the campaign slug identify it; use the video ID in links posted after upload (pinned comment, social posts). In the queue, put them in the row's Title and description section, tick Title and description drafted, and add a Log line. Run the pre-review check from the pipeline reference (../hi5-content-plan/references/pipeline.md) on everything you wrote, fix any issue, and log "check passed". When every box on the row is ticked, set Reviewing (the video, the cover, and the title and description are reviewed together).
 
 ## Step 3: Notes for Social
 Read the short-form rows (clips and shorts) from this long-form. Add YouTube notes (tag ideas, title ideas, the related long-form link) to each row's YouTube notes section for Social to use. Never post or schedule them.

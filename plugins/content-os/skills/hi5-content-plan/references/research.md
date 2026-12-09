@@ -1,129 +1,75 @@
-# Research Topics (YouTube, search, and trends)
+# Find What Works in My Market
 
-Used by `SKILL.md` option B and by step 2 of the monthly plan. Works with no setup: if the member has no workspace, ask for the topic, the niche, and the goal in a few short questions, and return the ideas on screen. When the content calendar is set up, the ideas are added to the Content Planner with Status Brainstorming, after the member says so.
+Used by `SKILL.md` option B and by step 2 of the monthly plan. Works with no setup: with no workspace, ask the market, the niche, and the goal in a few short questions and return the results on screen. The order is fixed: search demand first, then long-tail gaps, then what similar local creators' best videos did. YouTube comes first (long-form makes the best content everywhere); Instagram and other platforms are adapted from it.
 
-## Step 1: Read the Master Profile
+Real estate members: also read `real-estate-pack.md` (starter video types, Fair Housing examples).
 
-Before doing anything else, look for the member's workspace and Master Profile using the FINDING THE WORKSPACE rule in core.md. If it is not found, carry on without it. If the member has more than one channel, ask which one first. You need, when they exist:
-- `niche` and `industry`
-- `channel_goal` and `content_model`
-- `content_categories`
-- `competitor_channel_ids`
-- The Voice Profile page (for idea titles that sound like them)
-- Operator preferences (`output_format`, `number_of_options`, `explanation_level`)
-- YouTube Data API key (from Claude Project Instructions as `YOUTUBE_API_KEY`). If there is no key, do the research with web search and Google Trends only, say so once, and offer the key walkthrough from `setup.md`.
+## Step 1: Read what exists
+Find the workspace and Master Profile (the FINDING THE WORKSPACE rule in core.md). Carry on without it if it is not found. Read, when they exist:
+- `market`, service areas, `niche`, `industry`, `channel_goal`, `content_categories`
+- The Neighborhood pages from setup (real estate): the areas the member already chose to cover. Start from them and ask only what is missing.
+- The preferences file (`../../../references/preferences-format.md`): `competitors_local`, `competitors_comparable`, `market_map`, `area_focus`
+- The Voice Profile (for idea titles that sound like them)
+- Research tools: vidIQ if connected (`vidiq_` tools), the `YOUTUBE_API_KEY` from Project Instructions, the member's own YouTube analytics (youtube_analytics from the uploader, if installed)
 
-## Step 2: Clarify the Research Focus
+**Tools we recommend, never require.** If neither vidIQ nor an API key is there, say once: "I'll use web search and Google Trends. For real search numbers, I recommend vidIQ (the Boost plan shows what people actually search), or your own free YouTube API key from Google, which setup can walk you through. With vidIQ you don't need the key right away." Then carry on.
 
-Ask: "What do you want to research today? You can give me a keyword, a topic,
-or say 'competitors' to pull from your tracked channels. Or say 'both' to do
-keyword research and competitor research in the same session."
+## Step 2: The niche statement
+If the niche is missing or vague, offer 3 one-line niche statements built from:
+- **Where:** the city, suburbs, or areas they serve.
+- **Who, by situation:** relocating, first home, moving up, downsizing, investor, new construction, luxury, 55+ communities (real estate), or the customer's situation in other industries.
+- **The angle:** what the member knows or does that others don't.
+Never a niche by a protected class or a stand-in for one (real-estate-pack.md). The member picks or edits one. Save it as `niche`.
 
-Wait for their answer. If they give a keyword, use it directly. If they say
-competitors, use the channel IDs from their Master Profile.
+## Step 3: Search demand first
+Is anyone asking? Gather, with the source and date for each:
+- YouTube search results and autocomplete for the area and topic.
+- Google Trends interest for the main topics (direction over 90 days: rising, stable, or declining).
+- "People also ask" questions and the questions people ask AI about the area ("cost of living in [city]", "pros and cons of [suburb]", "moving to [city]").
+- vidIQ keyword volume and competition if connected.
+Score each keyword with the scoring below.
 
-## Step 3: YouTube Keyword Research
+## Step 4: Long-tail gaps
+Find specific searches and questions with few or weak videos in the member's market: one subdivision, one builder, one commute, "what $500K buys in [suburb]", one question nobody answers well. Small numbers are fine, and some won't even register in vidIQ: the goal is a small niche the member can own. Area guide videos ("everything you need to know about living in [area]") answer exactly what people ask AI, so they lead here.
 
-*Run this if the member provided a keyword or topic.*
+## Step 5: Study the competition
+Up to 10 creators similar to the member, in the same market: for real estate, local agents (YouTube searches like "living in [city]", "[city] realtor", "moving to [city]", plus any handles the member names). Outside the area only for **comparable markets**, similar in size and type (a Houston suburb with a Dallas or Austin suburb, never a small Texas town with New York City). Show the list and let the member remove any. We study them to see the competition, never to copy.
 
-Use the YouTube Data API v3 (`YOUTUBE_API_KEY`) to run two calls:
+## Step 6: Read their best videos
+For each creator, find the videos that did far better than their usual: more than 3 times their typical views (the median of their last 20 videos). This number is fixed; never ask the member to set it. For each standout, note:
+- Views, likes and comments compared with that creator's usual.
+- The topic, the exact title wording, and the hook (the first line and the first on-screen text).
+- The format (talking head, walk-and-talk, tour, list, map, data), the length, and the ending.
+Watch time and retention are private to each channel owner. Say once that we can't see them for other people's videos. For the member's own channel they come from their YouTube analytics, if connected.
 
-**Call 1: search.list**
-- `q`: the keyword
-- `type`: video
-- `order`: viewCount
-- `maxResults`: 10
-- `part`: snippet
+Sources, in order: vidIQ (outliers, channel videos) if connected, the YouTube Data API key, the built-in browser on public pages. Never log in to someone else's account. Every number carries the date it was pulled and its source; anything not checked says "not checked".
 
-**Call 2: videos.list**
-- `id`: comma-separated video IDs from Call 1
-- `part`: snippet,statistics,contentDetails
+**Using what we find.** The same video idea is fine, and staying close to what works is good. It must not look like a carbon copy: never the same title, never the same thumbnail, never their script word for word. Never download their videos. A standout that breaks Fair Housing is marked "not a model: Fair Housing issue" and never suggested.
 
-For each video, capture:
-- Title, URL, channel name, channel ID
-- Thumbnail URL, publish date
-- View count, like count, comment count
-- Description, tags
+## Step 7: Save the Market Map and offer ideas
+Show the Market Map on screen first:
+- The niche statement
+- Demand: the top searches and questions, with scores and sources
+- Long-tail gaps
+- Competition notes: link, views and engagement vs their usual, title and hook wording, format, date pulled, source
+- 10 ideas, each tied to a demand or gap finding, with a title, a one-line hook, the target keyword, and the source
 
-Present a summary table to the member: title, channel, views, publish date.
-Ask if they want to dig into any specific video before moving to idea generation.
+Ask: "Want me to save the Market Map and add any of these ideas to your Content Planner?" With the member's OK:
+- Save the Market Map as one dated page per brand under Hi5 Content (or, with no workspace, keep it on screen), and put its link and date in the preferences file (`market_map`).
+- Add approved ideas to the Content Planner with Status Brainstorming (only when `content_settings_page_id` is in the Page IDs). Set Deliverable Type from `default_deliverable_type` (Long Form if not set).
+- Save the competitor lists in the preferences file.
 
-## Step 4: Competitor Research
+Refresh: the monthly plan reruns steps 3 to 6 on the saved lists and says in a few lines what changed since the last Market Map.
 
-*Run this if the member said competitors or both.*
+## Keyword scoring
+**Competition** (from YouTube search results): total results under 10,000 and average views of the top 10 under 50,000 is Low; under 100,000 and under 200,000 is Medium; anything else is High.
+**Trend** (Google Trends, no key needed): interest over the past 90 days, scored 0 to 100. Last 30 days against the prior 30: Rising, Stable, or Declining.
+**Opportunity:** a trend over 60 with Low competition is High; a trend over 40 with Low or Medium competition is Medium; anything else is Low. A long-tail gap the member can own is worth planning even when its opportunity is Low: say so.
 
-For each channel ID in their Master Profile:
+When the calendar is set up, update the Keyword Tracker (`keyword_tracker_db_id`): Keyword, Competition Level, Trend Score, Trend Direction, Opportunity Score, YouTube Video Count, Avg Views Top 10, Last Updated.
 
-**Call 1: channels.list**
-- `id`: channel ID
-- `part`: contentDetails
-- Extract the uploads playlist ID
+**YouTube API calls** (with `YOUTUBE_API_KEY`): `search.list` (q = the keyword, type video, order viewCount, maxResults 10, part snippet), then `videos.list` (the IDs, part snippet,statistics,contentDetails). For a channel: `channels.list` (part contentDetails) for the uploads playlist, `playlistItems.list` (maxResults 20), then `videos.list` for their stats.
 
-**Call 2: playlistItems.list**
-- `playlistId`: uploads playlist ID
-- `maxResults`: 5
-- `part`: snippet
-- Gets the 5 most recent uploads
+Never invent a search volume, a view count, or a trend. Label anything you could not check.
 
-**Call 3: videos.list**
-- `id`: video IDs from Call 2
-- `part`: snippet,statistics
-- Gets view counts and stats
-
-Present a brief summary per competitor: channel name, most recent 5 videos,
-view counts. Note any videos with unusually high views relative to channel size.
-
-## Step 5: Keyword Scoring
-
-For the keyword(s) researched, score competition and opportunity:
-
-**Competition scoring** (from YouTube search results):
-- Total results < 10,000 AND avg views of top 10 < 50,000 → Low
-- Total results < 100,000 AND avg views of top 10 < 200,000 → Medium
-- All others → High
-
-**Trend scoring** (using Google Trends, no API key required):
-- Query interest over the past 90 days
-- Score 0–100 based on relative interest
-- Compare last 30 days vs prior 30 days to determine direction: Rising / Stable / Declining
-
-**Opportunity scoring:**
-- Trend score > 60 AND competition = Low → High
-- Trend score > 40 AND competition = Low or Medium → Medium
-- All others → Low
-
-When the calendar is set up, update the Notion Keyword Tracker (`keyword_tracker_db_id`) with a new row or
-update the existing row for this keyword. Fields to write: Keyword, Competition
-Level, Trend Score, Trend Direction, Opportunity Score, YouTube Video Count,
-Avg Views Top 10, Last Updated.
-
-## Step 6: Generate Video Ideas
-
-Using the research results and the member's Master Profile, generate 5 video
-ideas. Each idea must:
-
-- Be an original angle, do not copy competitor titles
-- Match one of the member's Content Categories
-- Align with their Channel Goal
-- Use title language that sounds like them (apply the Voice Profile)
-- Be tagged with: Content Category, Goal alignment, Trend Score, Source
-
-For each idea, present:
-- **Title**: what the video would be called
-- **Hook / Angle**: 1–2 sentences on the core idea and why it would perform
-- **Target Keyword**: the primary keyword to rank for
-- **Content Category**: which of their categories it falls under
-- **Goal**: Affiliate / Community / Awareness / Mixed
-- **Trend Score**: Low / Medium / High
-- **Source**: YouTube Research / Competitor Pull
-
-Ask: "Here are 5 ideas based on your research. Want to push all of them to
-your Content Planner, select specific ones, or make any changes first?"
-
-## Step 7: Add to the Content Planner
-
-Only when the content calendar is set up (`content_settings_page_id` is in the Page IDs). Once the member confirms, create a new row in the Content Planner (`content_planner_db_id`) for each approved idea with Status set to "Idea" and all fields populated. Title is the video title; put the hook in Hook / Angle. Set Deliverable Type from `default_deliverable_type` (Long Form if not set). Also update the Keyword Tracker.
-
-If it is not set up, keep the ideas on screen and offer to set up the calendar so they can be saved.
-
-Confirm: "Done: [X] ideas are in your Content Planner in Notion. Run /hi5-content-plan and choose Plan my month when you're ready to schedule them. You can run /hi5-next any time and I'll tell you your best next step."
+Next: "Ready to plan the month from this? Choose Plan my month. You can run /hi5-next any time and I'll tell you your best next step."

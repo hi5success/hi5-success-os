@@ -53,7 +53,7 @@ Build a table: Fact | What to verify | Kind of official source | The question to
 - **Prices, sales pace, and days on market:** the member's own MLS report (with the date).
 - **Property taxes and assessed values:** the county's appraisal or assessor office.
 - **Zoning, permitted uses, setbacks, and permits:** the city or county planning office.
-- **School assignment:** the school district's own address lookup. Never rate schools.
+- **Schools:** the district, which schools are nearby, how many, and sourced public facts such as awards. School assignment comes from the district's own address lookup. Never rate or judge a school.
 - **Safety:** the local police department's public data. Never characterize safety.
 - **Flood and drainage:** the official flood map and the floodplain administrator for the county or city.
 - **Utilities and providers:** the utility companies that serve the address.

@@ -33,7 +33,7 @@ If `team_deals_count_to_leader` is yes, review team totals and offer the same vi
 Use `lead_sources_ranked` as the list. Real estate sources are often referrals, sphere, past clients, open houses, online leads, paid ads, and farming, but use only what the member listed. Cost per closing needs spend per source, and real estate members often have none for referrals and sphere, which is fine. A source with no cost is shown as "no cost entered".
 
 ## Rules for real estate reviews
-- A review describes numbers and activities only. Never describe people, neighborhoods, or schools, and never rate an area. Keep any example free of references to who lives where.
+- A review describes numbers and activities only. Never describe people, never rate or judge an area or a school. Keep any example free of references to who lives where.
 - Do not promise or predict a closing, a price, or a timeline. Say what the numbers show.
 - Never quote a rate, a market statistic, or an industry average as fact. Use the member's own numbers.
 - Tax and legal questions that come up are for their CPA or attorney. A review is not tax advice.

@@ -8,8 +8,7 @@ A page under the workspace root called "Hi5 Content" holds the content system pa
 ## Content Settings (one page, a bullet per field)
 - platforms_in_use: Instagram, Facebook, TikTok, LinkedIn, YouTube (optional), other
 - role_video_editing, role_social, role_youtube, role_blog: claude, person: <name>, or none (who does each role; a role set to none creates no rows, folders, or steps)
-- who_does_the_work: me, VA, team, or done-for-you
-- done_for_you_lead: yes or no, with the date (a flag for Hi5 Biz Solutions, nobody is contacted by this skill)
+- who_does_the_work: me, VA, team, or an outside editor
 - clips_per_long_form: default 5
 - working_hours: days, hours, and time zone for scheduled roles
 - synced_folder_path: the path to the member's synced folder (the Google Drive, Dropbox, or OneDrive desktop app folder, or a plain local folder). Asked once in setup, and every role writes files straight into it

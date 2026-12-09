@@ -2,7 +2,7 @@
 
 Used by `/hi5-re-neighborhood`. The page is a child of the Master Profile called **Neighborhood – [Name]** (with an en dash, icon 🏘️), one per area, listed in the `neighborhoods` Page IDs entry as `Name = page id`. It is the same page `/hi5-setup` Stage 5 builds, with a source and a date on every fact. Never create a second page for an area. Add to the existing page.
 
-The page describes the place, the homes, and the amenities. It never describes the people who live there, and it never rates schools or safety.
+The page describes the place, the homes, and the amenities. It never describes the people who live there, and it never rates or judges schools or safety. Schools appear as facts: the district, nearby schools, how many, and sourced awards.
 
 ---
 
@@ -38,7 +38,7 @@ Under each of sections 2, 3, and 4 (and anywhere a number appears), keep a table
 
 ## Rules for building and changing the page
 - Use only what the agent told you or pasted. Do not add facts about the area that they did not give you.
-- Remove any line that describes residents, school quality, or safety as fact. Replace it with a feature-based line about the place, or drop it. No steering language ("perfect for families", "safe neighborhood", "up and coming"). Follow the Compliance Guardrails page.
+- Remove any line that describes residents, rates or judges a school, or rates safety (district names, nearby schools, and sourced awards stay). Replace it with a feature-based line about the place, or drop it. No steering language ("perfect for families", "safe neighborhood", "up and coming"). Follow the Compliance Guardrails page.
 - Never state a price trend, appreciation, days on market, a tax rate, or a commute time without a source and a date. Never predict the market.
 - Keep the old "[VERIFY + DATE]" marks readable. When you convert one to the table, keep its value and mark it "Needs verification" with the date on the mark.
 - Show every change as a plan (Before and After) and wait for the member's OK before editing the page.

@@ -14,9 +14,11 @@ Ask short questions, with A, B, C options where they fit:
 - "What date range are we planning for?" Use `posting_frequency` and `weekly_rhythm` from the Content Profile to list the publish slots in that range.
 
 ## 2. Research
-Find what people search and what is trending, using `research.md` (YouTube SEO if YouTube is used, AEO, and social trends for the picked platforms). For the member's own channel stats, use youtube_analytics from the YouTube uploader if it is installed. vidIQ is optional: use it only if it is connected, never as a required step. Use only data from a tool or the member. Never invent a search volume or a trend, and label anything you could not check.
+Run `research.md` (Find what works in my market): search demand first, then long-tail gaps, then similar local creators' best videos, starting from the saved Market Map and the areas from setup. YouTube comes first; plan Instagram and other platforms by adapting the YouTube pieces. For the member's own channel stats, use youtube_analytics from the YouTube uploader if it is installed. vidIQ is optional: use it only if it is connected, never as a required step. Use only data from a tool or the member. Never invent a search volume or a trend, and label anything you could not check.
 
 ## 3. Propose topics
+Real estate members: use `real-estate-pack.md`. For a new channel, or one that needs search traffic, lead with the starter video types. Ask once whether to go deep on one area or rotate areas (`area_focus`). Pull the next child topics from each area's topic tree, and when a slot is open suggest a refresh of an evergreen video from 12 or more weeks ago (`refresh_weeks`), marked as a refresh. Ask the long-form and short-form lengths if they are not saved, and plan a variety. Other niches use the general starter types at the end of that file.
+
 Show a short table: topic, hook or angle, media type, platforms, and why it fits now. Keep the member's own ideas from the Content Planner (Status Brainstorming) in the mix. The member approves in the conversation. There is no approval click later.
 
 ## 4. Balance the month
@@ -36,7 +38,7 @@ Statics, carousels, and blogs need no record date.
 
 ## 5. Write scripts and production notes (into the row's page)
 Use `script.md`.
-- **Long-form and one-off shorts or reels:** type and style, the hook, a word-for-word script or talking points (ask which the member wants), recording tips, and edit notes (on-screen text, b-roll, music, pacing, from the Style Guide).
+- **Long-form and one-off shorts or reels:** the script file from `script.md`: the hook in full, the script in clips (word for word or detailed talking points, as `script_depth` says), a CTA, open loop and transition per section, one next video, the 20-second end screen, recording tips, edit cues, and the recommended title, description, tags and links.
 - **Static posts and carousels:** the topic, what the post covers (slide by slide for a carousel), the assets needed, and the post time. If a photo or screenshot is needed from the member, write it in Needs from member.
 - **Blogs:** the topic, the reader, and the keyword. The blog role writes the post after the long-form is Published, or on request.
 - **Clips:** no notes. The editor finds them.
@@ -63,8 +65,8 @@ Never write captions. Never move a status past Recording (Ready to Edit for a st
 
 ## How the Content Manager plans (the order)
 1. **Research.** The month's goal and audience, last month's results, local competitors, and the Keyword Tracker.
-2. **Ideas.** Go beyond generic tips: local topics, new construction, tours, "living in [city]", pros and cons, things to know before moving, and market updates. Lean into relocation when that is the strategy. Show the full list (title plus hook) before saving anything.
+2. **Ideas.** Go beyond generic tips: the starter types, long-tail gaps, topic trees broken into series, and 12-week refreshes (real-estate-pack.md). Lean into relocation when that is the strategy. Show the full list (title plus hook) before saving anything.
 3. **Calendar.** Ask frequency, days, recording days, and the first ready-to-edit date. Then write the rows and create the folders.
-4. **Scripts.** One at a time. Always the full hook, then a full script or bullet points, as the SOP says.
+4. **Scripts.** One at a time. Always the full hook, then word for word or detailed talking points, as the member chose.
 5. **Monthly.** Review results and feed them into the next plan.
-**Fair Housing (real estate):** places, homes, and amenities only, never who lives somewhere. Never rate schools or safety, and point to official sources.
+**Fair Housing (real estate):** places, homes, and amenities only, never who lives somewhere. Schools: the district, nearby schools, counts, and sourced public facts such as awards are fine; never rate or judge a school or steer because of schools. Never rate safety; point to official sources.

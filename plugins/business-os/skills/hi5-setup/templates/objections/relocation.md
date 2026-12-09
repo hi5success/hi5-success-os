@@ -2,7 +2,7 @@
 
 Used by Stage 4 of /hi5-setup. These are Hi5 starter drafts. Rewrite each one in the member's voice, replace each [PROOF POINT] with ONE specific proof point the member gave you (or [ADD PROOF] if they have none), and add the pushback they hear most from this client type. Use only facts the member provided.
 
-**Note for this client type:** Describe areas by features, commutes, and amenities. Do not describe residents, schools, or safety as fact. Follow the Compliance Guardrails.
+**Note for this client type:** Describe areas by features, commutes, and amenities. Do not describe residents or rate safety. Schools: name the district and nearby schools and share sourced public facts, never a rating or opinion. Follow the Compliance Guardrails.
 
 ## 1. "We'll buy once we're there and can see places in person."
 1. **Behind it:** They are uneasy about buying without seeing places, and they fear a rushed decision.
@@ -16,7 +16,7 @@ Used by Stage 4 of /hi5-setup. These are Hi5 starter drafts. Rewrite each one in
 2. **Ask first:** "What matters most to you in daily life: commute, space, amenities, or something else?"
 3. **Response:** That's the most common thing I hear from people moving here. I can help you narrow it by features and practical details like commute times, the style and size of homes, and the amenities nearby. [PROOF POINT] I'll give you the facts about each area, and you decide what fits your life. Would you like to start with what matters most to you?
 4. **Text version:** Very common. Tell me what matters most (commute, space, amenities) and I will narrow it down by the facts.
-5. **Don't say:** Telling them where they "belong." Describing the people who live in an area. School ratings or safety claims.
+5. **Don't say:** Telling them where they "belong." Describing the people who live in an area. Rating or judging schools, or safety claims.
 
 ## 3. "Can we sell our current home first?"
 1. **Behind it:** They fear carrying two homes or being without one.
