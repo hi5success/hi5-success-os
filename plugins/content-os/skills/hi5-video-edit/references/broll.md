@@ -6,7 +6,11 @@ Every long-form gets b-roll: a cutaway on every line the viewer can picture (a p
 1. **The member's own footage.** Ask once: "Do you have drone, driving, or walking footage of this area?" Look in the video's `B-Roll/` folder, then search the library (`broll_log.py find --library "Content/B-roll" katy park`). Their own footage of the real place always wins.
 2. **Free stock** (Pexels, Pixabay). Download on the member's computer (the sites often block cloud servers). Use clips of the real area when they exist; a generic shot is labelled as such on the storyboard ("Houston-area street, not Cinco Ranch"). Never pass off a shot of another place as the named one.
 3. **The website itself** when the line names a page or a saved link ("what $500K gets you in Houston"). Members never share their screen: Claude opens the saved link (from the script's PROOF or BROLL line) in a browser on the member's computer, takes a full-page screenshot at 1920 wide (Playwright), and builds it in the edit as a slow scroll or zoom to the part being talked about, with a highlight box drawn on the key listing, price or number. Hide anything personal (logins, other people's names), and show the page as it was that day (date in small text).
-4. **AI clips** (step5-ai-upgrades.md): only after showing the price, and never presented as real footage of a real property or neighborhood.
+4. **Free royalty-free images** (Pexels, Pixabay, Unsplash) for stills, with a slow push. Same credit rules.
+5. **Canva**, if the member has it: Claude says what to make or find (a graphic, a stock photo or clip from their Canva library, a Canva AI image), the member downloads it into the video's `B-Roll/` folder, and Claude places it. Their Canva plan covers it, so no extra cost.
+6. **AI clips** (step5-ai-upgrades.md): last, only after showing the price, and never presented as real footage of a real property or neighborhood.
+
+Always the cheapest option that gives the best result: go down this list in order and stop at the first that works.
 
 Save every clip in `Edit/broll/` and one line per clip in `Edit/broll/credits.md`: file, source page, creator, license, date downloaded. The YouTube role copies credits into the description when the license asks for it.
 
