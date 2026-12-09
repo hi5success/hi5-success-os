@@ -82,15 +82,19 @@ media_permission_log: [path]
 caption_length: [...]
 emoji: [...]
 hashtags: [...]
+ig_positioning: [the chosen bio line]
+ig_pillars: [pillar and share, e.g. Teach 40; Show 30; Relate 30]
+ig_trial_reels: [yes | no]
+ig_keywords: [search words for the area and topics]
 
 ## Rules learned
 - [rule]: [reason]  (from: [piece], [date])
 ```
 
 ## Who owns which lines
-- /hi5-content-plan: About, Research, Hooks, Scripts. It creates the file.
+- /hi5-content-plan: About, Research, Hooks, Scripts, and `ig_positioning`, `ig_pillars` and `ig_trial_reels` in Social. It creates the file.
 - /hi5-video-edit: Video (it sets `video_tools` and `edit_mode` itself).
-- /hi5-social: Social.
+- /hi5-social: the rest of Social.
 - Any skill: Rules learned, for a lasting correction (see ../skills/hi5-content-plan/references/learning-edits.md).
 
 ## Another AI

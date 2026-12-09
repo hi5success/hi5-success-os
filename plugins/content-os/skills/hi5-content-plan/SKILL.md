@@ -1,6 +1,6 @@
 ---
 name: hi5-content-plan
-description: Plans and runs all of a member's content. Sets up the Notion content calendar, builds the monthly plan for long-form videos, one-off reels, statics, carousels, and blogs, finds what works in the member's market (search demand, long-tail gaps, local competitors' best videos), writes YouTube-first scripts in clips with hooks, calls to action and recommended titles, descriptions, tags and links, sets recording days, and creates the rows and folders. Research and scripts also work on their own with no setup. Used by the Content Manager AI employee. Triggers when the user runs /hi5-content-plan, says "plan my month", "plan my content", "content calendar", "what should I post", "research topics", "find what works in my market", "write a script", "write my hook", "set up my content calendar", "add my links", "check my queue", "add a brand", or "set this project's brand".
+description: Plans and runs all of a member's content. Sets up the Notion content calendar, builds the monthly plan for long-form videos, one-off reels, statics, carousels, and blogs, finds what works in the member's market (search demand, long-tail gaps, local competitors' best videos), writes YouTube-first scripts in clips with hooks, calls to action and recommended titles, descriptions, tags and links, sets recording days, and creates the rows and folders. Research and scripts also work on their own with no setup. Used by the Content Manager AI employee. Triggers when the user runs /hi5-content-plan, says "plan my month", "plan my content", "content calendar", "what should I post", "research topics", "find what works in my market", "plan my Instagram", "write a script", "write my hook", "set up my content calendar", "add my links", "check my queue", "add a brand", or "set this project's brand".
 ---
 
 # /hi5-content-plan: The Content Manager
@@ -18,7 +18,8 @@ One place to plan everything the member publishes. A monthly planning session, r
 > G) Add a brand, or set this project's brand
 > H) My links: the home searches, pages, and guides I use in content
 > I) My preferences: how I like my content made
-If the member already said what they want ("research topics on first-time buyers", "write a script for this idea", "what's working in Katy"), start it without the menu.
+> J) Plan my Instagram: profile, pillars, weekly reels, and hooks
+If the member already said what they want ("research topics on first-time buyers", "write a script for this idea", "what's working in Katy", "plan my Instagram"), start it without the menu.
 
 ## Works on its own
 A one-off request needs no setup and no Notion. Research and scripts work right away from what the member says. Look up the member's Master Profile once (the FINDING THE WORKSPACE rule in ../hi5-content-plan/references/core.md) only to read the voice and compliance pages. If it is not found, or Notion is not connected, carry on with general best practices and return the work on screen. Save to the Content Planner only when the content system is set up (`content_settings_page_id` is in the Page IDs), and show what you will write first. Never tell the member to run setup to get a one-off done. A one-off follows the hard rules below and ends with the Check passed line. Setup runs only when they want the calendar and pipeline.
@@ -101,6 +102,9 @@ Follow `references/links-library.md`: add, change, or retire the links used in c
 ## I) My preferences
 The shared preferences file, `Content/Brand/Content Preferences - [brand].md` in the member's synced folder (format: `../../references/preferences-format.md`). Set up: build it from what exists (Master Profile, Voice Profile link, Style Guide, an older `Video Preferences.md`, Edit Log rules), show it, then ask only the missing lines one at a time with A, B, C options. View or change: show the file and change a line after the member's OK. Every content skill reads this file before it works. Notion only links to it from the Master Profile and the Brain Index.
 
+## J) Plan my Instagram
+Follow `references/instagram.md`: the profile check, three or four content pillars, the week of reels (each with one job: watch time, saves, or shares), and the hooks for the first seconds. Most reels come from the long-form clips. Captions, hashtags and search keywords go to /hi5-social. Works with no setup.
+
 ## Scheduled tasks
 Offered in setup, one task per role set to Claude, plus the daily Published check (`references/tasks.md`). Create them only with the member's OK.
 
@@ -108,7 +112,7 @@ Offered in setup, one task per role set to Claude, plus the daily Published chec
 Follow `references/learning-edits.md` on every revision.
 
 ## References
-`core.md` (finding the workspace, the Master Profile fields), `brands.md` (brands, posting fields, the project brand), `setup.md`, `setup-calendar.md`, `plan.md`, `research.md`, `script.md`, `pipeline.md`, `sop.md`, `notion-structure.md`, `folders.md`, `bridges.md`, `covers.md`, `tasks.md`, `learning-edits.md`, `links-library.md`, `real-estate-pack.md`, `hook-examples.md`, and the shared `../../references/preferences-format.md`.
+`core.md` (finding the workspace, the Master Profile fields), `brands.md` (brands, posting fields, the project brand), `setup.md`, `setup-calendar.md`, `plan.md`, `research.md`, `script.md`, `pipeline.md`, `sop.md`, `notion-structure.md`, `folders.md`, `bridges.md`, `covers.md`, `tasks.md`, `learning-edits.md`, `links-library.md`, `real-estate-pack.md`, `hook-examples.md`, `instagram.md`, and the shared `../../references/preferences-format.md`.
 
 ## NEXT STEP
 After setup, suggest the first monthly plan (option A). After a plan, say what to record and when. After a queue pass, say what is waiting on the member. You can run /hi5-next any time and I'll tell you your best next step.
