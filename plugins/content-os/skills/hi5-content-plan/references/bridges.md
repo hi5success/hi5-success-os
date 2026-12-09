@@ -37,7 +37,7 @@ Read each tool's description before calling it, and never guess an argument. If 
 Say so in one line and give the manual step, then keep the pipeline moving.
 - **video tools missing:** "Your video tools aren't set up on this computer yet. Say 'set up my video tools' and I'll install them (about 10 minutes)." Meanwhile keep the rest of the pipeline moving.
 - **youtube missing:** "I can't reach the YouTube manager. Here is the title, description, chapters, tags, and thumbnail to paste into YouTube Studio when you upload. Tell me when it is scheduled."
-- **ghl-social missing:** "I can't reach the scheduler. Here is each post with its time to paste into your scheduler. Tell me when they are scheduled."
+- **ghl-social missing:** "I can't reach the scheduler. Here is each post with its time to paste into your scheduler. Tell me when they are scheduled." With no scheduler at all, Meta Business Suite schedules Facebook and Instagram for free, and the rest are posted by hand.
 Mark the matching checklist item only after the member says it is done. Never claim a bridge did something it did not do.
 
 ## Browser steps

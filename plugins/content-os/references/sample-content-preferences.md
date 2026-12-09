@@ -10,6 +10,8 @@ voice_source: [link to Voice Profile]
 compliance_source: [link to Compliance page]
 links_library: [link to Links Library]
 tracking_params: source={platform}; type={long-form|short-form}; video={id}; campaign={slug}
+content_path: youtube-first
+posting_goal: 5 a week
 
 ## Research
 competitors_local: [not set]

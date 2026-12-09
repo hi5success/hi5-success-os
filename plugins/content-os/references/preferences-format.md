@@ -32,6 +32,8 @@ voice_source: [link to Voice Profile or Voice Library entry]
 compliance_source: [link to Compliance page]
 links_library: [link to the Links Library]
 tracking_params: source={platform}; type={long-form|short-form}; video={id}; campaign={slug}
+content_path: [youtube-first | shorts-first | no-video | youtube-plus]
+posting_goal: [5 a week | daily | 3 to 5 a day]
 
 ## Research
 competitors_local: [channel links]
