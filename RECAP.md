@@ -12,7 +12,7 @@ Repo: github.com/hi5success/hi5-success-os. Members install by adding the Hi5 ma
 | Plugin | Version | Skills |
 |---|---|---|
 | Business OS | 1.17.2 | hi5-setup (run first), hi5-next (best next step), hi5-self, hi5-voice-creator, hi5-goals, hi5-bizplan, hi5-bizreview, hi5-bottleneck, hi5-ai-employee, hi5-org-chart, hi5-dashboard, hi5-advisor, hi5-board, hi5-library |
-| Content OS | 2.9.0 | hi5-content-plan, hi5-social, hi5-blog, hi5-youtube, hi5-video-edit |
+| Content OS | 2.9.1 | hi5-content-plan, hi5-social, hi5-blog, hi5-youtube, hi5-video-edit |
 | Marketing OS | 1.9.2 | hi5-email, hi5-newsletter, hi5-linkedin, hi5-landing, hi5-website, hi5-funnel, hi5-seo, hi5-site-audit, hi5-casestudy |
 | Real Estate OS | 1.9.4 | hi5-re-daily, hi5-re-crm, hi5-re-prospect, hi5-re-sphere, hi5-re-buyer, hi5-re-listing-appt, hi5-re-listing-launch, hi5-re-seller-updates, hi5-re-transaction, hi5-re-neighborhood, hi5-re-ads, hi5-re-rental, hi5-re-investor, hi5-re-commercial, hi5-re-land-newbuild, hi5-re-roleplay |
 | Connectors OS | 1.4.0 | hi5-connector (installs local connectors) |
